@@ -512,7 +512,7 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
       <li>เครื่องกดบัตรคิวเดิมใช้ต่อ เป็นเลขลำดับ ไม่เชื่อมกับ HA.OS</li></ul></div>
     <div class="card lim"><h4>ข้อจำกัดที่วางแผนไว้แล้ว</h4><ul>
       <li>หมอพร้อมยังไม่มีกำหนดเชื่อม จึงพักเช็กอินออนไลน์ไว้ และทำส่วนหน้าโรงพยาบาลก่อน</li>
-      <li>จุดคัดกรองใหม่ต้องใช้พยาบาลช่วงเช้า ซึ่งมีจำนวนจำกัด</li>
+      <li>ช่วงเช้าช่องเวชระเบียนงานหนักขึ้น เพราะ Walk-in มาต่อแถวสองรอบ คือรับบัตรคิว แล้วเปิด Visit ต้องจัดคนให้พอ</li>
       <li>บริการออนไลน์ต้องผ่าน DPO และทดสอบความปลอดภัยก่อนเปิด</li>
       <li>ไม่รื้อระบบเดิม ใช้หน้าจอเวชระเบียนและระบบเรียกคิวเดิมเป็นหลัก</li></ul></div>
   </div></div>
@@ -522,11 +522,11 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
   <div class="body"><div class="pol">
     <div class="card"><div class="q">นโยบาย 1</div><h4>สลับคนไข้นัดกับ Walk-in ตามสัดส่วน เช่น 8 : 2 หรือ 4 : 1</h4><p>วันนี้ระบบเรียกคนไข้นัดให้หมดก่อน Walk-in จึงรอนาน</p><div class="ans"><b>ระบบใหม่:</b> พยาบาลหน้าห้องตรวจเป็นคนออกเลขคิวเข้าห้อง จึงจัดลำดับแทรกได้ตามสัดส่วนที่คลินิกกำหนด</div></div>
     <div class="card"><div class="q">นโยบาย 2</div><h4>คนไข้นัดเปิด Visit ได้ก่อนเวลานัด</h4><p>กติกาเดิมเปิดที่ตู้หรือเคาน์เตอร์ได้ล่วงหน้าไม่เกิน 1 ชั่วโมง</p><div class="ans"><b>ระบบใหม่:</b> เปิด Visit นัดที่ตู้ Kiosk ได้ก่อนเวลานัด 1 ชั่วโมงเท่าเดิม แล้วถือบัตรไปหน้าห้องตรวจได้เลย</div></div>
-    <div class="card"><div class="q">เพิ่มใหม่</div><h4>จำกัดจำนวน Walk-in ต่อคลินิกต่อวัน</h4><p>วันนี้ไม่มีตัวเลขว่าคลินิกรับได้อีกกี่คน เปิด Visit ได้ไม่จำกัด บางคนรอจนไม่ได้ตรวจ</p><div class="ans"><b>ระบบใหม่:</b> พยาบาลตั้งจำนวนรับของแต่ละคลินิกทุกเช้า จุดคัดกรองเห็นที่ว่างบนจอ และออกบัตรตามนั้น</div></div>
+    <div class="card"><div class="q">เพิ่มใหม่</div><h4>จำกัดจำนวน Walk-in ต่อคลินิกต่อวัน</h4><p>วันนี้ไม่มีตัวเลขว่าคลินิกรับได้อีกกี่คน เปิด Visit ได้ไม่จำกัด บางคนรอจนไม่ได้ตรวจ</p><div class="ans"><b>ระบบใหม่:</b> ตั้งจำนวนรับของแต่ละคลินิกตามที่คลินิกแจ้ง ช่องเวชระเบียนเห็นที่ว่างบนจอ และออกบัตรตามนั้น</div></div>
   </div></div>
 </section>
 <section class="slide">
-  <div class="head"><div><div class="sec">3 · เส้นทางคนไข้</div><h2>เส้นทางคนไข้แบบใหม่</h2><p class="sub">Walk-in ผ่านจุดคัดกรองก่อนเปิด Visit · คนไข้นัดเปิด Visit ที่ตู้แล้วไปหน้าห้องตรวจได้เลย · ทั้งสองทางมาเจอกันที่พยาบาลหน้าห้องตรวจ</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
+  <div class="head"><div><div class="sec">3 · เส้นทางคนไข้</div><h2>เส้นทางคนไข้แบบใหม่</h2><p class="sub">Walk-in รับบัตรคิวที่ช่องเวชระเบียนก่อนเปิด Visit · คนไข้นัดเปิด Visit ที่ตู้แล้วไปหน้าห้องตรวจได้เลย · ทั้งสองทางมาเจอกันที่พยาบาลหน้าห้องตรวจ</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
   <div class="body"><div class="card flowcard diagram"><svg class="fl" viewBox="0 0 1180 470" role="img" aria-label="เส้นทางคนไข้">
 <defs><marker id="fa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="fah" d="M0 0 L8 4 L0 8z"/></marker><marker id="far" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" style="fill:var(--red);fill-opacity:.7"/></marker><filter id="fsh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E3A5F" flood-opacity=".10"/></filter></defs>
 <rect class="flane" x="0" y="0" width="950" height="258" rx="14"/>
@@ -539,7 +539,7 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
 <path class="fln" d="M144 116 H166" marker-end="url(#fa)"/>
 <rect class="fbx" x="168" y="84" width="140" height="64" rx="10"/><text class="tt" x="238.0" y="113.0" text-anchor="middle">ตรวจสิทธิ</text><text class="ss" x="238.0" y="132.0" text-anchor="middle">ตู้ Kiosk · ตรวจสิทธิ</text>
 <path class="fln" d="M308 116 H330" marker-end="url(#fa)"/>
-<rect class="fnw" x="332" y="84" width="182" height="64" rx="10"/><text class="tt" x="423.0" y="113.0" text-anchor="middle">พยาบาลคัดกรองเบื้องต้น</text><text class="ss" x="423.0" y="132.0" text-anchor="middle">ดูที่ว่าง · ออกบัตร</text>
+<rect class="fnw" x="332" y="84" width="182" height="64" rx="10"/><text class="tt" x="423.0" y="113.0" text-anchor="middle">ช่องเวชระเบียน</text><text class="ss" x="423.0" y="132.0" text-anchor="middle">ดูที่ว่าง · ออกบัตร</text>
 <path class="fln" d="M514 116 H523 Q531 116 531 108 V78 Q531 70 539 70 H548" marker-end="url(#fa)"/>
 <path class="fln" d="M514 116 H523 Q531 116 531 124 V128 Q531 136 539 136 H548" marker-end="url(#fa)"/>
 <path class="fln" d="M514 116 H523 Q531 116 531 124 V194 Q531 202 539 202 H548" marker-end="url(#fa)"/>
@@ -574,12 +574,12 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
 <path class="fln fdash" d="M1158 300 V419 Q1158 427 1150 427 H1145" marker-end="url(#fa)"/>
 <rect class="fbx" x="975" y="404" width="170" height="48" rx="10"/><text class="tt" x="1060.0" y="425.0" text-anchor="middle">นัดวันอื่น</text><text class="ss" x="1060.0" y="444.0" text-anchor="middle">P / N ที่รอได้</text>
 <rect class="fnote" x="0" y="404" width="466" height="58" rx="12"/><rect x="14" y="418" width="52" height="30" rx="8" style="fill:var(--amber-soft)"/><text class="fl-b" x="40" y="438" text-anchor="middle" style="fill:var(--amber-ink)">8 : 2</text><text class="ss" x="81" y="438" text-anchor="middle" style="font-size:12px">หรือ</text><rect x="96" y="418" width="52" height="30" rx="8" style="fill:var(--amber-soft)"/><text class="fl-b" x="122" y="438" text-anchor="middle" style="fill:var(--amber-ink)">4 : 1</text><text class="tt" x="162" y="428" style="font-size:13.5px">แทรก Walk-in กับคนไข้นัดตามสัดส่วน</text><text class="ss" x="162" y="447" style="font-size:12px">คลินิกเลือกสัดส่วนเอง · พยาบาลหน้าห้องตรวจจัดลำดับ</text>
-<rect class="fnote" x="484" y="404" width="466" height="58" rx="12"/><rect x="498" y="418" width="66" height="30" rx="8" style="fill:var(--teal-soft)"/><text class="fl-b" x="531" y="438" text-anchor="middle" style="fill:#0F6B63">ทุกเช้า</text><text class="tt" x="578" y="428" style="font-size:13.5px">พยาบาลตั้งค่าก่อนเริ่มตรวจ</text><text class="ss" x="578" y="447" style="font-size:12px">ห้องของแพทย์แต่ละคน · จำนวน Walk-in ที่คลินิกรับได้</text>
+<rect class="fnote" x="484" y="404" width="466" height="58" rx="12"/><rect x="498" y="418" width="66" height="30" rx="8" style="fill:var(--teal-soft)"/><text class="fl-b" x="531" y="438" text-anchor="middle" style="fill:#0F6B63">ทุกเช้า</text><text class="tt" x="578" y="428" style="font-size:13.5px">ตั้งค่าก่อนเริ่มตรวจ</text><text class="ss" x="578" y="447" style="font-size:12px">พยาบาลกำหนดห้องแพทย์ · เวชระเบียนตั้งจำนวน Walk-in ตามที่คลินิกแจ้ง</text>
 </svg></div>
   <div class="legend"><span><i style="background:#EAF2FC;border-color:#2A78D6"></i>จุดที่มีหน้าจอใหม่</span><span><i style="background:#fff;border-color:#1E3A5F"></i>จุดที่งานเปลี่ยน ใช้หน้าจอเดิม</span><span><i style="background:#fff;border-color:#CBD5E1"></i>เหมือนเดิม</span></div></div>
 </section>
 <section class="slide">
-  <div class="head"><div><div class="sec">4 · บัตรคิว Walk-in</div><h2>บัตร V / P / N: คนไข้ Walk-in ได้บัตรแบบไหน</h2><p class="sub">พยาบาลคัดกรองเบื้องต้นถามว่ามาเรื่องอะไร เลือกคลินิก แล้วดูที่ว่างบนจอ ระบบเสนอบัตรให้ พยาบาลเปลี่ยนได้ถ้ามีเหตุผล</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
+  <div class="head"><div><div class="sec">4 · บัตรคิว Walk-in</div><h2>บัตร V / P / N: คนไข้ Walk-in ได้บัตรแบบไหน</h2><p class="sub">เจ้าหน้าที่ช่องเวชระเบียนถามว่ามาเรื่องอะไร เลือกคลินิก แล้วดูที่ว่างบนจอ ระบบเสนอบัตรให้ เจ้าหน้าที่เปลี่ยนได้ถ้ามีเหตุผล</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
   <div class="body"><div class="vpn">
     <div class="card o-v"><div class="big">V</div><h4>คลินิกยังรับได้</h4><p>ตรวจวันนี้ ไปเปิด Visit ที่ช่องเวชระเบียน ได้ใบนำทางพร้อมเวลาโดยประมาณ แล้วไปรอหน้าห้องตรวจ</p><div class="go">→ เวชระเบียน → หน้าห้องตรวจ</div></div>
     <div class="card o-p"><div class="big">P</div><h4>คลินิกเต็ม แต่มีประวัติแล้ว</h4><p>ไปหน้าห้องตรวจเลย พยาบาลหน้าห้องตรวจประเมินอาการ ถ้าควรตรวจวันนี้ เปิด Visit ให้เอง ถ้ารอได้ นัดวันอื่น</p><div class="go">→ หน้าห้องตรวจ (พิจารณา)</div></div>
@@ -591,8 +591,8 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
   <div class="head"><div><div class="sec">5 · หน้างาน</div><h2>สิ่งที่หน้างานต้องทำเพิ่ม</h2><p class="sub">งานใหม่ที่ต้องมีคนทำทุกวัน ระบบจึงจะออกบัตรและเลขคิวได้ถูกต้อง</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
   <div class="body"><div class="daily">
     <div class="card new"><h4><i>ทุกเช้า</i>พยาบาลตรวจห้องของแพทย์ที่ออกตรวจวันนี้</h4><p>ห้องขึ้นจากตารางออกตรวจให้เลย พยาบาลกำหนดเฉพาะแพทย์ที่ยังไม่มีห้อง และแก้ได้ ถ้าแพทย์ยังไม่มีห้อง จะออกเลขคิวเข้าห้องไม่ได้</p></div>
-    <div class="card new"><h4><i>ทุกเช้า</i>พยาบาลตั้งจำนวน Walk-in ที่คลินิกรับได้</h4><p>ประเมินจากแพทย์ที่ออกตรวจและนัดที่ลงไว้ ใส่ตัวเลขเดียวต่อคลินิกหลัก แก้ระหว่างวันได้</p></div>
-    <div class="card new"><h4><i>จุดใหม่</i>พยาบาลคัดกรองเบื้องต้น หน้าเวชระเบียน</h4><p>ซักว่ามาเรื่องอะไร ต้องไปคลินิกไหน แล้วออกบัตร V / P / N · ต้องมีคนประจำช่วงเช้า และมีเครื่องอ่านบัตรกับเครื่องพิมพ์บัตร</p></div>
+    <div class="card new"><h4><i>ตั้งไว้ล่วงหน้า</i>จำนวน Walk-in ที่คลินิกรับได้</h4><p>คลินิกประเมินจากแพทย์ที่ออกตรวจและนัดที่ลงไว้ แล้วแจ้งเวชระเบียนเป็นคนตั้ง ใส่ตัวเลขเดียวต่อคลินิกหลัก ตั้งเป็นค่าประจำ และแก้เฉพาะวันได้</p></div>
+    <div class="card new"><h4><i>งานใหม่</i>ช่องเวชระเบียน ออกบัตรคิว Walk-in</h4><p>ถามว่ามาเรื่องอะไร ต้องไปคลินิกไหน แล้วออกบัตร V / P / N ผู้ป่วยถือบัตรไปต่อแถวเปิด Visit · ต้องมีคนพอช่วงเช้า และมีเครื่องอ่านบัตรกับเครื่องพิมพ์บัตร</p></div>
     <div class="card"><h4><i>เพิ่มงาน</i>พยาบาลหน้าห้องตรวจ</h4><p>รับบัตร P / N แล้วตัดสินว่าตรวจวันนี้หรือนัด ถ้าให้ตรวจวันนี้ <b>เปิด Visit ที่เวชระเบียนก่อน หรือพยาบาลเปิดเอง</b> ตามที่คลินิกเลือก (นับเป็นยอดรับเกิน) · ซักประวัติละเอียดแล้วออกเลขคิวเข้าห้อง เลือกแพทย์ที่ตรวจจริง · ใช้หน้าจอเดิมเป็นหลัก</p></div>
     <div class="card"><h4><i>ปรับเล็กน้อย</i>ช่องเวชระเบียน</h4><p>ดูบัตรคิวก่อนเปิด Visit · บัตร V เปิด Visit แล้วพิมพ์ใบนำทาง · บัตร N ทำประวัติใหม่ · ไม่ต้องเปิด Visit ให้คนไข้นัดอีก</p></div>
     <div class="card"><h4><i>ระบบเดิม</i>เรียกคิวเข้าห้อง</h4><p>ระบบรองรับให้แพทย์เรียกจากหน้าจอตรวจและขึ้นจอทีวี แต่ปัจจุบันพยาบาลเป็นผู้กดเรียกให้แพทย์</p></div>
@@ -605,9 +605,9 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
 <rect class="slane a" x="0" y="32" width="1180" height="78" rx="10"/>
 <rect x="12" y="66.0" width="10" height="10" rx="3" style="fill:var(--teal)"/><text class="slab" x="30" y="76.0">คนไข้</text>
 <rect class="slane" x="0" y="114" width="1180" height="68" rx="10"/>
-<rect x="12" y="143.0" width="10" height="10" rx="3" style="fill:var(--indigo)"/><text class="slab" x="30" y="153.0">พยาบาลคัดกรอง</text>
+<rect x="12" y="143.0" width="10" height="10" rx="3" style="fill:var(--amber)"/><text class="slab" x="30" y="153.0">เวชระเบียน · ออกบัตร</text>
 <rect class="slane a" x="0" y="186" width="1180" height="68" rx="10"/>
-<rect x="12" y="215.0" width="10" height="10" rx="3" style="fill:var(--amber)"/><text class="slab" x="30" y="225.0">ช่องเวชระเบียน</text>
+<rect x="12" y="215.0" width="10" height="10" rx="3" style="fill:var(--amber)"/><text class="slab" x="30" y="225.0">เวชระเบียน · Visit</text>
 <rect class="slane" x="0" y="258" width="1180" height="78" rx="10"/>
 <rect x="12" y="292.0" width="10" height="10" rx="3" style="fill:var(--indigo)"/><text class="slab" x="30" y="302.0">พยาบาลหน้าห้องตรวจ</text>
 <rect class="slane a" x="0" y="340" width="1180" height="64" rx="10"/>
@@ -628,12 +628,12 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
 <rect class="sb old" x="680" y="40" width="225" height="62" rx="9"/><text class="st" x="792.5" y="68.0" text-anchor="middle">รอเรียกเข้าห้อง</text><text class="ss2" x="792.5" y="85.0" text-anchor="middle">ดูเลขคิวบนจอทีวี</text>
 <rect class="sb old" x="935" y="40" width="225" height="62" rx="9"/><text class="st" x="1047.5" y="68.0" text-anchor="middle">P / N ที่รอได้</text><text class="ss2" x="1047.5" y="85.0" text-anchor="middle">ได้นัดวันอื่นกลับไป</text>
 <rect class="sb new" x="170" y="122" width="225" height="52" rx="9"/><text class="st" x="282.5" y="145.0" text-anchor="middle">เปิด Dashboard</text><text class="ss2" x="282.5" y="162.0" text-anchor="middle">เช็กว่าทุกคลินิกตั้งค่าแล้ว</text>
-<rect class="sb new" x="425" y="122" width="172" height="52" rx="9"/><text class="st" x="511.0" y="145.0" text-anchor="middle">ถามอาการ ออกบัตร V/P/N</text><text class="ss2" x="511.0" y="162.0" text-anchor="middle">มีนัดวันนี้ → ส่งไปตู้</text>
+<rect class="sb new" x="425" y="122" width="172" height="52" rx="9"/><text class="st" x="511.0" y="145.0" text-anchor="middle">ถามเรื่องที่มา ออกบัตร V/P/N</text><text class="ss2" x="511.0" y="162.0" text-anchor="middle">มีนัดวันนี้ → ส่งไปตู้</text>
 <rect class="sb new" x="680" y="122" width="172" height="52" rx="9"/><text class="st" x="766.0" y="145.0" text-anchor="middle">คลินิกเต็ม</text><text class="ss2" x="766.0" y="162.0" text-anchor="middle">ออกบัตร P / N แทน V</text>
-<rect class="sb tbc" x="935" y="122" width="172" height="52" rx="9"/><text class="st" x="1021.0" y="145.0" text-anchor="middle">ปิดจุดคัดกรอง</text><text class="ss2 tb" x="1021.0" y="162.0" text-anchor="middle">รอยืนยัน: กี่โมง</text>
+<rect class="sb tbc" x="935" y="122" width="172" height="52" rx="9"/><text class="st" x="1021.0" y="145.0" text-anchor="middle">ปิดช่องออกบัตร</text><text class="ss2 tb" x="1021.0" y="162.0" text-anchor="middle">รอยืนยัน: กี่โมง</text>
 <rect class="sb new" x="425" y="194" width="172" height="52" rx="9"/><text class="st" x="511.0" y="217.0" text-anchor="middle">V: เปิด Visit + ใบนำทาง</text><text class="ss2" x="511.0" y="234.0" text-anchor="middle">N: ทำประวัติใหม่</text>
 <rect class="sb new" x="680" y="194" width="172" height="52" rx="9"/><text class="st" x="766.0" y="217.0" text-anchor="middle">ไม่ต้องเปิด Visit</text><text class="ss2" x="766.0" y="234.0" text-anchor="middle">ให้คนไข้นัดแล้ว</text>
-<rect class="sb new" x="170" y="266" width="225" height="62" rx="9"/><text class="st" x="282.5" y="294.0" text-anchor="middle">กำหนดห้องให้แพทย์</text><text class="ss2" x="282.5" y="311.0" text-anchor="middle">ตั้งจำนวน Walk-in ของคลินิก</text>
+<rect class="sb new" x="170" y="266" width="225" height="62" rx="9"/><text class="st" x="282.5" y="294.0" text-anchor="middle">กำหนดห้องให้แพทย์</text><text class="ss2" x="282.5" y="311.0" text-anchor="middle">แจ้งจำนวน Walk-in ให้เวชระเบียน</text>
 <rect class="sb new" x="425" y="266" width="225" height="62" rx="9"/><text class="st" x="537.5" y="294.0" text-anchor="middle">รับบัตร P / N</text><text class="ss2" x="537.5" y="311.0" text-anchor="middle">ตรวจวันนี้ หรือนัดวันอื่น</text>
 <rect class="sb new" x="680" y="266" width="225" height="62" rx="9"/><text class="st" x="792.5" y="294.0" text-anchor="middle">ซักประวัติ · เลือกแพทย์ · ออกเลขคิว</text><text class="ss2" x="792.5" y="311.0" text-anchor="middle">แทรก 8 : 2 หรือ 4 : 1 · เรียกคิว</text>
 <rect class="sb tbc" x="935" y="266" width="225" height="62" rx="9"/><text class="st" x="1047.5" y="294.0" text-anchor="middle">ลงนัดวันอื่นให้ P / N</text><text class="ss2 tb" x="1047.5" y="311.0" text-anchor="middle">รอยืนยัน: ใครลงนัด</text>
@@ -664,8 +664,8 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
   <div class="head"><div><div class="sec">7 · ขอบเขตการเปลี่ยนแปลง</div><h2>อะไรเหมือนเดิม อะไรใหม่</h2><p class="sub">ไม่ได้รื้อระบบ ส่วนที่เปลี่ยนอยู่ที่จุดรับคนไข้หน้าโรงพยาบาลและช่องทางออนไลน์</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
   <div class="body"><div class="card" style="overflow:hidden"><table class="tbl cmp">
     <thead><tr><th>เรื่อง</th><th>วันนี้</th><th>หลังปรับ</th><th>เปลี่ยนแค่ไหน</th></tr></thead><tbody>
-    <tr><td class="k">Walk-in มาถึง</td><td>เปิด Visit ได้เลยที่ตู้หรือเวชระเบียน ไม่รู้ว่าคลินิกเต็มหรือยัง</td><td>กดบัตร → ตรวจสิทธิที่ตู้ → พยาบาลคัดกรองออกบัตร V / P / N ตามที่ว่าง</td><td><span class="chg new">ใหม่</span></td></tr>
-    <tr><td class="k">จำนวนรับ Walk-in</td><td>ไม่มีในระบบ หน้างานประเมินเอง</td><td>พยาบาลตั้งทุกเช้า จุดคัดกรองเห็นที่ว่างบนจอ</td><td><span class="chg new">ใหม่</span></td></tr>
+    <tr><td class="k">Walk-in มาถึง</td><td>เปิด Visit ได้เลยที่ตู้หรือเวชระเบียน ไม่รู้ว่าคลินิกเต็มหรือยัง</td><td>กดบัตร → ตรวจสิทธิที่ตู้ → ช่องเวชระเบียนออกบัตร V / P / N ตามที่ว่าง → ต่อแถวเปิด Visit</td><td><span class="chg new">ใหม่</span></td></tr>
+    <tr><td class="k">จำนวนรับ Walk-in</td><td>ไม่มีในระบบ หน้างานประเมินเอง</td><td>เวชระเบียนตั้งตามที่คลินิกแจ้ง เห็นที่ว่างบนจอ</td><td><span class="chg new">ใหม่</span></td></tr>
     <tr><td class="k">คนไข้นัด วันนัด</td><td>เปิด Visit ที่ตู้หรือเคาน์เตอร์ ตู้ไม่ให้เปิดก่อนเวลานัดเกิน 1 ชม.</td><td>เปิดที่ตู้เท่านั้น ได้ก่อนเวลานัด 1 ชั่วโมงเท่าเดิม แล้วไปหน้าห้องตรวจเลย</td><td><span class="chg small">ปรับเล็กน้อย</span></td></tr>
     <tr><td class="k">เปิด Visit / ทำประวัติ</td><td>หน้าจอเวชระเบียนเดิม</td><td>หน้าจอเดิม พิมพ์ใบนำทางตามปกติ · บัตร P / N เปิดที่เวชระเบียนหรือพยาบาลหน้าห้องตรวจ ตามที่คลินิกเลือก</td><td><span class="chg small">ปรับเล็กน้อย</span></td></tr>
     <tr><td class="k">เลขคิวเข้าห้องตรวจ</td><td>ออกตอนเปิด Visit</td><td>Walk-in: พยาบาลหน้าห้องตรวจออกหลังซักประวัติ · คนไข้นัด: ตู้ออกให้ตามห้องของแพทย์ในนัด · เลขมีห้องของแพทย์ที่ตรวจจริง</td><td><span class="chg small">ปรับเล็กน้อย</span></td></tr>
@@ -687,10 +687,10 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
   <div class="body"><div class="card" style="overflow:hidden"><table class="tbl risk">
     <thead><tr><th>ความเสี่ยง</th><th>ถ้าเกิดขึ้น</th><th>วิธีรับมือ</th><th>ใครดูแล</th></tr></thead><tbody>
     <tr><td class="k"><span class="lv m">กลาง</span>คำตอบ 12 ข้อที่ได้เมื่อ 13 พ.ย. ถูกเปลี่ยนระหว่างพัฒนา</td><td>ต้องแก้งานที่ทำไปแล้ว วันขึ้นระบบเลื่อนตาม</td><td>เปลี่ยนคำตอบผ่านไฟล์ Gap และแจ้ง PM ทันที ทีมประเมินผลกระทบก่อนแก้ (คำตอบอยู่หน้าสำรองท้ายชุด)</td><td class="o">หัวหน้าพยาบาล OPD · PM</td></tr>
-    <tr><td class="k"><span class="lv h">สูง</span>ไม่มีพยาบาลประจำจุดคัดกรองช่วงเช้า</td><td>ออกบัตร V / P / N ไม่ได้ Walk-in ต้องกลับไปเปิด Visit แบบเดิม</td><td>มอบหมายคนก่อนนำร่อง (อยู่ในหน้าขออนุมัติ)</td><td class="o">ผู้บริหาร · หัวหน้าพยาบาล</td></tr>
-    <tr><td class="k"><span class="lv m">กลาง</span>แพทย์ไม่มีห้องในตารางออกตรวจ และเช้าไม่ได้กำหนดห้องให้ หรือไม่ได้ตั้งจำนวน Walk-in</td><td>ออกเลขคิวเข้าห้องไม่ได้ จุดคัดกรองไม่รู้ที่ว่าง</td><td>ให้พยาบาลกรอกห้องในตารางออกตรวจ · จำนวน Walk-in มีค่าเริ่มต้นใส่ไว้ให้ · ฝึกใช้ระหว่างทดสอบก่อนขึ้นระบบ · ทีมอยู่หน้างานช่วงเช้าตลอด 2 สัปดาห์นำร่อง</td><td class="o">พยาบาล OPD · อโยเดีย</td></tr>
+    <tr><td class="k"><span class="lv h">สูง</span>ช่องเวชระเบียนมีคนไม่พอช่วงเช้า</td><td>Walk-in ต่อแถวสองรอบ (รับบัตร แล้วเปิด Visit) แถวยาว หรือออกบัตรไม่ทัน ต้องกลับไปเปิด Visit แบบเดิม</td><td>มอบหมายคนประจำช่องออกบัตรก่อนนำร่อง (อยู่ในหน้าขออนุมัติ)</td><td class="o">ผู้บริหาร · หัวหน้าเวชระเบียน</td></tr>
+    <tr><td class="k"><span class="lv m">กลาง</span>แพทย์ไม่มีห้องในตารางออกตรวจ และเช้าไม่ได้กำหนดห้องให้ หรือไม่ได้ตั้งจำนวน Walk-in</td><td>ออกเลขคิวเข้าห้องไม่ได้ ช่องเวชระเบียนไม่รู้ที่ว่าง</td><td>ให้พยาบาลกรอกห้องในตารางออกตรวจ · จำนวน Walk-in มีค่าเริ่มต้นใส่ไว้ให้ · ฝึกใช้ระหว่างทดสอบก่อนขึ้นระบบ · ทีมอยู่หน้างานช่วงเช้าตลอด 2 สัปดาห์นำร่อง</td><td class="o">พยาบาล OPD · อโยเดีย</td></tr>
     <tr><td class="k"><span class="lv m">กลาง</span>ตารางออกตรวจกรอกไม่ครบภายใน 27 พ.ย.</td><td>เวลาบนบัตร V และจำนวนนัดไม่ตรงจริง</td><td>นำร่องอายุรกรรมก่อน ขยายเฉพาะคลินิกที่กรอกตารางครบแล้ว</td><td class="o">พยาบาล OPD</td></tr>
-    <tr><td class="k"><span class="lv m">กลาง</span>คนไข้ไม่คุ้นกับขั้นตอนใหม่</td><td>ช่วงแรกแออัดหน้าตู้และจุดคัดกรอง</td><td>ประชาสัมพันธ์ล่วงหน้า · ป้ายบอกทาง · มีคนยืนแนะนำช่วงนำร่อง</td><td class="o">รพ. · อโยเดีย</td></tr>
+    <tr><td class="k"><span class="lv m">กลาง</span>คนไข้ไม่คุ้นกับขั้นตอนใหม่</td><td>ช่วงแรกแออัดหน้าตู้และช่องเวชระเบียน</td><td>ประชาสัมพันธ์ล่วงหน้า · ป้ายบอกทาง · มีคนยืนแนะนำช่วงนำร่อง</td><td class="o">รพ. · อโยเดีย</td></tr>
     <tr><td class="k"><span class="lv m">กลาง</span>DPO ตรวจไม่ทัน 19 ก.พ. · หมอพร้อมไม่มีกำหนด</td><td>เปิดบริการออนไลน์ 22 มี.ค. ไม่ได้ · เช็กอินออนไลน์ยังเริ่มไม่ได้</td><td>ทำบัตรและขอนัดออนไลน์เปิดได้ก่อน โดยเจ้าหน้าที่โทรแจ้งผล</td><td class="o">DPO · IT รพ.</td></tr>
     <tr><td class="k"><span class="lv m">กลาง</span>ไม่มีพยาบาลพี่เลี้ยงช่วยตอนขยาย</td><td>รอบนั้นขึ้นไม่ได้ ต้องเลื่อนไปต่อท้าย ครบทุกคลินิกเลื่อนเป็นประมาณกลาง มี.ค.</td><td>ใช้พยาบาลอายุรกรรมที่ผ่านนำร่องเป็นพี่เลี้ยง · เรียงกลุ่มที่ตารางครบก่อน</td><td class="o">หัวหน้าพยาบาล OPD</td></tr>
   </tbody></table></div></div>
@@ -699,7 +699,7 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
   <div class="head"><div><div class="sec">10 · ผลที่คาด</div><h2>ผลที่คาดและวิธีวัด</h2><p class="sub">วัดที่อายุรกรรม สัปดาห์ก่อนนำร่องเทียบกับ 2 สัปดาห์นำร่อง ใช้ข้อมูลที่มีในระบบอยู่แล้ว ไม่ต้องจดเพิ่ม</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
   <div class="body"><div class="kpi">
     <div class="card"><h4>คนไข้รอสั้นลง</h4><p>คนไข้นัดไม่ต้องรอหน้าตู้ และ Walk-in ได้คิวแทรกตามสัดส่วน ไม่ต้องรอจนนัดหมด</p><div class="how">เวลาตั้งแต่เปิด Visit จนเข้าห้องตรวจ จากรายงานระยะเวลารอคอย</div></div>
-    <div class="card"><h4>ไม่มีคนไข้ที่รอแล้วไม่ได้ตรวจ</h4><p>คลินิกที่เต็มจะบอกตั้งแต่จุดคัดกรอง คนไข้ได้นัดวันอื่นแทนการรอทั้งวัน</p><div class="how">จำนวน Visit ที่ไม่มีการตรวจของแพทย์ในวันนั้น</div></div>
+    <div class="card"><h4>ไม่มีคนไข้ที่รอแล้วไม่ได้ตรวจ</h4><p>คลินิกที่เต็มจะบอกตั้งแต่ช่องเวชระเบียน คนไข้ได้นัดวันอื่นแทนการรอทั้งวัน</p><div class="how">จำนวน Visit ที่ไม่มีการตรวจของแพทย์ในวันนั้น</div></div>
     <div class="card"><h4>ข้อมูลนัดตรงความจริง</h4><p>คนไข้นัดเปิด Visit จากนัดทุกครั้ง ทำให้รู้ว่าใครมาตามนัด ใครไม่มา และจำนวนรับของแต่ละวันเชื่อถือได้</p><div class="how">สัดส่วน Visit ที่เปิดจากนัด ต่อคนไข้นัดที่มาจริง</div></div>
   </div>
   <p class="src"><b>หมายเหตุ:</b> ตัวเลขตั้งต้นของอายุรกรรมมีอยู่แล้วจากการวิเคราะห์ 60 วันที่ผ่านมา จะนำมาเทียบตอนสรุปผลนำร่อง</p></div>
@@ -708,7 +708,7 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
   <div class="head"><div><div class="sec">11 · เรื่องที่ควรพิจารณา</div><h2>เรื่องที่ท่านควรพิจารณา</h2><p class="sub">คำถามระดับนโยบายที่หน้างานตัดสินเองไม่ได้ · คำถามระดับปฏิบัติอยู่ในไฟล์ Gap ให้หน้างานตอบภายใน 13 พ.ย.</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
   <div class="body"><div class="pq">
     <div class="card"><div class="n">1</div><div class="t">คลินิกเต็มแล้ว ให้นัดคนไข้ไปวันอื่นได้แค่ไหน<span class="hint">ระบบจำกัดจำนวน Walk-in ได้ แต่ต้องไม่ขัดหลักไม่ปฏิเสธผู้ป่วย และต้องมีคนรับเรื่องเมื่อคนไข้ไม่พอใจ</span></div></div>
-    <div class="card"><div class="n">2</div><div class="t">ใครเป็นคนกำหนดจำนวนรับ Walk-in และจำนวนนัดต่อวัน<span class="hint">ใช้ตามตารางแพทย์ หรือให้หัวหน้าพยาบาลแต่ละคลินิกตั้งเอง ตัวเลขนี้กำหนดว่าคนไข้ได้ตรวจวันนี้หรือไม่</span></div></div>
+    <div class="card"><div class="n">2</div><div class="t">ใครเป็นคนกำหนดจำนวนรับ Walk-in และจำนวนนัดต่อวัน<span class="hint">ใช้ตามตารางแพทย์ หรือให้หัวหน้าพยาบาลแต่ละคลินิกกำหนดแล้วแจ้งเวชระเบียนตั้งในระบบ ตัวเลขนี้กำหนดว่าคนไข้ได้ตรวจวันนี้หรือไม่</span></div></div>
     <div class="card"><div class="n">3</div><div class="t">งานตั้งค่าทุกเช้าและพี่เลี้ยงช่วงขยาย ใช้คนเดิมหรือเพิ่มคน<span class="hint">ถ้าไม่มีพี่เลี้ยง รอบละ 1 สัปดาห์จะไม่ทัน ครบทุกคลินิกเลื่อนจาก 26 ก.พ. เป็นประมาณกลาง มี.ค.</span></div></div>
     <div class="card"><div class="n">4</div><div class="t">บริการออนไลน์ ยืนยันตัวตนระดับไหนที่โรงพยาบาลยอมรับได้<span class="hint">ทำบัตรผ่านมือถือต้องสมดุลระหว่างสะดวกกับปลอดภัย และต้องมีคนรับผิดชอบความปลอดภัยของข้อมูล</span></div></div>
     <div class="card"><div class="n">5</div><div class="t">หมอพร้อม ใครเป็นเจ้าภาพ และเชื่อมได้เมื่อไร<span class="hint">เตือนนัดและเช็กอินออนไลน์ทำได้หลังเชื่อมเท่านั้น ตอนนี้ยังไม่มีกำหนด</span></div></div>
@@ -719,7 +719,7 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
   <div class="head"><div><div class="sec">12 · ขออนุมัติ</div><h2>เรื่องที่ขออนุมัติ</h2><p class="sub">3 เรื่อง เพื่อให้เริ่มพัฒนาได้ตามแผน 16 พ.ย.</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
   <div class="body"><div class="qlist">
     <div class="card qrow"><div class="n">1</div><div class="t">อนุมัติให้นำร่องที่คลินิกอายุรกรรม 25 ม.ค.–5 ก.พ. 70<span class="hint">คลินิกที่ Walk-in มากที่สุด และมีข้อมูลตั้งต้นสำหรับเทียบผลแล้ว</span></div></div>
-    <div class="card qrow"><div class="n">2</div><div class="t">มอบหมายพยาบาลประจำจุดคัดกรองเบื้องต้นหน้าเวชระเบียน ช่วงเช้า ภายใน 8 ม.ค. 70<span class="hint">จุดนี้เป็นคนตัดสินว่าคนไข้ได้บัตร V / P / N · ต้องเป็นพยาบาล เพราะต้องซักอาการเบื้องต้น</span></div></div>
+    <div class="card qrow"><div class="n">2</div><div class="t">มอบหมายเจ้าหน้าที่เวชระเบียนประจำช่องออกบัตรคิว Walk-in ช่วงเช้า ภายใน 8 ม.ค. 70<span class="hint">ช่องนี้เป็นคนตัดสินว่าคนไข้ได้บัตร V / P / N ตามที่ว่างของคลินิก · ต้องมีคนพอ เพราะ Walk-in ต่อแถวสองรอบ</span></div></div>
     <div class="card qrow"><div class="n">3</div><div class="t">ให้ DPO ตรวจข้อความความยินยอมให้เสร็จภายใน 19 ก.พ. 70<span class="hint">จำเป็นสำหรับบริการออนไลน์ที่จะเปิด 22 มี.ค.</span></div></div>
   </div></div>
 </section>
@@ -727,13 +727,13 @@ svg.sw .sal{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
   <div class="head"><div><div class="sec">สำรอง · คำตอบก่อนเริ่มพัฒนา</div><h2>12 คำถามที่ต้องตอบก่อนเริ่มพัฒนา</h2><p class="sub">ณ 13 พ.ย.: ตอบครบ 12 ข้อแล้ว · บันทึกในไฟล์ Gap · ถ้าจะเปลี่ยนคำตอบ แจ้งในไฟล์ Gap</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
   <div class="body"><div class="card" style="overflow:hidden"><table class="tbl risk bq">
     <thead><tr><th>ข้อ</th><th>คำถาม</th><th>ใครตอบ</th><th>คำตอบ</th><th>สถานะ</th></tr></thead><tbody>
-    <tr><td class="k" style="white-space:nowrap">1.1<span class="gq">G-51</span></td><td>ลำดับหน้าเวชระเบียน: กดบัตร → ตู้ตรวจสิทธิ → พยาบาลคัดกรอง ถูกไหม</td><td class="o">เวชระเบียน · OPD</td><td>ยืนยันลำดับนี้ · อาจข้ามขั้นกดบัตร → ตู้ตรวจสิทธิ ไปก่อนได้</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
+    <tr><td class="k" style="white-space:nowrap">1.1<span class="gq">G-51</span></td><td>ลำดับหน้าเวชระเบียน: กดบัตร → ตู้ตรวจสิทธิ → พยาบาลคัดกรอง ถูกไหม</td><td class="o">เวชระเบียน · OPD</td><td>ยืนยันลำดับนี้ · อาจข้ามขั้นกดบัตร → ตู้ตรวจสิทธิ ไปก่อนได้ · <b>9 ธ.ค. 69 เปลี่ยน: ช่องเวชระเบียนออกบัตรแทนพยาบาลคัดกรอง</b></td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
     <tr><td class="k" style="white-space:nowrap">1.2<span class="gq">G-52</span></td><td>ที่ว่างของ Walk-in ลดตอนไหน: ออกบัตร V / เปิด Visit / เรียกเข้าห้อง</td><td class="o">พยาบาล OPD</td><td>ลดตอนออกบัตร V · บัตร P / N ไม่ลดที่ว่าง นับแยกเป็นยอดรับเกิน (ปรับ 17 พ.ย.)</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
     <tr><td class="k" style="white-space:nowrap">1.3<span class="gq">G-53</span></td><td>เวลาบนบัตร V ใช้ช่วงเวลาชุดเดียวกับนัด หรือแยกชุด</td><td class="o">OPD</td><td>แยกชุด: ช่วงเวลารับ Walk-in หารด้วยจำนวนที่ตั้งไว้ เป็นเวลาโดยประมาณ</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
     <tr><td class="k" style="white-space:nowrap">1.4<span class="gq">G-44</span></td><td>ซักประวัติเบื้องต้นต้องบันทึกเข้าระบบไหม</td><td class="o">พยาบาล OPD</td><td>ไม่บันทึกเข้าระบบ ใช้แค่ตัดสินคลินิก</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
     <tr><td class="k" style="white-space:nowrap">1.5<span class="gq">G-45</span></td><td>บัตร P / N ที่ไม่ได้ตรวจวันนี้ ใครลงนัดวันอื่น</td><td class="o">OPD</td><td>พยาบาลหน้าห้องตรวจลงนัดเอง ด้วยหน้านัดหมายเดิม</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
     <tr><td class="k" style="white-space:nowrap">1.6<span class="gq">G-48</span></td><td>ตัวอักษรเลขคิวห้องตรวจ และเลขเริ่มใหม่ทุกวันต่อห้องใช่ไหม</td><td class="o">OPD</td><td>เริ่มใหม่ทุกวันต่อห้อง · ตัวอักษร Q = ปกติ / U = ด่วน</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
-    <tr><td class="k" style="white-space:nowrap">1.10<span class="gq">G-11</span></td><td>บัตร V / P / N พิมพ์ออกจากเครื่อง หรือใช้บัตรที่ทำเตรียมไว้</td><td class="o">เวชระเบียน · OPD</td><td>พิมพ์ออกจากเครื่องที่จุดคัดกรอง ต้องมีเครื่องพิมพ์ · เลข V001 / P001 / N001</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
+    <tr><td class="k" style="white-space:nowrap">1.10<span class="gq">G-11</span></td><td>บัตร V / P / N พิมพ์ออกจากเครื่อง หรือใช้บัตรที่ทำเตรียมไว้</td><td class="o">เวชระเบียน · OPD</td><td>พิมพ์ออกจากเครื่องที่ช่องออกบัตร ต้องมีเครื่องพิมพ์ · เลข V001 / P001 / N001</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
     <tr><td class="k" style="white-space:nowrap">2.1<span class="gq">G-47</span></td><td>คนไข้นัดเปิด Visit ที่ตู้ไม่ได้ ให้ไปที่ไหน</td><td class="o">เวชระเบียน · OPD</td><td>ไปช่องเวชระเบียน ให้เปิด Visit แทน</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
     <tr><td class="k" style="white-space:nowrap">6.1<span class="gq">G-43</span></td><td>ทุกเช้าพยาบาลกำหนดห้องให้แพทย์ทันก่อนคนไข้คนแรกไหม</td><td class="o">พยาบาล OPD</td><td>ยืนยันตามที่เสนอ: ยังไม่กำหนดห้อง ออกบัตรคิวห้องตรวจไม่ได้ ระบบพาไปหน้าตั้งค่าก่อน</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
     <tr><td class="k" style="white-space:nowrap">6.2<span class="gq">G-46</span></td><td>จำนวน Walk-in ที่ตั้งไว้ ใช้ต่อวันถัดไป หรือตั้งใหม่ทุกวัน</td><td class="o">OPD</td><td>มีค่าเริ่มต้นไว้ พยาบาลแก้ไขได้</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>

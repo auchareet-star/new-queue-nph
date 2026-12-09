@@ -539,113 +539,216 @@ svg.ov .note{font-size:11.5px;fill:var(--amber-ink);font-weight:600}
 .tbl2 td.dd{font:600 13px var(--f-mono);color:var(--navy);white-space:nowrap}
 .tbl2 td.o{color:var(--muted);font-size:13.5px}
 .tbl2 td .stt{margin-left:0}
+
+
+
+/* ---------- new plan 9 Dec ---------- */
+.why.np .wl{height:50px;position:relative;z-index:1}
+.why.np .wb{top:6px;height:38px}
+.why.np .wm{top:6px;height:38px}
+.why .wm.r b{left:6px;right:auto;text-align:left}
+.why .wm.n i{background:var(--navy)} .why .wm.n b{color:var(--navy)}
+.why .wb.g{background:#DCFCE7;color:#166534;border:1px solid #A7E3BC}
+.tgt.np .card{padding:9px 14px}
+.tgt.np .d{font-size:21px}
+.phx{display:grid;grid-template-columns:.8fr 1.1fr 1.1fr;gap:12px;flex:1;min-height:0}
+.phx .card{padding:12px 16px;border-top:4px solid var(--teal);display:flex;flex-direction:column}
+.phx .card.p1{border-top-color:var(--blue)} .phx .card.p2{border-top-color:var(--indigo)}
+.phx .when{font:600 12.5px var(--f-mono);color:var(--muted)}
+.phx h3{margin:2px 0 2px;font-size:19px;color:var(--ink)}
+.phx .n{font-size:13px;color:var(--ink-2);margin-bottom:8px}
+.phx ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.phx li{font-size:13.5px;line-height:1.38;color:var(--ink-2)}
+.phx li b{color:var(--ink);font-size:14px}
+.phx li b em{font-style:normal;font-weight:700;color:var(--navy);margin-left:4px}
+.phx .miss{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:4px;background:var(--red-soft);color:#A12626;margin-left:4px;white-space:nowrap}
+.phx .ft{margin-top:auto;padding-top:8px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.45}
+.phx .ft b{color:var(--ink-2)}
+.tbl.cond td{font-size:13px;padding:4px 12px;line-height:1.38;vertical-align:top;color:var(--ink-2)}
+.tbl.cond th{padding:7px 12px}
+.tbl.cond td.k{width:360px;color:var(--ink);font-weight:600;font-size:14px}
+.tbl.cond td.dt{width:96px;white-space:nowrap;font:600 12.5px var(--f-mono);color:var(--blue)}
+.tbl.cond td.o{width:150px;color:var(--muted);font-size:12.5px}
+.tbl.cond td.st{width:96px}
+.tbl.cond td.nt{color:var(--muted)}
+.tbl.cond td.st .stt{margin-left:0}
+/* ---------- why 20 Jan ---------- */
+.why{position:relative;padding:12px 16px 10px 16px}
+.why .wx{position:relative;margin-left:120px;height:18px;font:600 11.5px var(--f-mono);color:var(--muted)}
+.why .wx span{position:absolute;top:0;transform:translateX(-2px)}
+.why .wl{display:flex;align-items:stretch;border-top:1px solid var(--rule);height:62px}
+.why .wn{width:120px;flex:none;font-size:13.5px;font-weight:700;color:var(--ink-2);display:flex;align-items:center}
+.why .wt{position:relative;flex:1}
+.why .wb{position:absolute;top:10px;height:42px;border-radius:6px;padding:3px 8px;overflow:hidden;line-height:1.2}
+.why .wb b{display:block;font-size:12.5px;white-space:nowrap}
+.why .wb span{display:block;font-size:11px;opacity:.8;white-space:nowrap}
+.why .wb.b{background:var(--blue-soft);color:#1E3A8A;border:1px solid #BFD7F5}
+.why .wb.t{background:var(--teal-soft);color:#0F5F57;border:1px solid #99E0D6}
+.why .wb.a{background:var(--amber-soft);color:var(--amber-ink);border:1px solid #FCD98A}
+.why .wm{position:absolute;top:8px;height:40px}
+.why .wm i{position:absolute;left:-1px;top:0;bottom:0;width:3px;background:var(--amber);border-radius:2px}
+.why .wm b{position:absolute;right:6px;top:4px;font-size:11.5px;color:var(--amber-ink);white-space:nowrap;line-height:1.25;text-align:right}
+.why .hol{position:absolute;top:18px;bottom:0;background:repeating-linear-gradient(135deg,#E2E8F0 0 6px,#F1F5F9 6px 12px);border-left:1px dashed var(--faint);border-right:1px dashed var(--faint);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.why .go{position:absolute;top:18px;bottom:0;width:3px;background:var(--navy)}
+.why .go b{position:absolute;top:50%;right:8px;transform:translateY(-50%);background:var(--navy);color:#fff;font-size:12.5px;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.sc .card{padding:10px 14px;border-top:4px solid var(--red)}
+.sc .card.ok{border-top-color:var(--teal)}
+.sc .card.m{border-top-color:var(--amber)}
+.sc h4{margin:0 0 4px;font-size:15px;color:var(--ink)}
+.sc h4 small{font-weight:600;color:var(--muted);font-size:12px;margin-left:6px}
+.sc ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.42;color:var(--ink-2)}
+/* ---------- update 9 Dec: progress and risk pages ---------- */
+.tbl.pg td{font-size:13.5px;padding:6px 12px;line-height:1.4;vertical-align:top;color:var(--ink-2)}
+.tbl.pg th{padding:6px 12px}
+.tbl.pg td.k{width:250px;font-size:15px;color:var(--navy)}
+.tbl.pg td.k small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+.tbl.pg td.st{width:150px;white-space:nowrap}
+.tbl.pg td.st .stt{margin-left:0;display:block;width:max-content;margin-bottom:4px}
+.tbl.pg td.st small{display:block;font-size:12px;color:var(--muted)}
+.tbl.pg td.lvl{width:70px}
+.bar5{display:flex;gap:3px;margin-top:4px}
+.bar5 i{display:block;width:22px;height:6px;border-radius:2px;background:#CBD5E1}
+.bar5 i.on{background:var(--teal)}
+.bar5 i.half{background:linear-gradient(90deg,var(--teal) 50%,#CBD5E1 50%)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.kp .card{padding:8px 14px}
+.kp .n{font-weight:800;font-size:22px;color:var(--navy);letter-spacing:-.01em;line-height:1.2}
+.kp .n.g{color:var(--teal)} .kp .n.a{color:var(--amber-ink)} .kp .n.r{color:var(--red)}
+.kp .l{font-size:13px;color:var(--ink-2);line-height:1.35}
+.dl li.hol .dt{background:var(--slate-soft);color:var(--muted)}
+.dl li.new .dt{background:var(--teal-soft);color:#0F5F57}
+.dl.tight{gap:9px}
+.dl.tight li{font-size:15px}
 </style>
 </head>
 <body>
 <div id="viewport"><div id="stage">
 <section class="slide cover">
-  <div class="top"><span class="logo-dark" role="img" aria-label="Ayodia"></span><span class="tag">สถานะ ณ 13 พ.ย. 69</span></div>
+  <div class="top"><span class="logo-dark" role="img" aria-label="Ayodia"></span><span class="tag">สถานะ ณ 11 ธ.ค. 69</span></div>
   <div><div class="proj">โรงพยาบาลนครปฐม · ระบบ HA.OS · ระบบคิว Walk-in และบริการออนไลน์</div>
-    <h1>แผนเวลาและเงื่อนไข<small>ต้องเสร็จอะไร ติดอะไร เสี่ยงอะไร จึงจะทันตามแผน</small></h1><div class="bar"></div></div>
-  <div class="who"><div><b>นำเสนอ</b>ผู้อำนวยการโรงพยาบาล</div><div><b>จัดทำโดย</b>บริษัท อโยเดีย จำกัด</div><div><b>วันที่</b>พฤศจิกายน 2569</div></div>
+    <h1>ความคืบหน้าและแผนขึ้นระบบ<small>เริ่มใช้อายุรกรรมชั้นล่าง 5 ม.ค. · ครบทุกคลินิก 12 ก.พ.</small></h1><div class="bar"></div></div>
+  <div class="who"><div><b>นำเสนอ</b>ผู้อำนวยการโรงพยาบาล</div><div><b>จัดทำโดย</b>บริษัท อโยเดีย จำกัด</div><div><b>วันที่</b>ธันวาคม 2569</div></div>
 </section>
 <section class="slide">
-  <div class="head"><div><div class="sec">ส่วนที่ 1 · ภาพรวม</div><h2>แผนเวลา: 3 เป้าหมาย และจุดที่ต้องผ่าน</h2><p class="sub">สีของจุดคือสถานะวันนี้ · ช่วงแรกเป็นงานของโรงพยาบาลเกือบทั้งหมด คำถาม 12 ข้อตอบครบแล้ว</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
-  <div class="tgt">
-    <div class="card ms"><span class="k">จุดที่ต้องผ่าน</span><span class="d">25 ธ.ค. 69</span><span class="l">พัฒนาระบบเสร็จ พร้อมทดสอบ Walk-in + คนไข้นัด</span></div>
-    <div class="card"><span class="k">เป้าหมาย</span><span class="d">20 ม.ค. 70</span><span class="l">ขึ้นระบบ Walk-in + คนไข้นัด · นำร่องอายุรกรรม</span></div>
-    <div class="card"><span class="k">เป้าหมาย</span><span class="d">26 ก.พ. 70</span><span class="l">ครบทุกคลินิกที่ใช้ระบบคิว (นำร่อง 2 สัปดาห์ + 3 รอบ)</span></div>
-    <div class="card"><span class="k">เป้าหมาย</span><span class="d">22 มี.ค. 70</span><span class="l">เปิดทำบัตรและขอนัดออนไลน์</span></div>
-    <div class="card wait"><span class="k">รอ IT</span><span class="d">ยังไม่มีกำหนด</span><span class="l">เตือนนัด + เช็กอินผ่านหมอพร้อม</span></div>
-  </div>
-  <div class="body" style="justify-content:flex-start"><svg class="ov" viewBox="0 0 1180 374" role="img" aria-label="แผนเวลาภาพรวม พฤศจิกายน 2569 ถึง เมษายน 2570"><rect class="mo" x="230.0" y="0" width="155.8" height="374"/><text class="mot" x="307.9" y="18" text-anchor="middle">พ.ย. 69</text><rect class="mo b" x="385.8" y="0" width="161.0" height="374"/><text class="mot" x="466.3" y="18" text-anchor="middle">ธ.ค. 69</text><rect class="mo" x="546.8" y="0" width="161.0" height="374"/><text class="mot" x="627.3" y="18" text-anchor="middle">ม.ค. 70</text><rect class="mo b" x="707.8" y="0" width="145.4" height="374"/><text class="mot" x="780.5" y="18" text-anchor="middle">ก.พ. 70</text><rect class="mo" x="853.2" y="0" width="161.0" height="374"/><text class="mot" x="933.7" y="18" text-anchor="middle">มี.ค. 70</text><rect class="mo b" x="1014.2" y="0" width="155.8" height="374"/><text class="mot" x="1092.1" y="18" text-anchor="middle">เม.ย. 70</text><line class="today" x1="292.3" y1="24" x2="292.3" y2="374"/><text class="todayt" x="288.3" y="370" text-anchor="end">วันนี้</text><text class="rl" x="0" y="60.0">ตกลงและเตรียม</text><text class="rs" x="0" y="77.0">หน้างาน · PM</text><rect class="bar" x="235.2" y="53.0" width="129.8" height="18" rx="5"/><path class="s-red" d="M297.5 54.0 L305.5 62.0 L297.5 70.0 L289.5 62.0 Z" stroke="#fff" stroke-width="1.5"/><text class="gd" x="305.5" y="48.0" text-anchor="end">14 พ.ย.</text><text class="gn" x="305.5" y="86.0" text-anchor="end">ตกลง Flow</text><path class="s-amb" d="M365.0 54.0 L373.0 62.0 L365.0 70.0 L357.0 62.0 Z" stroke="#fff" stroke-width="1.5"/><text class="gd" x="357.0" y="48.0" text-anchor="start">27 พ.ย.</text><text class="gn" x="357.0" y="86.0" text-anchor="start">ตารางออกตรวจครบ</text><text class="rl" x="0" y="116.0">พัฒนาระบบ Walk-in + นัด</text><text class="rs" x="0" y="133.0">ทีมพัฒนา</text><rect class="bar" x="344.3" y="109.0" width="238.9" height="18" rx="5"/><path class="s-gry" d="M510.4 110.0 L518.4 118.0 L510.4 126.0 L502.4 118.0 Z" stroke="#fff" stroke-width="1.5"/><text class="gd" x="510.4" y="104.0" text-anchor="middle">25 ธ.ค.</text><text class="gn" x="510.4" y="142.0" text-anchor="middle">พัฒนาเสร็จ</text><text class="rl" x="0" y="172.0">ทดสอบ · ขึ้นระบบ · นำร่อง</text><text class="rs" x="0" y="189.0">อายุรกรรม 2 สัปดาห์</text><rect class="bar" x="598.7" y="165.0" width="129.8" height="18" rx="5"/><path class="s-tgt" d="M645.5 164.0 L655.5 174.0 L645.5 184.0 L635.5 174.0 Z" stroke="#fff" stroke-width="1.5"/><text class="gd" x="645.5" y="160.0" text-anchor="middle">20 ม.ค.</text><text class="gn" x="645.5" y="198.0" text-anchor="middle" style="font-weight:800;fill:var(--navy)">ขึ้นระบบ</text><path class="s-gry" d="M728.6 166.0 L736.6 174.0 L728.6 182.0 L720.6 174.0 Z" stroke="#fff" stroke-width="1.5"/><text class="gd" x="728.6" y="160.0" text-anchor="middle">5 ก.พ.</text><text class="gn" x="728.6" y="198.0" text-anchor="middle">ตัดสินขยาย</text><text class="rl" x="0" y="228.0">บริการออนไลน์</text><text class="rs" x="0" y="245.0">ทำบัตร · ขอนัด</text><rect class="bar" x="671.4" y="221.0" width="290.8" height="18" rx="5"/><path class="s-amb" d="M801.3 222.0 L809.3 230.0 L801.3 238.0 L793.3 230.0 Z" stroke="#fff" stroke-width="1.5"/><text class="gd" x="801.3" y="216.0" text-anchor="middle">19 ก.พ.</text><text class="gn" x="801.3" y="254.0" text-anchor="middle">DPO ตรวจเสร็จ</text><path class="s-tgt" d="M962.3 220.0 L972.3 230.0 L962.3 240.0 L952.3 230.0 Z" stroke="#fff" stroke-width="1.5"/><text class="gd" x="962.3" y="216.0" text-anchor="middle">22 มี.ค.</text><text class="gn" x="962.3" y="254.0" text-anchor="middle" style="font-weight:800;fill:var(--navy)">เปิดออนไลน์</text><text class="rl" x="0" y="284.0">ขยายครบทุกคลินิก</text><text class="rs" x="0" y="301.0">3 รอบ รอบละ 1 สัปดาห์</text><rect class="bar" x="744.1" y="277.0" width="93.5" height="18" rx="5"/><path class="s-tgt" d="M837.6 276.0 L847.6 286.0 L837.6 296.0 L827.6 286.0 Z" stroke="#fff" stroke-width="1.5"/><text class="gd" x="829.6" y="272.0" text-anchor="start">26 ก.พ.</text><text class="gn" x="829.6" y="310.0" text-anchor="start" style="font-weight:800;fill:var(--navy)">ครบทุกคลินิก</text><text class="note" x="889.6" y="290.0">รอบไหนไม่พร้อม เลื่อนไปต่อท้าย</text><text class="rl" x="0" y="340.0">เช็กอินออนไลน์</text><text class="rs" x="0" y="357.0">ผ่านหมอพร้อม</text><path class="s-gry" d="M437.7 334.0 l8 8 l-8 8 l-8 -8 Z"/><text class="gd" x="437.7" y="328.0" text-anchor="middle">11 ธ.ค.</text><text class="gn" x="437.7" y="366.0" text-anchor="middle">ส่งข้อมูลให้ IT</text><rect class="bar w" x="484.5" y="333.0" width="685.5" height="18" rx="5"/><text class="note" x="827.2" y="346.0" text-anchor="middle">รอ IT โรงพยาบาลเชื่อมหมอพร้อม · ยังไม่มีกำหนด · หลังเชื่อมแล้วใช้ประมาณ 4 สัปดาห์</text></svg>
-    <div class="lg"><span><i style="background:var(--red)"></i>ติดอยู่ ยังไม่เริ่ม</span><span><i style="background:var(--amber)"></i>ยังไม่มีคำยืนยัน</span><span><i style="background:#CBD5E1"></i>ยังไม่ถึง</span><span><i style="background:var(--navy)"></i>เป้าหมาย</span></div>
-  </div>
+  <div class="head"><div><div class="sec">อัปเดต 11 ธ.ค. · ความคืบหน้า</div><h2>ความคืบหน้า: เขียนครบทุกส่วนแล้ว · ทดสอบ ปรับปรุง และทำคู่มือให้จบ 25 ธ.ค.</h2><p class="sub">ยังไม่ได้ลองกับเครื่องจริงและคนทำงานจริง · ตารางออกตรวจกรอกแล้ว 53 / 60 คลินิก ขาด 7 (ไม่นับชั้นล่างที่ใช้แพทย์เวียน)</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
+  <div class="body" style="justify-content:flex-start"><div class="card" style="overflow:hidden"><table class="tbl pg">
+    <thead><tr><th>งาน</th><th>ทำแล้ว</th><th>ยังเหลือก่อนใช้จริง</th><th>สถานะ</th></tr></thead><tbody>
+    <tr><td class="k">1. ช่องเวชระเบียน ออกบัตร V / P / N<small>เจ้าหน้าที่เวชระเบียน</small></td><td>ภาพรวมที่ว่างต่อคลินิก แยกรอบเช้า / บ่าย · ออกบัตรและพิมพ์บัตร · ยกเลิกบัตรคืนที่ว่าง · ผูกบัตรกับการเปิด Visit</td><td>ทดสอบพิมพ์บัตรกับเครื่องพิมพ์ของทีม · ลองเครื่องอ่านบัตรประชาชนที่ช่องออกบัตร</td><td class="st"><span class="stt amb">เขียนแล้ว</span><small>กำลังทดสอบและปรับปรุง</small><div class="bar5"><i class="on"></i><i class="on"></i><i class="half"></i><i></i><i></i></div></td></tr>
+    <tr><td class="k">2. หน้าห้องตรวจ<small>พยาบาลหน้าห้องตรวจ</small></td><td>กำหนดห้องแพทย์รายวัน · เลขคิวห้องตรวจ (แยกจากเลขเดิมที่ใช้กับแล็บ ยา การเงิน) · เรียกแทรกนัด : Walk-in ตามสัดส่วนที่ตั้งต่อคลินิก เช่น 4 : 1 · คิวด่วน U · เลขบนจอคนไข้ · ย้ายคิวทั้งชุด</td><td>ลองกับจอทีวีจริง · หน้างานยังไม่ได้ยืนยันเรื่องใช้เลขคิว 2 เลข</td><td class="st"><span class="stt amb">เขียนแล้ว</span><small>กำลังทดสอบและปรับปรุง</small><div class="bar5"><i class="on"></i><i class="on"></i><i class="half"></i><i></i><i></i></div></td></tr>
+    <tr><td class="k">3. หน้าเรียกคิว (ปรับปรุง)<small>พยาบาลหน้าห้องตรวจ</small></td><td>หน้าเรียกคิวชุดแรกเขียนแล้ว (อยู่ในข้อ 2)</td><td>ออกแบบหน้าเรียกคิวใหม่ให้ใช้ง่ายขึ้น แล้วแก้ระบบตามแบบ</td><td class="st"><span class="stt amb">กำลังออกแบบ</span><small>ปรับปรุงให้ใช้ง่ายขึ้น</small><div class="bar5"><i class="half"></i><i></i><i></i><i></i><i></i></div></td></tr>
+    <tr><td class="k">4. ตู้ และตารางออกตรวจ<small>เวชระเบียน · พยาบาล OPD</small></td><td>ตู้ไม่รับ Walk-in ของคลินิกที่ใช้คิวใหม่ · ตู้เปิด Visit ก่อนนัด 1 ชม. (รพ. CF) · ตรวจและนำเข้าตารางออกตรวจ · สำรองช่องนัดให้ Walk-in ตามสัดส่วน (เปิดได้ทีละคลินิก)</td><td>ตู้ HA.OS (mini PC ที่ติดตั้งไว้แล้ว) Deploy พร้อมระบบ · แจ้ง Dinsow ให้ทดสอบตู้ของ Dinsow · ตารางออกตรวจต้องครบก่อนนำเข้า</td><td class="st"><span class="stt amb">เขียนแล้ว</span><small>กำลังทดสอบ · รอตารางออกตรวจ</small><div class="bar5"><i class="on"></i><i class="on"></i><i class="half"></i><i></i><i></i></div></td></tr>
+    <tr><td class="k">5. ทำบัตรและขอนัดออนไลน์<small>ห้องบัตร · เจ้าหน้าที่นัดหมาย</small></td><td>ทำบัตร: หน้าคนไข้ + หน้าห้องบัตรตรวจและสร้าง HN · ขอนัดและเลื่อนนัด: หน้าคนไข้ + หน้าเจ้าหน้าที่ · บันทึกการโทรแจ้งผล · ปิดช่องทางเดิมที่ไม่ต้องล็อกอิน</td><td>ทดสอบและปรับปรุง · DPO ตรวจข้อความความยินยอม · IT รพ. ตรวจทางเข้าจากภายนอก · <b>เปิดต้นปี (ม.ค.)</b></td><td class="st"><span class="stt amb">เขียนแล้ว</span><small>กำลังทดสอบและปรับปรุง</small><div class="bar5"><i class="on"></i><i class="on"></i><i class="half"></i><i></i><i></i></div></td></tr>
+    <tr><td class="k">6. เช็กอินออนไลน์<small>IT รพ.</small></td><td>ออกแบบไว้แล้ว · <b>งานเดียวที่ยังทำไม่ได้</b></td><td>รอ IT ของโรงพยาบาลส่งตาราง Mapping ก่อน จึงจะเริ่มพัฒนาได้</td><td class="st"><span class="stt red">รอข้อมูล</span><small>รอตาราง Mapping จาก IT</small><div class="bar5"><i></i><i></i><i></i><i></i><i></i></div></td></tr>
+  </tbody></table></div>
+  <div class="src">แถบ 5 ช่อง = ออกแบบ → เขียนระบบ → ทดสอบและปรับปรุงบนระบบทดลอง → ลองกับเครื่องจริงและหน้างาน → พร้อมใช้จริง</div></div>
 </section>
 <section class="slide">
-  <div class="head"><div><div class="sec">ส่วนที่ 2 · เพื่อให้พัฒนาเสร็จภายใน ธ.ค.</div><h2>Gap ที่ต้องได้คำตอบจากโรงพยาบาล: 12 ข้อ</h2><p class="sub">ณ 13 พ.ย.: ตอบครบ 12 ข้อแล้ว · ทีมออกแบบตามคำตอบนี้ · ถ้าจะเปลี่ยนคำตอบ แจ้งในไฟล์ Gap</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
-  <div class="body"><div class="card" style="overflow:hidden"><table class="tbl risk bq">
-    <thead><tr><th>ข้อ</th><th>คำถาม</th><th>ใครตอบ</th><th>คำตอบ</th><th>สถานะ</th></tr></thead><tbody>
-    <tr><td class="k" style="white-space:nowrap">1.1<span class="gq">G-51</span></td><td>ลำดับหน้าเวชระเบียน: กดบัตร → ตู้ตรวจสิทธิ → พยาบาลคัดกรอง ถูกไหม</td><td class="o">เวชระเบียน · OPD</td><td>ยืนยันลำดับนี้ · อาจข้ามขั้นกดบัตร → ตู้ตรวจสิทธิ ไปก่อนได้</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
-    <tr><td class="k" style="white-space:nowrap">1.2<span class="gq">G-52</span></td><td>ที่ว่างของ Walk-in ลดตอนไหน: ออกบัตร V / เปิด Visit / เรียกเข้าห้อง</td><td class="o">พยาบาล OPD</td><td>ลดตอนออกบัตร V · บัตร P / N ไม่ลดที่ว่าง นับแยกเป็นยอดรับเกิน (ปรับ 17 พ.ย.)</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
-    <tr><td class="k" style="white-space:nowrap">1.3<span class="gq">G-53</span></td><td>เวลาบนบัตร V ใช้ช่วงเวลาชุดเดียวกับนัด หรือแยกชุด</td><td class="o">OPD</td><td>แยกชุด: ช่วงเวลารับ Walk-in หารด้วยจำนวนที่ตั้งไว้ เป็นเวลาโดยประมาณ</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
-    <tr><td class="k" style="white-space:nowrap">1.4<span class="gq">G-44</span></td><td>ซักประวัติเบื้องต้นต้องบันทึกเข้าระบบไหม</td><td class="o">พยาบาล OPD</td><td>ไม่บันทึกเข้าระบบ ใช้แค่ตัดสินคลินิก</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
-    <tr><td class="k" style="white-space:nowrap">1.5<span class="gq">G-45</span></td><td>บัตร P / N ที่ไม่ได้ตรวจวันนี้ ใครลงนัดวันอื่น</td><td class="o">OPD</td><td>พยาบาลหน้าห้องตรวจลงนัดเอง ด้วยหน้านัดหมายเดิม</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
-    <tr><td class="k" style="white-space:nowrap">1.6<span class="gq">G-48</span></td><td>ตัวอักษรเลขคิวห้องตรวจ และเลขเริ่มใหม่ทุกวันต่อห้องใช่ไหม</td><td class="o">OPD</td><td>เริ่มใหม่ทุกวันต่อห้อง · ตัวอักษร Q = ปกติ / U = ด่วน</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
-    <tr><td class="k" style="white-space:nowrap">1.10<span class="gq">G-11</span></td><td>บัตร V / P / N พิมพ์ออกจากเครื่อง หรือใช้บัตรที่ทำเตรียมไว้</td><td class="o">เวชระเบียน · OPD</td><td>พิมพ์ออกจากเครื่องที่จุดคัดกรอง ต้องมีเครื่องพิมพ์ · เลข V001 / P001 / N001</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
-    <tr><td class="k" style="white-space:nowrap">2.1<span class="gq">G-47</span></td><td>คนไข้นัดเปิด Visit ที่ตู้ไม่ได้ ให้ไปที่ไหน</td><td class="o">เวชระเบียน · OPD</td><td>ไปช่องเวชระเบียน ให้เปิด Visit แทน</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
-    <tr><td class="k" style="white-space:nowrap">6.1<span class="gq">G-43</span></td><td>ทุกเช้าพยาบาลกำหนดห้องให้แพทย์ทันก่อนคนไข้คนแรกไหม</td><td class="o">พยาบาล OPD</td><td>ยืนยันตามที่เสนอ: ยังไม่กำหนดห้อง ออกบัตรคิวห้องตรวจไม่ได้ ระบบพาไปหน้าตั้งค่าก่อน</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
-    <tr><td class="k" style="white-space:nowrap">6.2<span class="gq">G-46</span></td><td>จำนวน Walk-in ที่ตั้งไว้ ใช้ต่อวันถัดไป หรือตั้งใหม่ทุกวัน</td><td class="o">OPD</td><td>มีค่าเริ่มต้นไว้ พยาบาลแก้ไขได้</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
-    <tr><td class="k" style="white-space:nowrap">6.4<span class="gq">G-04</span></td><td>คลินิกที่มีรอบเช้าและบ่าย ต้องแยกจำนวน Walk-in ไหม</td><td class="o">OPD</td><td>แยกจำนวน Walk-in รอบเช้า / บ่ายได้</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
-    <tr><td class="k" style="white-space:nowrap">6.5<span class="gq">G-49</span></td><td>ตารางออกตรวจยังต้องมีช่องห้องไหม</td><td class="o">OPD</td><td>มีช่องห้อง · มีห้องในตารางแล้วแสดงให้เลย · ยังไม่มีห้องพยาบาลกำหนด · แก้ห้องได้</td><td><span class="lv ok">ตอบแล้ว</span></td></tr>
+  <div class="head"><div><div class="sec">อัปเดต 11 ธ.ค. · จากการดูงาน</div><h2>สิ่งที่ปรับตามการดูงาน รพ.พระนั่งเกล้า</h2><p class="sub">เทียบสิ่งที่เห็นจากการดูงานกับระบบของ รพ.นครปฐม · ส่วนที่ใส่ในระบบแล้วยังต้องทดสอบและปรับปรุงภายใน 25 ธ.ค.</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
+  <div class="body" style="justify-content:flex-start"><div class="card" style="overflow:hidden"><table class="tbl cond">
+    <thead><tr><th>ที่เห็นจากการดูงาน</th><th>ของ รพ.นครปฐม</th><th>สถานะ</th></tr></thead><tbody>
+    <tr><td class="k">เรียกคนไข้นัดสลับ Walk-in 4 : 1</td><td>ตั้งสัดส่วนได้ทีละคลินิก · คิวด่วนยังเรียกก่อน · ไม่ตั้ง = เรียกตามเวลาที่ออกเลข</td><td class="st"><span class="stt amb">ใส่ในระบบแล้ว</span><small>กำลังทดสอบ</small></td></tr>
+    <tr><td class="k">กันช่องในตารางนัดทุกช่องที่ 5 ไว้ให้ Walk-in</td><td>สำรองช่องนัดตามสัดส่วนเดียวกัน เปิดได้ทีละคลินิก · นัดของวันนี้ลงได้ทุกช่อง · แพทย์เจ้าของตารางลงเองได้ · นัดที่ลงไว้แล้วไม่ย้าย</td><td class="st"><span class="stt amb">ใส่ในระบบแล้ว</span><small>กำลังทดสอบ</small></td></tr>
+    <tr><td class="k">คิวด่วนแยกหลายกลุ่ม</td><td>คิวด่วน U กลุ่มเดียว รวมฉุกเฉิน พระ อายุ 80 ขึ้นไป VIP</td><td class="st"><span class="stt grn">ตกลงแล้ว</span></td></tr>
+    <tr><td class="k">เช็กอินก่อนเวลานัด 30 นาที</td><td>ตู้เปิด Visit ได้ก่อนเวลานัด 1 ชั่วโมง ตามกติกาเดิม</td><td class="st"><span class="stt grn">รพ. ยืนยันแล้ว</span></td></tr>
+    <tr><td class="k">จอทีวีแสดงคิว Walk-in</td><td>ไม่ทำ ใช้บัตรคิวและเลขห้องตรวจแทน</td><td class="st"><span class="stt grn">ตกลงแล้ว</span></td></tr>
+    <tr><td class="k">เช็กอินออนไลน์ ถามอาการ แพ้ยา สูบบุหรี่</td><td>ทำได้หลัง IT ของโรงพยาบาลส่งตาราง Mapping</td><td class="st"><span class="stt red">รอ IT</span></td></tr>
   </tbody></table></div></div>
+  <div class="strip" style="grid-template-columns:1fr"><div class="if"><b>ผลของการสำรองช่องนัด</b>ช่องนัดล่วงหน้าลดลงตามสัดส่วน (4 : 1 ลดราว 20%) คนไข้นัดอาจได้วันไกลขึ้น · เปิดทีละคลินิก และปิดได้ทันที</div></div>
 </section>
 <section class="slide">
-  <div class="head"><div><div class="sec">ส่วนที่ 3 · ก่อนปีใหม่ และความพร้อมของโรงพยาบาล</div><h2>สิ่งที่ต้องยืนยันก่อนปีใหม่ และสิ่งที่โรงพยาบาลต้องเตรียม</h2><p class="sub">เพื่อขึ้นระบบ 20 ม.ค. และขยายครบทุกคลินิก 26 ก.พ. ตามแผน</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
-  <div class="ph" style="grid-template-columns:1fr 1fr">
-    <div class="card"><h3>Gap ที่ต้องยืนยันก่อนปีใหม่</h3><ul class="dl"><li><span class="dt k">20 พ.ย.</span><span>นโยบาย: คลินิกเต็มให้นัดวันอื่นได้แค่ไหน และใครกำหนดจำนวน Walk-in และนัด<span class="w">ผู้บริหาร</span></span></li><li><span class="dt">4 ธ.ค.</span><span>มีนัดหลายคลินิกในวันเดียว: ตอนนี้ให้ไปช่องเวชระเบียน · จะแก้ตู้ไหม (ยังไม่อยู่ในแผน)<span class="w">เวชระเบียน · OPD · G-54</span></span></li><li><span class="dt">25 ธ.ค.</span><span>คนที่ไปช่องเวชระเบียนเลยโดยไม่ผ่านจุดคัดกรอง ให้ส่งกลับไหม<span class="w">เวชระเบียน · G-03</span></span></li><li><span class="dt">25 ธ.ค.</span><span>ไม่มีบัตรประชาชน เด็ก หรือใช้ Passport ออกบัตรคิวอย่างไร<span class="w">เวชระเบียน · G-07</span></span></li><li><span class="dt">25 ธ.ค.</span><span>ฉุกเฉิน ใบส่งตัว มารับยาต่อ หรือญาติมาแทน ให้บัตรแบบไหน<span class="w">OPD · เวชระเบียน · G-35</span></span></li><li><span class="dt">25 ธ.ค.</span><span>รายงานที่ใช้วัดผลนำร่อง เช่น จำนวนบัตรต่อวัน เวลารอก่อนและหลัง<span class="w">ผู้บริหาร · PM · G-29</span></span></li></ul></div>
-    <div class="card"><h3>โรงพยาบาลต้องเตรียม</h3><ul class="dl"><li><span class="dt k">14 พ.ย.</span><span>เจ้าของโครงการฝั่งโรงพยาบาล<span class="w">ผู้บริหาร</span></span></li><li><span class="dt">27 พ.ย.</span><span>ตารางออกตรวจกรอกใหม่ครบ<span class="w">พยาบาล OPD</span></span></li><li><span class="dt">8 ม.ค.</span><span>มอบหมายพยาบาลประจำจุดคัดกรองช่วงเช้า ให้มาทดสอบและฝึกใช้ 11 ม.ค.<span class="w">หัวหน้าพยาบาล · G-28</span></span></li><li><span class="dt">11 ม.ค.</span><span>อนุมัตินำร่องและเกณฑ์ขยาย<span class="w">ผู้บริหาร</span></span></li><li><span class="dt">11–15 ม.ค.</span><span>คนที่จะทำงานจริงทั้ง 3 จุดมาทดสอบและฝึกใช้ (แทนการอบรมแยก)<span class="w">หน้างาน</span></span></li><li><span class="dt">1 ก.พ.</span><span>พยาบาลพี่เลี้ยงและวันอบรมของรอบขยาย 3 รอบ<span class="w">ผู้บริหาร · หัวหน้าพยาบาล</span></span></li></ul></div>
-  </div>
-  <div class="strip"><div class="if"><b>ถ้าไม่ทัน</b>ข้อซ้ายที่ยังไม่ได้คำตอบ ทีมใช้ข้อเสนอในไฟล์ Gap ไปก่อน แล้วปรับช่วงนำร่อง · ข้อขวาไม่พร้อม วันขึ้นระบบหรือวันขยายเลื่อนตาม (หน้าถัดไป)</div><div class="askx"><b>ขอจากผู้บริหาร</b>เจ้าของโครงการภายใน 14 พ.ย. · ตอบนโยบายภายใน 20 พ.ย. · มอบหมายพยาบาลคัดกรองก่อน 8 ม.ค.</div></div>
-</section>
-<section class="slide">
-  <div class="head"><div><div class="sec">ถ้าเลื่อน</div><h2>ถ้าเรื่องไหนไม่ทัน เป้าหมายไหนเลื่อน</h2><p class="sub">เรียงตามเวลาที่ต้องเกิด · 3 ใน 5 ข้อ ผู้บริหารเป็นคนตัดสินหรือมอบหมาย</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
-  <div class="body"><div class="chain"><div class="hd"><span>ถ้าสิ่งนี้ไม่เกิด</span><span></span><span>จะเกิดอะไรต่อ</span><span></span><span>เป้าหมายที่เลื่อน</span></div><div class="row"><div class="c c1">คำถามและ Flow ไม่จบภายใน 20 พ.ย.<small>หน้างาน · ผู้บริหาร</small></div><div class="ar">→</div><div class="c c2">งานพัฒนาเลื่อน</div><div class="ar">→</div><div class="c c3">ขึ้นระบบหลัง 20 ม.ค.</div></div><div class="row"><div class="c c1">ตารางออกตรวจกรอกไม่ครบภายใน 27 พ.ย.<small>พยาบาล OPD</small></div><div class="ar">→</div><div class="c c2">เวลาบนบัตร V และจำนวนนัดไม่ตรงจริง</div><div class="ar">→</div><div class="c c3">ผลนำร่องเชื่อไม่ได้ · ขยายได้เฉพาะคลินิกที่ครบ</div></div><div class="row"><div class="c c1">ไม่มีพยาบาลประจำจุดคัดกรองช่วงเช้า<small>ผู้บริหาร · หัวหน้าพยาบาล</small></div><div class="ar">→</div><div class="c c2">ออกบัตร V / P / N ไม่ได้</div><div class="ar">→</div><div class="c c3">นำร่องเริ่มไม่ได้</div></div><div class="row"><div class="c c1">DPO ตรวจไม่ทัน 19 ก.พ.<small>DPO</small></div><div class="ar">→</div><div class="c c2">ช่องทางออนไลน์เปิดไม่ได้</div><div class="ar">→</div><div class="c c3">ออนไลน์หลัง 22 มี.ค.</div></div><div class="row"><div class="c c1">ไม่มีพยาบาลพี่เลี้ยงช่วงขยาย<small>ผู้บริหาร · หัวหน้าพยาบาล</small></div><div class="ar">→</div><div class="c c2">รอบนั้นขึ้นไม่ได้ เลื่อนไปต่อท้าย</div><div class="ar">→</div><div class="c c3">ครบทุกคลินิกประมาณกลาง มี.ค.</div></div></div></div>
-</section>
-<section class="slide">
-  <div class="head"><div><div class="sec">รายละเอียด · ช่วงที่ 1 · 2–27 พ.ย. 69</div><h2>ตกลงและเตรียมข้อมูล</h2><p class="sub">เป้าหมาย: ตกลง Flow และได้คำตอบที่ใช้ออกแบบ ภายใน 20 พ.ย. · ช่วงนี้เป็นงานของโรงพยาบาลเป็นหลัก</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
-  <div class="ph">
-    <div class="card"><h3>ต้องเสร็จอะไร · ใครทำ</h3><ul class="dl"><li><span class="dt k">13 พ.ย.</span><span>ตอบคำถามก่อนเริ่มพัฒนา 12 ข้อในไฟล์ Gap ครบแล้ว (รายการอยู่หน้า 3)<span class="w">หัวหน้าพยาบาล OPD · เวชระเบียน</span></span></li><li><span class="dt k">14 พ.ย.</span><span>ตกลง Flow Walk-in / คนไข้นัด / งานตั้งค่าทุกเช้า<span class="w">PM + หน้างาน</span></span></li><li><span class="dt">16–20 พ.ย.</span><span>สรุปความต้องการ และออกแบบหน้าจอ<span class="w">ทีมพัฒนา</span></span></li><li><span class="dt">16–27 พ.ย.</span><span>กรอกตารางออกตรวจใหม่ให้ตรงจริง รวมห้องของแพทย์<span class="w">พยาบาล OPD · กำลังทำ</span></span></li><li><span class="dt">30 พ.ย.–4 ธ.ค.</span><span>นำตารางออกตรวจเข้าระบบ (รวมห้องของแพทย์) และตรวจกับหน้างาน<span class="w">ทีมพัฒนา</span></span></li></ul></div>
-    <div class="side">
-      <div class="card"><h3>ติดอะไร · ต้องมีก่อน</h3><ul><li>คำถาม 12 ข้อ ตอบครบแล้ว 13 พ.ย. <span class="stt grn">ครบ</span></li><li>ยังไม่มีเจ้าของโครงการฝั่งโรงพยาบาล ที่ตัดสินแทนเมื่อความเห็นไม่ตรงกัน <span class="stt red">ยังไม่มี</span></li><li>นโยบาย 2 ข้อ: คลินิกเต็มให้นัดวันอื่นได้แค่ไหน · ใครกำหนดจำนวน Walk-in และนัด <span class="stt amb">รอพิจารณา</span></li></ul></div>
-      <div class="card r"><h3>เสี่ยงอะไร</h3><ul><li>ตารางออกตรวจในระบบตอนนี้ตรงกับจริงประมาณ 5% ถ้ากรอกไม่ครบ เวลาบนบัตร V และจำนวนนัดจะไม่ตรง</li><li>ถ้าเปลี่ยนคำตอบ 12 ข้อหลังเริ่มพัฒนา ต้องแก้งานที่ทำไปแล้ว</li></ul></div>
+  <div class="head"><div><div class="sec">แผนใหม่ · ทำไมเริ่ม 5 ม.ค.</div><h2>ทำไมเริ่มใช้ 5 ม.ค. และทำไมเร็วกว่านี้ยากมาก</h2><p class="sub">ทดสอบ ปรับปรุง และทำคู่มือ เหลือ 11 วันทำการ (11–25 ธ.ค.) · ตามด้วยหยุดปีใหม่ 6 วัน · ทุกช่วงมีงานที่ต้องเสร็จก่อนแล้ว</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
+  <div class="card why np">
+    <div class="wx"><span style="left:0.00%">7 ธ.ค.</span><span style="left:20.00%">14</span><span style="left:40.00%">21</span><span style="left:60.00%">28</span><span style="left:80.00%">4 ม.ค.</span></div>
+    <div style="position:relative">
+      <div class="wl"><div class="wn">ทีมพัฒนา</div><div class="wt"><div class="wb b" style="left:5.71%;width:48.57%"><b>ทดสอบ ปรับปรุง ทำคู่มือ · ตรวจกับความต้องการ 56 ข้อ</b><span>9–25 ธ.ค.</span></div><div class="wm n r" style="left:60.00%"><i></i><b>Deploy<br>28 ธ.ค. / 4 ม.ค.</b></div></div></div>
+      <div class="wl"><div class="wn">เครื่องจริง · ตู้</div><div class="wt"><div class="wb t" style="left:20.00%;width:34.29%"><b>ลองพิมพ์บัตร · อ่านบัตรประชาชน · จอทีวี · Dinsow ทดสอบตู้</b><span>14–25 ธ.ค.</span></div></div></div>
+      <div class="wl"><div class="wn">ตัวเลขก่อนเริ่ม</div><div class="wt"><div class="wb a" style="left:20.00%;width:34.29%"><b>จับเวลารอของคนไข้ชั้นล่างแบบเดิม ไว้เทียบหลังเริ่มใช้</b><span>PM · หน้างาน · 14–25 ธ.ค.</span></div></div></div>
+      <div class="wl"><div class="wn">สอน · ใช้จริง</div><div class="wt"><div class="wb g" style="left:80.00%;width:20.00%"><b>สอน + ลองใช้จริง 4 ม.ค.</b><span>ใช้ต่อ 5 ม.ค. · อายุรกรรมชั้นล่าง</span></div></div></div>
+      <div style="position:absolute;left:120px;right:0;top:-18px;bottom:0;pointer-events:none;z-index:0">
+        <div class="hol" style="left:62.86%;width:17.14%">หยุดปีใหม่</div>
+      </div>
     </div>
   </div>
-  <div class="strip"><div class="if"><b>ถ้าไม่ทัน</b>ตกลง Flow หรือตารางออกตรวจช้ากี่วัน งานพัฒนาเริ่มช้าเท่านั้น วันขึ้นระบบ 20 ม.ค. เลื่อนตาม</div><div class="askx"><b>ขอจากผู้บริหาร</b>กำหนดเจ้าของโครงการภายใน 14 พ.ย. · ตอบนโยบาย 2 ข้อภายใน 20 พ.ย. · ช่วยเร่งให้พยาบาลกรอกตารางออกตรวจให้ครบภายใน 27 พ.ย.</div></div>
+  <div class="body" style="justify-content:flex-start"><div class="card" style="overflow:hidden"><table class="tbl risk">
+    <thead><tr><th>ถ้าจะเริ่มก่อนปีใหม่ ต้อง</th><th>สิ่งที่ต้องยอม</th></tr></thead><tbody>
+    <tr><td class="k">ลดหรือข้ามการทดสอบและปรับปรุง</td><td>ปัญหาและส่วนที่ไม่ตรงความต้องการไปเจอต่อหน้าคนไข้</td></tr>
+    <tr><td class="k">เริ่มช่วง 22–26 ธ.ค.</td><td>ใช้จริงได้ 3–4 วันก็หยุดยาว 6 วัน กลับมาต้องทบทวนกันใหม่ · ช่วงหยุดคนน้อย ถ้ามีปัญหาแก้ไม่ทัน</td></tr>
+    <tr><td class="k">ไม่รอเครื่องจริงและตู้ Dinsow</td><td>บัตรพิมพ์ไม่ออก หรือตู้ขึ้นข้อความผิดวันแรก คิวสะสมที่ช่องเวชระเบียน</td></tr>
+  </tbody></table></div></div>
+  <div class="strip" style="grid-template-columns:1fr"><div class="if"><b>สรุป</b>4 ม.ค. คือวันแรกที่ทดสอบครบ ได้สอนและให้หน้างานลองใช้จริง แล้วใช้ต่อเนื่องตั้งแต่ 5 ม.ค. โดยทีมอยู่หน้างานทุกวัน</div></div>
 </section>
 <section class="slide">
-  <div class="head"><div><div class="sec">รายละเอียด · ช่วงที่ 2 · 23 พ.ย. 69 – 8 ม.ค. 70</div><h2>พัฒนาระบบ Walk-in และคนไข้นัด</h2><p class="sub">เป้าหมาย: ระบบ Walk-in และคนไข้นัดพร้อมให้หน้างานทดสอบ 11 ม.ค. · ทีมพัฒนา 2 คนทำเต็มเวลา</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
-  <div class="ph">
-    <div class="card"><h3>ต้องเสร็จอะไร · ใครทำ</h3><ul class="dl"><li><span class="dt">23 พ.ย.–4 ธ.ค.</span><span>หน้าออกบัตร V / P / N ของพยาบาลคัดกรอง และภาพรวมที่ว่างต่อคลินิก<span class="w">ทีมพัฒนา</span></span></li><li><span class="dt">7–18 ธ.ค.</span><span>หน้าพยาบาลหน้าห้องตรวจ · เลขคิวเข้าห้อง · ตู้เปิด Visit นัด<span class="w">ทีมพัฒนา</span></span></li><li><span class="dt k">21–25 ธ.ค.</span><span>งานเพิ่มจากตรวจโค้ด: หน้ากำหนดห้องแพทย์รายวัน · คิวด่วน · ต่อจอทีวีกับเลขใหม่ (ใบนำทางใช้ของเดิม)<span class="w">ทีมพัฒนา</span></span></li><li><span class="dt k">4–8 ม.ค.</span><span>ทีมทดสอบเองครบทุกกรณี และแก้ไข<span class="w">ทีมพัฒนา</span></span></li></ul></div>
-    <div class="side">
-      <div class="card"><h3>ติดอะไร · ต้องมีก่อน</h3><ul><li>คำตอบจากช่วงที่ 1 โดยเฉพาะที่ว่างนับลดตอนไหน และเวลาบนบัตร V</li><li>ตารางออกตรวจอายุรกรรมเข้าระบบแล้ว ภายใน 4 ธ.ค.</li></ul></div>
-      <div class="card r"><h3>เสี่ยงอะไร</h3><ul><li>หยุดปีใหม่ 29 ธ.ค.–3 ม.ค. แผนไม่มีเวลาสำรอง งานช้าเท่าไรเลื่อนเท่านั้น</li><li>งานเพิ่มจากตรวจโค้ดใช้ 21–25 ธ.ค. เต็ม ถ้าไม่ทันต้องกินเวลาสัปดาห์ทดสอบ 4–8 ม.ค.</li></ul></div>
+  <div class="head"><div><div class="sec">แผนใหม่ · 9 ธ.ค.</div><h2>แผนใหม่: เริ่มใช้ 5 ม.ค. ครบทุกคลินิก 12 ก.พ.</h2><p class="sub">เริ่มที่อายุรกรรมชั้นล่าง แล้วขยาย 2 Phase · Phase ละ 2 สัปดาห์ · เริ่มเร็วกว่าแผนเดิมราว 3 สัปดาห์ ครบเร็วขึ้น 2 สัปดาห์ (เทียบหน้า 9)</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
+  <div class="tgt np">
+    <div class="card ms"><span class="k">ทดสอบ ปรับปรุง · คู่มือเสร็จ</span><span class="d">25 ธ.ค. 69</span><span class="l">ทั้ง Walk-in นัด และออนไลน์ · ตรวจกับความต้องการครบ</span></div>
+    <div class="card"><span class="k">เริ่มใช้</span><span class="d">5 ม.ค. 70</span><span class="l">อายุรกรรมชั้นล่าง · ลองใช้จริง 4 ม.ค. · แก้ภายใน 15 ม.ค.</span></div>
+    <div class="card"><span class="k">Phase 1</span><span class="d">18–29 ม.ค.</span><span class="l">25 คลินิก: อายุรกรรมเฉพาะทาง · หัวใจ · ศัลยกรรม · หู คอ จมูก</span></div>
+    <div class="card"><span class="k">Phase 2 · ครบ</span><span class="d">12 ก.พ. 70</span><span class="l">34 คลินิก: กุมาร · สูติ-นรีเวช · กระดูก · ฟื้นฟู · SMC · Premium</span></div>
+    <div class="card"><span class="k">ออนไลน์ · ทำบัตร · ขอนัด</span><span class="d">ต้น ม.ค. 70</span><span class="l">เสร็จพร้อมกัน 25 ธ.ค. · DPO และ IT รพ. ตรวจก่อนเปิด</span></div>
+  </div>
+  <div class="card why np">
+    <div class="wx"><span style="left:0.00%">7 ธ.ค.</span><span style="left:10.14%">14</span><span style="left:20.29%">21</span><span style="left:30.43%">28</span><span style="left:40.58%">4 ม.ค.</span><span style="left:50.72%">11</span><span style="left:60.87%">18</span><span style="left:71.01%">25</span><span style="left:81.16%">1 ก.พ.</span><span style="left:91.30%">8</span></div>
+    <div style="position:relative">
+      <div class="wl"><div class="wn">ทีมพัฒนา</div><div class="wt"><div class="wb b" style="left:5.80%;width:21.74%"><b>ทดสอบ ปรับปรุง · คู่มือ</b><span>เสร็จ 25 ธ.ค.</span></div><div class="wm n r" style="left:30.43%"><i></i><b>Deploy<br>28 ธ.ค. / 4 ม.ค.</b></div><div class="wb b" style="left:42.03%;width:15.94%"><b>แก้ตาม feedback</b><span>ภายใน 15 ม.ค.</span></div></div></div><div class="wl"><div class="wn">ตารางออกตรวจ</div><div class="wt"><div class="wm a" style="left:46.38%"><i></i><b>Phase 1 ครบ<br>8 ม.ค.</b></div><div class="wm a" style="left:66.67%"><i></i><b>Phase 2 ครบ<br>22 ม.ค.</b></div></div></div><div class="wl"><div class="wn">สอนการใช้งาน</div><div class="wt"><div class="wm a" style="left:40.58%"><i></i><b>สอน + ลองใช้จริง<br>4 ม.ค.</b></div><div class="wm a r" style="left:56.52%"><i></i><b>สอนทุกคน<br>15 ม.ค.</b></div></div></div><div class="wl"><div class="wn">ใช้งานจริง</div><div class="wt"><div class="wb g" style="left:42.03%;width:15.94%"><b>อายุรกรรมชั้นล่าง</b><span>5–15 ม.ค.</span></div><div class="wb g" style="left:60.87%;width:17.39%"><b>Phase 1 · 25 คลินิก</b><span>18–29 ม.ค.</span></div><div class="wb g" style="left:81.16%;width:17.39%"><b>Phase 2 · 34 คลินิก</b><span>1–12 ก.พ.</span></div></div></div>
+      <div style="position:absolute;left:120px;right:0;top:-18px;bottom:0;pointer-events:none;z-index:0">
+        <div class="hol" style="left:31.88%;width:8.70%">หยุดปีใหม่</div>
+      </div>
     </div>
   </div>
-  <div class="strip"><div class="if"><b>ถ้าไม่ทัน</b>พัฒนาช้า 1 สัปดาห์ = ทดสอบกับหน้างานและวันขึ้นระบบเลื่อน 1 สัปดาห์</div><div class="askx"><b>ขอจากผู้บริหาร</b>ตารางออกตรวจอายุรกรรมให้ครบภายใน 4 ธ.ค. เพื่อใช้ทดสอบ</div></div>
+  <div class="src">สอนที่หน้างาน ไม่ต้องจองห้อง · ใช้คู่มือประกอบการสอน · เช็กอินออนไลน์รอตาราง Mapping จาก IT ของโรงพยาบาล</div>
 </section>
 <section class="slide">
-  <div class="head"><div><div class="sec">รายละเอียด · ช่วงที่ 3 · 11 ม.ค. – 5 ก.พ. 70</div><h2>ทดสอบ ขึ้นระบบ และนำร่องอายุรกรรม</h2><p class="sub">เป้าหมาย: ขึ้นระบบ 20 ม.ค. นำร่องอายุรกรรม 2 สัปดาห์ แล้วตัดสินใจขยายภายใน 5 ก.พ.</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
-  <div class="ph">
-    <div class="card"><h3>ต้องเสร็จอะไร · ใครทำ</h3><ul class="dl"><li><span class="dt">11–15 ม.ค.</span><span>ทดสอบและฝึกใช้ตามสถานการณ์จริง โดยคนที่จะทำงานจริงทั้ง 3 จุด: พยาบาลคัดกรอง · พยาบาลหน้าห้องตรวจ · ช่องเวชระเบียน<span class="w">PM + หน้างาน</span></span></li><li><span class="dt k">20 ม.ค.</span><span>ขึ้นระบบจริง (หลังเลิกงาน)<span class="w">ทีมพัฒนา</span></span></li><li><span class="dt">25 ม.ค.–5 ก.พ.</span><span>นำร่องอายุรกรรม · วันแรกทบทวน 15 นาทีก่อนเริ่มงาน · ทีมอยู่หน้างานช่วงเช้า เก็บเวลารอก่อน-หลัง<span class="w">PM + ทีมพัฒนา + หน้างาน</span></span></li><li><span class="dt k">4–5 ก.พ.</span><span>สรุปผลนำร่อง ตัดสินใจขยาย · อบรมคลินิกรอบ 1<span class="w">PM + เจ้าของโครงการ</span></span></li></ul></div>
-    <div class="side">
-      <div class="card"><h3>ติดอะไร · ต้องมีก่อน</h3><ul><li>พยาบาลประจำจุดคัดกรองเบื้องต้นช่วงเช้า <span class="stt amb">รอมอบหมาย</span></li><li>คนที่จะทำงานจริงทั้ง 3 จุดว่างมาทดสอบและฝึกใช้ 11–15 ม.ค.</li><li>เกณฑ์ว่านำร่องได้ผลแค่ไหนจึงขยาย <span class="stt amb">ยังไม่มี</span></li></ul></div>
-      <div class="card r"><h3>เสี่ยงอะไร</h3><ul><li>ไม่มีพยาบาลคัดกรอง ออกบัตร V / P / N ไม่ได้ ต้องกลับไปเปิด Visit แบบเดิม</li><li>เช้าไม่ได้ตั้งห้องแพทย์หรือจำนวน Walk-in ออกเลขคิวเข้าห้องไม่ได้</li><li>ช่วงแรกคนไข้ไม่คุ้น อาจแออัดหน้าตู้และจุดคัดกรอง</li></ul></div>
-    </div>
+  <div class="head"><div><div class="sec">แผนใหม่ · แบ่ง Phase</div><h2>60 คลินิกที่ใช้ระบบคิว แบ่งเป็น 3 ช่วง</h2><p class="sub">นับจากคลินิกที่เปิดระบบคิวในแบบฟอร์มตารางออกตรวจ · ป้ายแดง = คลินิกที่ยังไม่ได้กรอกตารางออกตรวจ (ข้อมูล ณ 9 ธ.ค.)</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
+  <div class="phx">
+    <div class="card"><div class="when">4–15 ม.ค. · 4 ม.ค. สอนและลองใช้จริง</div><h3>อายุรกรรมชั้นล่าง</h3><div class="n">1 คลินิก · ใช้จริงก่อน รับ feedback และแก้</div><ul>
+      <li><b>ห้องตรวจอายุรกรรม</b><br>แพทย์เวียน รู้ตารางเป็นรายเดือน · พยาบาลกำหนดห้องให้แพทย์ทุกเช้าในระบบ ไม่ต้องกรอกตารางล่วงหน้า</li>
+      <li><b>คนไข้นัด (ลงชื่อแพทย์กลาง)</b><br>บัตรจากตู้ยังไม่มีเลขห้อง พยาบาลเลือกแพทย์แล้วออกเลขห้องตรวจให้ (ตอบแล้ว 19 พ.ย.)</li>
+    </ul><div class="ft"><b>ทำไมเริ่มที่นี่</b> คลินิกนำร่องที่ตกลงไว้ตั้งแต่แผนเดิม · Walk-in ราว 127 คนต่อวัน ถ้าผ่านที่นี่ คลินิกอื่นผ่านได้</div></div>
+    <div class="card p1"><div class="when">18–29 ม.ค. · สอนทุกคน 15 ม.ค.</div><h3>Phase 1</h3><div class="n">25 คลินิก · ตารางต้องครบภายใน 8 ม.ค.</div><ul>
+      <li><b>อายุรกรรมเฉพาะทาง ชั้นบน<em>9 คลินิก</em></b><br>ผิวหนัง · ปอด · ประสาท · ข้อ<span class="miss">ยังไม่กรอก</span> · ไต · ทางเดินอาหาร · เลือด · NCD1 · ประกันสังคม</li>
+      <li><b>ศูนย์โรคหัวใจ<em>6 คลินิก</em></b><br>อายุรกรรมหัวใจ · warfarin · หัวใจล้มเหลว · ศัลยกรรมหัวใจ · ติดตามหลังนอน รพ. · เครื่องกระตุ้นหัวใจ<span class="miss">ยังไม่กรอก</span></li>
+      <li><b>ศัลยกรรม<em>9 คลินิก</em></b><br>ห้องตรวจศัลยกรรม · ทางเดินปัสสาวะ · หลอดเลือด · ประสาท · เด็ก · ตกแต่ง · นัดจาก ER / Ward · Refer</li>
+      <li><b>หู คอ จมูก<em>1 คลินิก</em></b></li>
+    </ul><div class="ft"><b>ทำไมกลุ่มนี้</b> อายุรกรรมเฉพาะทางและหัวใจ Flow ใกล้ชั้นล่าง พยาบาลช่วยกันได้ · ศัลยกรรมกรอกตารางครบแล้ว · ยังไม่กรอก 2 คลินิก</div></div>
+    <div class="card p2"><div class="when">1–12 ก.พ. · เรียนพร้อมกัน 15 ม.ค.</div><h3>Phase 2</h3><div class="n">34 คลินิก · ตารางต้องครบภายใน 22 ม.ค.</div><ul>
+      <li><b>กุมารเวชกรรม<em>12 คลินิก</em></b><br>OPD กุมาร (ยังไม่มีห้อง อาจเป็นแพทย์เวียน) และคลินิกเฉพาะทางเด็ก 11</li>
+      <li><b>สูติกรรม<em>6 คลินิก</em> · นรีเวช<em>4 คลินิก</em></b><br>ฝากครรภ์ · หลังคลอด · ส่งเสริมการมีบุตร · มารดาและทารก · วางแผนครอบครัว · อัลตราซาวด์ · นรีเวช · Tumor · Colposcope<span class="miss">ยังไม่กรอก</span> · เคมีบำบัด<span class="miss">ยังไม่กรอก</span></li>
+      <li><b>ศัลยกรรมกระดูก<em>7 คลินิก</em></b><br>ห้องตรวจกระดูก<span class="miss">ยังไม่กรอก</span> และคลินิกเฉพาะทาง 6</li>
+      <li><b>เวชกรรมฟื้นฟู<em>2 คลินิก</em></b><span class="miss">ยังไม่กรอกทั้งแผนก</span></li>
+      <li><b>SMC<em>2 คลินิก</em> · Premium<em>1 คลินิก</em></b><br>คลินิกนอกเวลา / มีค่าใช้จ่าย Flow ต่างจากที่อื่น</li>
+    </ul><div class="ft"><b>ทำไมกลุ่มนี้</b> คลินิกที่ยังไม่กรอก 5 ใน 7 อยู่กลุ่มนี้ จึงมีเวลาเพิ่ม 2 สัปดาห์ · กุมารส่วนใหญ่เป็นคลินิกเล็ก</div></div>
   </div>
-  <div class="strip"><div class="if"><b>ถ้าไม่ทัน</b>นำร่องเลื่อน การตัดสินใจขยายเลื่อน วันครบทุกคลินิก 26 ก.พ. เลื่อนตาม</div><div class="askx"><b>ขอจากผู้บริหาร</b>มอบหมายพยาบาลคัดกรองภายใน 8 ม.ค. (ให้มาทดสอบและฝึกใช้ 11 ม.ค.) · อนุมัตินำร่องและเกณฑ์ขยายภายใน 11 ม.ค.</div></div>
 </section>
 <section class="slide">
-  <div class="head"><div><div class="sec">รายละเอียด · ช่วงที่ 4 · 25 ม.ค. – 22 มี.ค. 70</div><h2>บริการออนไลน์: ทำบัตรและขอนัด</h2><p class="sub">เป้าหมาย: เปิดใช้ 22 มี.ค. · ทำคู่กับช่วงนำร่อง ทีมพัฒนาชุดเดียวกัน · ไม่กระทบระบบ Walk-in และคนไข้นัด</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
-  <div class="ph">
-    <div class="card"><h3>ต้องเสร็จอะไร · ใครทำ</h3><ul class="dl"><li><span class="dt">25 ม.ค.–5 ก.พ.</span><span>ระบบความปลอดภัยของช่องทางที่เปิดให้คนภายนอก<span class="w">ทีมพัฒนา</span></span></li><li><span class="dt">8 ก.พ.–5 มี.ค.</span><span>ทำบัตรออนไลน์ · ขอนัดและเลื่อนนัดออนไลน์<span class="w">ทีมพัฒนา</span></span></li><li><span class="dt k">25 ม.ค.–19 ก.พ.</span><span>ตรวจข้อความความยินยอม และระยะเวลาเก็บข้อมูล<span class="w">DPO รพ.</span></span></li><li><span class="dt">8–19 มี.ค.</span><span>ทดสอบความปลอดภัย · ห้องบัตรและเจ้าหน้าที่นัดหมายทดสอบ<span class="w">ทีมพัฒนา · IT รพ. · หน้างาน</span></span></li><li><span class="dt k">22 มี.ค.</span><span>เปิดใช้ ถ้าหมอพร้อมยังไม่พร้อม เจ้าหน้าที่โทรแจ้งผลไปก่อน<span class="w">PM</span></span></li></ul></div>
-    <div class="side">
-      <div class="card"><h3>ติดอะไร · ต้องมีก่อน</h3><ul><li>ระดับการยืนยันตัวตนที่โรงพยาบาลยอมรับได้ ต้องตัดสินภายใน 25 ม.ค. <span class="stt amb">รอพิจารณา</span></li><li>DPO ตรวจข้อความให้เสร็จภายใน 19 ก.พ. <span class="stt amb">รออนุมัติ</span></li><li>หมอพร้อม: ใครเป็นเจ้าภาพ เชื่อมได้เมื่อไร <span class="stt red">ยังไม่มีกำหนด</span></li></ul></div>
-      <div class="card r"><h3>เสี่ยงอะไร</h3><ul><li>นำร่องมีปัญหามาก ทีมต้องแบ่งเวลาไปแก้ งานออนไลน์จะช้าลง</li><li>ไม่มีหมอพร้อม คนไข้รู้ผลทางโทรศัพท์อย่างเดียว เจ้าหน้าที่ต้องโทรเอง</li></ul></div>
-    </div>
-  </div>
-  <div class="strip"><div class="if"><b>ถ้าไม่ทัน</b>DPO ไม่ทัน 19 ก.พ. เปิด 22 มี.ค. ไม่ได้ · ส่วนเตือนนัดและเช็กอินออนไลน์เริ่มได้หลัง IT เชื่อมหมอพร้อมเท่านั้น</div><div class="askx"><b>ขอจากผู้บริหาร</b>ตัดสินระดับยืนยันตัวตนภายใน 25 ม.ค. · ให้ DPO เสร็จภายใน 19 ก.พ. · กำหนดเจ้าภาพและวันเชื่อมหมอพร้อม</div></div>
+  <div class="head"><div><div class="sec">แผนใหม่ · เงื่อนไข</div><h2>เพื่อเข้าสอนและให้ลองใช้จริง 4 ม.ค. ต้องได้สิ่งเหล่านี้</h2><p class="sub">4 ม.ค. ทีมเข้าแนะนำ สอน และให้อายุรกรรมชั้นล่างลองใช้จริง · ใช้ต่อเนื่องใช้ 5 ม.ค. · ป้ายเขียว = ได้แล้ว · เหลือง = รอยืนยัน · แดง = ยังไม่ได้</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
+  <div class="body" style="justify-content:flex-start"><div class="card" style="overflow:hidden"><table class="tbl cond">
+    <thead><tr><th>ต้องได้อะไร</th><th>ภายใน</th><th>ใคร</th><th>สถานะ</th><th>ถ้าไม่ได้ตามวัน จะเกิดอะไร</th></tr></thead><tbody><tr><td class="k">ทดสอบและปรับปรุง · ตรวจกับความต้องการ 56 ข้อ บนระบบทดลอง</td><td class="dt">25 ธ.ค.</td><td class="o">ทีมพัฒนา</td><td class="st"><span class="stt amb">กำลังทำ</span></td><td>Deploy และวันลองใช้จริง 4 ม.ค. ต้องเลื่อนตาม</td></tr><tr><td class="k">ออกแบบและแก้หน้าเรียกคิวให้ใช้ง่ายขึ้น</td><td class="dt">25 ธ.ค.</td><td class="o">ทีมพัฒนา</td><td class="st"><span class="stt amb">กำลังออกแบบ</span></td><td>ใช้หน้าเรียกคิวชุดแรกไปก่อน แล้วปรับช่วง 5–15 ม.ค.</td></tr><tr><td class="k">คู่มือการใช้งาน สำหรับสอนและให้หน้างานเปิดดู</td><td class="dt">25 ธ.ค.</td><td class="o">ทีมพัฒนา</td><td class="st"><span class="stt amb">กำลังทำ</span></td><td>สอน 4 ม.ค. ได้ แต่หน้างานไม่มีเอกสารเปิดดูเอง</td></tr><tr><td class="k">Deploy ขึ้นระบบจริง (28 ธ.ค. หรือเช้า 4 ม.ค.)</td><td class="dt">4 ม.ค.</td><td class="o">PM · IT รพ.</td><td class="st"><span class="stt grn">ตกลงแล้ว</span></td><td class="nt">ไม่กระทบ · เหลือเลือกวัน (28 ธ.ค. ต้องมีคนเฝ้าช่วงหยุด)</td></tr><tr><td class="k">เครื่องอ่านบัตรและเครื่องพิมพ์บัตรที่ช่องออกบัตร</td><td class="dt">–</td><td class="o">รพ.</td><td class="st"><span class="stt grn">มีอยู่แล้ว</span></td><td class="nt">ไม่กระทบ · ระหว่างนี้ทดสอบกับเครื่องพิมพ์ของทีม</td></tr><tr><td class="k">Dinsow ทดสอบตู้ของ Dinsow กับระบบใหม่</td><td class="dt">25 ธ.ค.</td><td class="o">Dinsow</td><td class="st"><span class="stt amb">รอยืนยัน</span></td><td>ตู้ Dinsow ขึ้นข้อความผิดเมื่อ Walk-in มาเปิด Visit</td></tr><tr><td class="k">เก็บเวลารอของอายุรกรรมชั้นล่าง ก่อนเริ่มใช้</td><td class="dt">25 ธ.ค.</td><td class="o">PM · หน้างาน</td><td class="st"><span class="stt amb">รอยืนยัน</span></td><td>ไม่มีตัวเลขยืนยันว่าดีขึ้น</td></tr><tr><td class="k">สัดส่วนนัด : Walk-in และคลินิกที่เปิดสำรองช่องนัด</td><td class="dt">25 ธ.ค.</td><td class="o">ผู้บริหาร · หัวหน้าพยาบาล</td><td class="st"><span class="stt amb">รอพิจารณา</span></td><td class="nt">ไม่กระทบ 4 ม.ค. · เรียกตามเวลาที่ออกเลข และไม่สำรองช่องไปก่อน</td></tr><tr><td class="k">สอนทุกคน 1 วัน (หลังปรับปรุง ก่อน Phase 1)</td><td class="dt">15 ม.ค.</td><td class="o">PM · หัวหน้าพยาบาล</td><td class="st"><span class="stt grn">กำหนดแล้ว</span></td><td>Phase 1 เลื่อนตาม · ไม่กระทบ 4 ม.ค.</td></tr><tr><td class="k">ตารางออกตรวจครบ: Phase 1 ขาด 2 · Phase 2 ขาด 5</td><td class="dt">8 / 22 ม.ค.</td><td class="o">พยาบาลแต่ละแผนก</td><td class="st"><span class="stt red">ขาด 7</span></td><td>คลินิกนั้นเลื่อนไป Phase ถัดไป · ไม่กระทบ 4 ม.ค.</td></tr><tr><td class="k">DPO ตรวจข้อความความยินยอม · IT รพ. ตรวจทางเข้าจากภายนอก</td><td class="dt">ต้น ม.ค.</td><td class="o">DPO · IT รพ.</td><td class="st"><span class="stt amb">รอยืนยัน</span></td><td>ทำบัตรและขอนัดออนไลน์เปิดช้า · ไม่กระทบ 4 ม.ค.</td></tr><tr><td class="k">ตาราง Mapping สำหรับเช็กอินออนไลน์</td><td class="dt">–</td><td class="o">IT รพ.</td><td class="st"><span class="stt red">ยังไม่ได้</span></td><td>เช็กอินออนไลน์เริ่มพัฒนาไม่ได้ · ไม่กระทบ 4 ม.ค.</td></tr></tbody></table></div></div>
+  <div class="strip" style="grid-template-columns:1fr"><div class="if"><b>ถ้าไม่ทัน</b>ข้อที่มีวันก่อน 4 ม.ค. ข้อใดไม่ได้ วันสอนและลองใช้จริง 4 ม.ค. และวันเริ่มใช้ 5 ม.ค. เลื่อนตาม · ตารางออกตรวจ ออนไลน์ และเช็กอินไม่กระทบวันเริ่ม</div></div>
 </section>
 <section class="slide">
-  <div class="head"><div><div class="sec">รายละเอียด · ช่วงที่ 5 · 8 – 26 ก.พ. 70</div><h2>ขยายครบทุกคลินิก</h2><p class="sub">เป้าหมาย: อีก 10 กลุ่มคลินิก แบ่ง 3 รอบ รอบละ 1 สัปดาห์ ครบ 26 ก.พ. · อบรมรอบถัดไประหว่างสัปดาห์ก่อนขึ้น</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
-  <div class="ph">
-    <div class="card"><h3>ต้องเสร็จอะไร · ใครทำ</h3><table class="rounds"><tr><td>นำร่อง</td><td>อายุรกรรม (10 คลินิกย่อย)</td><td>25 ม.ค.–5 ก.พ.</td></tr><tr><td>รอบ 1</td><td>ศัลยกรรม · ศัลยกรรมกระดูก · หู คอ จมูก · เวชกรรมฟื้นฟู (19)</td><td>8–12 ก.พ.</td></tr><tr><td>รอบ 2</td><td>กุมารเวชกรรม · ศูนย์โรคหัวใจ (18)</td><td>15–19 ก.พ.</td></tr><tr><td>รอบ 3</td><td>สูติกรรม · นรีเวช · คลินิกพิเศษ SMC · Premium (13)</td><td>22–26 ก.พ.</td></tr></table><p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">ตัวเลขในวงเล็บ = คลินิกย่อยที่เปิดระบบคิว · รอบ 1 กลุ่มศัลย์ใช้ Flow คล้ายกัน · รอบ 2 คลินิกใหญ่ · รอบ 3 สูติ-นรีเวชและคลินิกพิเศษ · คลินิกที่ตารางยังไม่ครบเลื่อนไปรอบถัดไป</p></div>
-    <div class="side">
-      <div class="card"><h3>ติดอะไร · ต้องมีก่อน</h3><ul><li>ผลนำร่องผ่านเกณฑ์ และเจ้าของโครงการอนุมัติขยาย (5 ก.พ.)</li><li>คลินิกนั้นกรอกตารางออกตรวจครบแล้ว</li><li>พยาบาลพี่เลี้ยงจากอายุรกรรมที่ผ่านนำร่อง <span class="stt amb">รอพิจารณา</span></li><li>พยาบาลคัดกรองและพยาบาลหน้าห้องตรวจของแต่ละคลินิกผ่านการอบรม</li></ul></div>
-      <div class="card r"><h3>เสี่ยงอะไร</h3><ul><li>รอบละ 1 สัปดาห์ ปัญหาของรอบก่อนยังแก้ไม่หมด รอบถัดไปก็ขึ้นแล้ว</li><li>ทีมต้องแบ่งไปดูหน้างานหลายคลินิกพร้อมกัน งานออนไลน์ (8 ก.พ.–5 มี.ค.) อาจช้า</li><li>ไม่มีพยาบาลพี่เลี้ยง หรือคลินิกที่ตารางยังไม่ครบ ต้องเลื่อนไปรอบหลัง</li></ul></div>
-    </div>
+  <div class="head"><div><div class="sec">แผนใหม่ · ความเสี่ยง</div><h2>ความเสี่ยงของแผนใหม่ และวิธีรับมือ</h2><p class="sub">ช่วงสำรองก่อนใช้จริงหายไป · ช่วง 5–15 ม.ค. เป็นทั้งช่วงใช้จริงและช่วงแก้</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
+  <div class="body" style="justify-content:flex-start"><div class="card" style="overflow:hidden"><table class="tbl risk">
+    <thead><tr><th>ความเสี่ยง</th><th>จะเกิดอะไร</th><th>รับมืออย่างไร</th><th>ระดับ</th></tr></thead><tbody>
+    <tr><td class="k">ทดสอบแล้วพบส่วนที่ไม่ตรงความต้องการ</td><td>ต้องแก้ให้เสร็จก่อน 25 ธ.ค. ถ้าแก้ไม่ทัน วันลองใช้จริง 4 ม.ค. และวันเริ่มใช้เลื่อน</td><td>ตรวจทีละข้อ เริ่มแล้ว 9 ธ.ค. · ส่วนที่ไม่กระทบวันแรกแก้ช่วง 5–15 ม.ค.</td><td class="lvl"><span class="lv h">สูง</span></td></tr>
+    <tr><td class="k">หน้างานได้ลองแค่วันเดียว</td><td>หน้างานเห็นระบบครั้งแรกและลองใช้จริงวันที่ 4 ม.ค. แล้วใช้ต่อเนื่องวันถัดไป ปัญหาบางส่วนจะไปเจอต่อหน้าคนไข้</td><td>ทีมอยู่หน้างานทุกเช้า 5–15 ม.ค. แก้ภายในวัน · สอนทุกคน 15 ม.ค. หลังปรับปรุง · มีคู่มือให้เปิดดู</td><td class="lvl"><span class="lv h">สูง</span></td></tr>
+    <tr><td class="k">ขึ้นระบบกระทบทุกคลินิก</td><td>การขึ้นระบบแก้ส่วนที่ทุกคลินิกใช้ร่วมกัน ถ้าพลาด คลินิกที่ยังไม่ใช้คิวใหม่ก็ได้รับผล · ติดช่วงหยุดปีใหม่</td><td>ซ้อมขั้นตอนบนระบบทดสอบ · เปิดคิวใหม่ทีละคลินิกด้วยสวิตช์ ปิดกลับแบบเดิมได้ทันที</td><td class="lvl"><span class="lv h">สูง</span></td></tr>
+    <tr><td class="k">ระบบล่มช่วงเช้า</td><td>ช่องเวชระเบียนออกบัตรไม่ได้ คิวสะสม</td><td>เตรียมบัตรพิมพ์ล่วงหน้า และขั้นตอนกลับไปเปิด Visit แบบเดิม · ซ้อมวันลองใช้จริง 4 ม.ค.</td><td class="lvl"><span class="lv h">สูง</span></td></tr>
+    <tr><td class="k">แพทย์เวียนชั้นล่าง</td><td>เช้าไหนพยาบาลไม่ได้กำหนดห้องให้แพทย์ คนไข้ของแพทย์คนนั้นออกเลขคิวห้องตรวจไม่ได้</td><td>ระบบพาไปหน้ากำหนดห้องก่อน · สอนให้เป็นงานแรกของทุกเช้า</td><td class="lvl"><span class="lv m">กลาง</span></td></tr>
+    <tr><td class="k">คนไข้ไม่คุ้น</td><td>เลขคิว 2 เลข (เลขเดิมใช้แล็บ ยา การเงิน · เลขห้องตรวจ) · คิวด่วน U ถูกเรียกก่อน · บัตร P / N ให้มาวันอื่น อาจถูกร้องเรียน</td><td>ป้าย คำอธิบายบนบัตร คนช่วยแนะนำช่วงแรก · ผู้บริหารประกาศนโยบายก่อนเริ่ม</td><td class="lvl"><span class="lv m">กลาง</span></td></tr>
+    <tr><td class="k">ขยายเร็ว ทีมแบ่งตัวไม่พอ</td><td>Phase ละ 2 สัปดาห์ ปัญหาของรอบก่อนยังแก้ไม่หมด รอบถัดไปก็ขึ้นแล้ว · ออนไลน์เปิดต้น ม.ค. ช่วงเดียวกัน</td><td>พยาบาลพี่เลี้ยงจากชั้นล่าง · คลินิกที่ไม่พร้อมเลื่อนไป Phase ถัดไป · ออนไลน์เขียนเสร็จแล้ว ไม่ต้องพัฒนาเพิ่ม</td><td class="lvl"><span class="lv m">กลาง</span></td></tr>
+  </tbody></table></div></div>
+  <div class="strip"><div class="if"><b>ถ้าเริ่ม 5 ม.ค. แล้วมีปัญหามาก</b>ปิดสวิตช์กลับไปแบบเดิมได้ภายในวัน · แก้แล้วเริ่มใหม่ Phase 1 เลื่อนตามจำนวนวันที่หยุด</div><div class="askx"><b>ขอตัดสินในที่ประชุมนี้</b>1. เห็นชอบแผน 5 ม.ค. / 12 ก.พ. และวัน Deploy · 2. ผู้ตัดสินหยุดหรือไปต่อช่วง 5–15 ม.ค. · 3. สัดส่วนนัด : Walk-in และการสำรองช่องนัด (เช่น 4 : 1) · 4. เร่งตารางออกตรวจ 7 คลินิก · 5. ให้ IT ส่งตาราง Mapping</div></div>
+</section>
+<section class="slide">
+  <div class="head"><div><div class="sec">เทียบแผนเดิม</div><h2>แผนใหม่เทียบกับแผนเดิม (13 พ.ย. 69)</h2><p class="sub">ใช้ตอบเมื่อถามว่าเร็วขึ้นเท่าไร</p></div><span class="logo" role="img" aria-label="Ayodia"></span></div>
+  <div class="body" style="justify-content:center;align-items:center">
+    <div class="card" style="padding:8px 10px;min-width:860px"><table style="width:100%;border-collapse:collapse">
+      <thead><tr><th style="text-align:left;padding:10px 18px;font-size:13px;color:var(--muted)"></th><th style="text-align:left;padding:10px 18px;font-size:13px;color:var(--muted)">แผนเดิม · 13 พ.ย.</th><th style="text-align:left;padding:10px 18px;font-size:13px;color:var(--navy)">แผนใหม่ · 9 ธ.ค.</th><th style="text-align:left;padding:10px 18px;font-size:13px;color:var(--muted)"></th></tr></thead>
+      <tbody>
+<tr><td style="padding:11px 18px;font-weight:700;color:var(--ink-2)">อายุรกรรมชั้นล่าง</td><td style="padding:11px 18px;font-size:19px;font-weight:700;color:var(--muted);text-decoration:line-through">25 ม.ค.–5 ก.พ.</td><td style="padding:11px 18px;font-size:23px;font-weight:800;color:var(--navy)">4–15 ม.ค.</td><td style="padding:11px 18px;color:var(--muted);font-size:14px">สอนและลองใช้จริง 4 · ใช้ต่อ 5 · เร็วขึ้นราว 3 สัปดาห์</td></tr><tr><td style="padding:11px 18px;font-weight:700;color:var(--ink-2)">ขยายคลินิกอื่น</td><td style="padding:11px 18px;font-size:19px;font-weight:700;color:var(--muted);text-decoration:line-through">8–26 ก.พ.</td><td style="padding:11px 18px;font-size:23px;font-weight:800;color:var(--navy)">18 ม.ค.–12 ก.พ.</td><td style="padding:11px 18px;color:var(--muted);font-size:14px">เดิม 3 รอบ รอบละ 1 สัปดาห์ → Phase 1 18–29 ม.ค. · Phase 2 1–12 ก.พ.</td></tr><tr><td style="padding:11px 18px;font-weight:700;color:var(--ink-2)">ครบทุกคลินิก</td><td style="padding:11px 18px;font-size:19px;font-weight:700;color:var(--muted);text-decoration:line-through">26 ก.พ.</td><td style="padding:11px 18px;font-size:23px;font-weight:800;color:var(--navy)">12 ก.พ.</td><td style="padding:11px 18px;color:var(--muted);font-size:14px">เร็วขึ้น 2 สัปดาห์</td></tr><tr><td style="padding:11px 18px;font-weight:700;color:var(--ink-2)">เปิดบริการออนไลน์</td><td style="padding:11px 18px;font-size:19px;font-weight:700;color:var(--muted);text-decoration:line-through">22 มี.ค.</td><td style="padding:11px 18px;font-size:23px;font-weight:800;color:var(--navy)">ต้น ม.ค.</td><td style="padding:11px 18px;color:var(--muted);font-size:14px">ทำบัตร · ขอนัด เร็วขึ้นราว 2 เดือน · เช็กอินรอตาราง Mapping จาก IT</td></tr>
+      </tbody></table></div>
   </div>
-  <div class="strip"><div class="if"><b>ถ้าไม่ทัน</b>รอบไหนไม่พร้อม เลื่อนไปต่อท้าย ครบทุกคลินิกประมาณกลาง มี.ค. แทน 26 ก.พ.</div><div class="askx"><b>ขอจากผู้บริหาร</b>จัดพยาบาลพี่เลี้ยงและวันอบรมของแต่ละรอบ ตัดสินภายใน 1 ก.พ.</div></div>
 </section>
 </div></div>
 <div id="bar">

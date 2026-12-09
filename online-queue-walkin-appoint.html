@@ -89,7 +89,7 @@ footer a{color:var(--accent)}
   <span class="eyebrow">HA.OS · คิว Walk-in และบริการออนไลน์</span>
   <h1>Flow Walk-in และนัดหมาย (To-Be)</h1>
   <p class="lead">ภาพรวมทีละขั้นตาม Flow ที่หน้างานเล่าเมื่อ 28 ต.ค. 2569 แต่ละคอลัมน์คือคนหรือจุดที่ทำงานนั้น อ่านจากบนลงล่างตามเลขขั้น ป้ายแดงคือข้อที่ยังต้องถาม กดแล้วไปที่คำถามในหน้า To-Be</p>
-  <div class="meta"><span>28 ต.ค. 2569 · ปรับ 19 พ.ย.</span><span>ภาษาหน้างาน</span></div>
+  <div class="meta"><span>28 ต.ค. 2569 · ปรับ 9 ธ.ค. (ย้ายจุดออกบัตรไปเวชระเบียน)</span><span>ภาษาหน้างาน</span></div>
   <div class="links"><a href="online-queue-flow.html">รายละเอียดและคำถาม (To-Be) →</a><a href="online-queue-asis.html">ระบบเดิม (As-Is) →</a></div>
 </header>
 
@@ -97,7 +97,7 @@ footer a{color:var(--accent)}
   <h2>ก่อนเริ่ม: ตั้งค่าเช้าทุกวัน</h2>
   <div class="cards">
     <div class="card"><h3>1. กำหนดห้องให้แพทย์ (หน้าใหม่)</h3><p>พยาบาลดูว่าแพทย์ที่ออกตรวจวันนี้อยู่ห้องไหน ห้องจากตารางขึ้นให้เลย กำหนดเฉพาะคนที่ยังไม่มีห้อง · ตอนนี้ระบบไม่มีหน้านี้</p><p class="s">ถ้ายังไม่ตั้ง ออกบัตรคิวห้องตรวจไม่ได้ <a class="qq" href="online-queue-flow.html#j6">6.1</a></p></div>
-    <div class="card"><h3>2. ตั้งจำนวน Walk-in</h3><p>พยาบาลตั้งที่ Dashboard ต่อคลินิกหลัก ประเมินจากตารางออกตรวจและนัดที่ลงไว้</p><p class="s">ตั้งได้แค่จำนวน Walk-in <a class="qq" href="online-queue-flow.html#j6">6.2</a></p></div>
+    <div class="card"><h3>2. ตั้งจำนวน Walk-in</h3><p>คลินิกประเมินจากตารางออกตรวจและนัดที่ลงไว้ แล้วแจ้งเวชระเบียนตั้งที่ Dashboard ต่อคลินิกหลัก</p><p class="s">ตั้งได้แค่จำนวน Walk-in <a class="qq" href="online-queue-flow.html#j6">6.2</a></p></div>
     <div class="card"><h3>เลขคิวห้องตรวจ</h3><span class="big">{ห้อง}-{ประเภท}{ลำดับ}</span><p class="s">เลขห้อง 2 หลัก · ตัวอักษรประเภทคิว (ปกติ / ด่วน) · เลขรัน 3 หลัก <a class="qq" href="online-queue-flow.html#j1">1.6</a></p></div>
   </div>
 </section>
@@ -111,15 +111,15 @@ footer a{color:var(--accent)}
       <div class="lane" style="grid-column:4"></div><div class="lane" style="grid-column:5"></div><div class="lane" style="grid-column:6"></div>
       <div class="lh pt" style="grid-column:1">คนไข้<small>เครื่องกดบัตรคิว</small></div>
       <div class="lh ks" style="grid-column:2">ตู้ Kiosk<small>ตรวจสิทธิ</small></div>
-      <div class="lh ns" style="grid-column:3">พยาบาลคัดกรองเบื้องต้น<small>จองคิว Walk-in + Dashboard</small></div>
-      <div class="lh mr" style="grid-column:4">ช่องเวชระเบียน<small>หน้าเดิม</small></div>
+      <div class="lh mr" style="grid-column:3">ช่องเวชระเบียน · ออกบัตร<small>จองคิว Walk-in + Dashboard</small></div>
+      <div class="lh mr" style="grid-column:4">ช่องเวชระเบียน · เปิด Visit<small>หน้าเดิม</small></div>
       <div class="lh ns" style="grid-column:5">พยาบาลหน้าห้องตรวจ<small>ซักประวัติ / เปิด Visit / นัด</small></div>
       <div class="lh dr" style="grid-column:6">แพทย์<small>จอ TV คิว</small></div>
 
       <div class="b c-pt" style="grid-column:1;grid-row:2"><span class="t"><span class="no">1</span>มาถึง กดบัตรคิวเอง</span><span class="s">เลขรันตามลำดับกด ไม่เชื่อม HA.OS</span><span class="go">→ ตู้ตรวจสิทธิ</span></div>
-      <div class="b c-ks" style="grid-column:2;grid-row:3"><span class="t"><span class="no">2</span>ตรวจสิทธิ</span><span class="s">ต้องแก้ตู้ไม่ให้ Walk-in เปิด Visit เอง · ไม่มีใบสิทธิแยก · ช่วงแรกอาจยังไม่มีตู้ เวชระเบียนตรวจสิทธิแทน <a class="qq" href="online-queue-flow.html#j1">1.1 ลำดับ</a></span><span class="go">→ รอพยาบาลเรียกตามเลข</span></div>
-      <div class="b c-ns" style="grid-column:3;grid-row:4"><span class="t"><span class="no">3</span>ซักประวัติเบื้องต้น</span><span class="s">มาทำอะไร ต้องไปคลินิกไหน · เสียบบัตร / ค้น HN <a class="qq" href="online-queue-flow.html#j1">1.4</a></span></div>
-      <div class="b c-ns dec" style="grid-column:3;grid-row:5"><span class="t"><span class="no">4</span>ดู Dashboard คลินิกหลัก</span><span class="s">มีนัดวันนี้ → ไปตู้ เปิด Visit นัด<br>ว่าง → <span class="tk v">V</span> · เต็ม มี HN → <span class="tk p">P</span> · เต็ม ไม่มี HN → <span class="tk n">N</span> <a class="qq" href="online-queue-flow.html#j1">1.2</a></span><span class="go">พิมพ์บัตร ยื่นให้คนไข้</span></div>
+      <div class="b c-ks" style="grid-column:2;grid-row:3"><span class="t"><span class="no">2</span>ตรวจสิทธิ</span><span class="s">ต้องแก้ตู้ไม่ให้ Walk-in เปิด Visit เอง · ไม่มีใบสิทธิแยก · ช่วงแรกอาจยังไม่มีตู้ เวชระเบียนตรวจสิทธิแทน <a class="qq" href="online-queue-flow.html#j1">1.1 ลำดับ</a></span><span class="go">→ รอช่องเวชระเบียนเรียกตามเลข</span></div>
+      <div class="b c-mr" style="grid-column:3;grid-row:4"><span class="t"><span class="no">3</span>ถามว่ามาเรื่องอะไร</span><span class="s">ต้องไปคลินิกไหน (ไม่ซักประวัติ) · เสียบบัตร / ค้น HN <a class="qq" href="online-queue-flow.html#j1">1.4</a></span></div>
+      <div class="b c-mr dec" style="grid-column:3;grid-row:5"><span class="t"><span class="no">4</span>ดู Dashboard คลินิกหลัก</span><span class="s">มีนัดวันนี้ → ไปตู้ เปิด Visit นัด<br>ว่าง → <span class="tk v">V</span> · เต็ม มี HN → <span class="tk p">P</span> · เต็ม ไม่มี HN → <span class="tk n">N</span> <a class="qq" href="online-queue-flow.html#j1">1.2</a></span><span class="go">พิมพ์บัตร ยื่นให้คนไข้ · V / N ต่อแถวเปิด Visit</span></div>
 
       <div class="b c-v" style="grid-column:4;grid-row:6"><span class="t"><span class="no">5</span><span><span class="tk v">V</span> เปิด Visit</span></span><span class="s">ไม่มี HN ลงทะเบียนก่อน · พิมพ์ใบนำทาง · บัตรมีเวลาจาก Slot <a class="qq" href="online-queue-flow.html#j1">1.3</a></span><span class="go">→ ยื่นใบนำทางที่หน้าห้องตรวจ</span></div>
       <div class="b c-p" style="grid-column:5;grid-row:6"><span class="t"><span class="no">5</span><span><span class="tk p">P</span> ไปหน้าห้องตรวจ</span></span><span class="s">มี HN แล้ว รอพยาบาลพิจารณา · คลินิกที่ให้มาเวชระเบียนก่อน: เปิด Visit + Authen ก่อน</span></div>
@@ -135,7 +135,7 @@ footer a{color:var(--accent)}
 
 <section>
   <h2>คนไข้นัด (วันนัด)</h2>
-  <p class="sub">มีนัดในระบบ · ไม่ผ่านพยาบาลเบื้องต้นและช่องเวชระเบียน</p>
+  <p class="sub">มีนัดในระบบ · ไม่ผ่านช่องเวชระเบียน (ทั้งช่องออกบัตรและเปิด Visit)</p>
   <div class="sx">
     <div class="sw" style="--n:4;--r:6">
       <div class="lane" style="grid-column:1"></div><div class="lane" style="grid-column:2"></div><div class="lane" style="grid-column:3"></div><div class="lane" style="grid-column:4"></div>
@@ -159,10 +159,10 @@ footer a{color:var(--accent)}
   <div class="tw"><table>
     <thead><tr><th>เรื่อง</th><th>Walk-in</th><th>คนไข้นัด</th></tr></thead>
     <tbody>
-      <tr><td>บัตรใบแรก</td><td>เครื่องกดบัตร (เลขรัน) แล้วได้บัตร V / P / N จากพยาบาลเบื้องต้น</td><td>บัตรคิวจากตู้ Kiosk</td></tr>
+      <tr><td>บัตรใบแรก</td><td>เครื่องกดบัตร (เลขรัน) แล้วได้บัตร V / P / N จากช่องเวชระเบียน</td><td>บัตรคิวจากตู้ Kiosk</td></tr>
       <tr><td>เปิด Visit</td><td>V: ช่องเวชระเบียน · P / N: เวชระเบียนหรือพยาบาลหน้าห้องตรวจ ตามที่คลินิกเลือก</td><td>ตู้ Kiosk เท่านั้น</td></tr>
-      <tr><td>ถูกจำกัดจำนวนไหม</td><td>ใช่ ตามจำนวน Walk-in ที่ตั้งที่ Dashboard</td><td>จำกัดตอนลงนัด ตามตารางออกตรวจ</td></tr>
-      <tr><td>ซักประวัติ</td><td>2 รอบ: เบื้องต้น และละเอียดที่หน้าห้องตรวจ</td><td>รอบเดียว ละเอียดที่หน้าห้องตรวจ</td></tr>
+      <tr><td>ถูกจำกัดจำนวนไหม</td><td>ใช่ ตามจำนวน Walk-in ที่เวชระเบียนตั้งที่ Dashboard ตามที่คลินิกแจ้ง</td><td>จำกัดตอนลงนัด ตามตารางออกตรวจ</td></tr>
+      <tr><td>ซักประวัติ</td><td>รอบเดียว ละเอียดที่หน้าห้องตรวจ (ช่องออกบัตรถามแค่ว่ามาเรื่องอะไร)</td><td>รอบเดียว ละเอียดที่หน้าห้องตรวจ</td></tr>
       <tr><td>เลขคิวห้องตรวจ</td><td colspan="2">พยาบาลหน้าห้องตรวจออกให้ แทรก Walk-in กับนัด 4:1 หรือ 8:2 · ระบบให้แพทย์เรียกเองได้ แต่ปัจจุบันพยาบาลกดเรียกให้ · ขึ้นจอ TV</td></tr>
     </tbody>
   </table></div>
