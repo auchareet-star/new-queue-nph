@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่ — HA.OS</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  figure { margin: 14px 0 18px; }
+  figure img { display: block; max-width: 100%; margin: 0 auto; border: 1px solid #c9ced6; border-radius: 4px; }
+  figure.ticket img { max-width: 260px; }
+  .tickets { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+  .tickets { gap: 12px; }
+  .tickets figure { flex: 0 0 31%; margin: 6px 0; }
+  .tickets figure img { max-width: 100%; }
+  ol.steps { padding-left: 22px; } ol.steps li { margin: 4px 0; }
+  .who { display: inline-block; padding: 1px 10px; border-radius: 10px; background: #eef3fb; border: 1px solid #c9d6ee; font-size: .9em; margin-right: 6px; }
+  .tip { border-left: 4px solid #fbaf3f; background: #fff8ec; padding: 8px 12px; margin: 10px 0; }
+  .warn { border-left: 4px solid #c62828; background: #fdf0f0; padding: 8px 12px; margin: 10px 0; }
+  .chip { display: inline-block; min-width: 26px; text-align: center; font-weight: 700; border-radius: 4px; padding: 0 6px; }
+  .chip.v { background: #e7f4ea; } .chip.p { background: #fdf3dc; } .chip.n { background: #e8eefb; }
+  figure.phone img { max-width: 300px; }
+  .phones { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  .phones figure { flex: 0 0 46%; margin: 6px 0; }
+  .phones figure img { max-width: 100%; }
+  .check td:first-child { width: 34px; text-align: center; }
+</style>
+</head><body>
+<header class="topbar"><button class="menu-btn" aria-label="เมนู" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<span class="doc-name">คู่มือการใช้งานและการตั้งค่า · ระบบคิวผู้ป่วยนอกแบบใหม่ · HA.OS</span>
+<button class="print-btn" onclick="window.print()">พิมพ์ / PDF</button></header>
+
+<nav class="sidebar" id="sidebar"><div class="side-scroll" id="menu">
+<a class="side-item" href="#top"><span class="n">★</span><span>หน้าปกและสารบัญ</span></a>
+<div class="side-label">ภาพรวม</div>
+<a class="side-item" href="#ch1"><span class="n">1</span><span>บทนำ</span></a>
+<div class="side-label">ตั้งค่าก่อนใช้งาน</div>
+<a class="side-item" href="#ch2"><span class="n">2</span><span>การตั้งค่า</span></a>
+<div class="side-sub"><a href="#sec-2-1">2.1 เปิดคิวใหม่ให้คลินิก</a><a href="#sec-2-2">2.2 ห้องตรวจของคลินิก</a><a href="#sec-2-3">2.3 ตารางออกตรวจ</a><a href="#sec-2-4">2.4 จุดคัดกรองของเครื่อง</a><a href="#sec-2-5">2.5 จำนวน Walk-in ต่อรอบ</a><a href="#sec-2-6">2.6 รายการตรวจก่อนเปิดใช้</a><a href="#sec-2-7">2.7 บริการออนไลน์ของผู้ป่วย</a></div>
+<div class="side-label">งานประจำวัน</div>
+<a class="side-item" href="#ch3"><span class="n">3</span><span>จุดคัดกรอง: ออกบัตรคิว Walk-in</span></a>
+<a class="side-item" href="#ch4"><span class="n">4</span><span>เวชระเบียน: เปิด Visit</span></a>
+<a class="side-item" href="#ch5"><span class="n">5</span><span>กำหนดห้องแพทย์วันนี้</span></a>
+<a class="side-item" href="#ch6"><span class="n">6</span><span>หน้าห้องตรวจ: ออกบัตรคิวห้องตรวจ</span></a>
+<a class="side-item" href="#ch7"><span class="n">7</span><span>เรียกคิวเข้าห้องตรวจ</span></a>
+<div class="side-label">งานออนไลน์</div>
+<a class="side-item" href="#ch8"><span class="n">8</span><span>คำขอทำบัตรและคำขอนัดออนไลน์</span></a>
+<div class="side-label">ผู้ป่วย</div>
+<a class="side-item" href="#ch9"><span class="n">9</span><span>หน้าจอของผู้ป่วยบนมือถือ</span></a>
+<div class="side-sub"><a href="#sec-9-1">9.1 หน้าแรก</a><a href="#sec-9-2">9.2 ตรวจสอบ HN</a><a href="#sec-9-3">9.3 ลงทะเบียนทำบัตรใหม่</a><a href="#sec-9-4">9.4 ขอนัดออนไลน์</a><a href="#sec-9-5">9.5 ขอเลื่อนนัด</a><a href="#sec-9-6">9.6 ติดตามคิว</a></div>
+<div class="side-label">อ้างอิง</div>
+<a class="side-item" href="#ch10"><span class="n">10</span><span>ปัญหาที่พบบ่อย</span></a>
+<a class="side-item" href="#ch11"><span class="n">11</span><span>ข้อจำกัดของฉบับนี้</span></a>
+</div></nav>
+
+<main class="canvas">
+
+<!-- ===== ปก ===== -->
+<section class="page cover-page" id="top"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<div class="cv"><div class="cv-top">คู่มือการใช้งาน</div>
+<div class="cv-mid"><div class="cv-l">ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="cv-l">โรงพยาบาลนครปฐม</div></div>
+<div class="cv-title">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่</div>
+<div class="cv-en">(บัตรคิว Walk-in · กำหนดห้องแพทย์ · บัตรคิวห้องตรวจ · งานออนไลน์ · หน้าจอผู้ป่วยบนมือถือ)</div>
+<table class="cv-meta"><tbody>
+<tr><th>ฉบับที่</th><td>0.2 (ฉบับร่างสำหรับทดสอบ)</td></tr>
+<tr><th>วันที่จัดทำ</th><td>9 ธันวาคม 2569</td></tr>
+<tr><th>ผู้ใช้เอกสาร</th><td>ผู้ดูแลระบบ · พยาบาลจุดคัดกรอง · เจ้าหน้าที่เวชระเบียน · พยาบาลหน้าห้องตรวจ · แพทย์ · เจ้าหน้าที่งานนัดหมาย</td></tr>
+<tr><th>ขอบเขต</th><td>หน้าจอของเจ้าหน้าที่ใน HA.OS และหน้าเว็บของผู้ป่วยบนมือถือ (ทำบัตร ขอนัด ขอเลื่อนนัด ติดตามคิว)</td></tr>
+</tbody></table>
+<div class="cv-by">จัดทำโดย บริษัท อโยเดีย จำกัด</div></div>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<!-- ===== ประวัติ + สารบัญ ===== -->
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 class="nonum">ประวัติการแก้ไขเอกสาร</h1>
+<table class="grid"><colgroup><col style="width:12%"><col style="width:20%"><col><col style="width:22%"></colgroup>
+<thead><tr><th>ฉบับที่</th><th>วันที่</th><th>รายละเอียดการแก้ไข</th><th>ผู้จัดทำ</th></tr></thead><tbody>
+<tr><td class="c">0.1</td><td>9 ธันวาคม 2569</td><td>จัดทำครั้งแรก ครอบคลุมหน้าจอของเจ้าหน้าที่ รูปประกอบถ่ายจากระบบทดสอบ ด้วยคลินิก TEST และผู้ป่วยทดสอบ</td><td>ทีมพัฒนาระบบ HA.OS</td></tr>
+<tr><td class="c">0.2</td><td>9 ธันวาคม 2569</td><td>เพิ่มบทที่ 9 หน้าจอของผู้ป่วยบนมือถือ และหัวข้อ 2.7 การตั้งค่าบริการออนไลน์ เลื่อนปัญหาที่พบบ่อยเป็นบทที่ 10 และข้อจำกัดเป็นบทที่ 11</td><td>ทีมพัฒนาระบบ HA.OS</td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+</tbody></table>
+<h1 class="nonum" style="margin-top:28px">สารบัญ</h1>
+<div class="toc">
+<div class="toc-row l1"><a href="#ch1">1. บทนำ</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-1-1">1.1 วัตถุประสงค์และขอบเขต</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-1-2">1.2 ผู้ใช้งานและเมนูที่ใช้</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-1-3">1.3 เส้นทางของผู้ป่วย</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-1-4">1.4 คำศัพท์</a><span></span></div>
+<div class="toc-row l1"><a href="#ch2">2. การตั้งค่าก่อนใช้งาน</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-2-1">2.1 เปิดคิวใหม่ให้คลินิก</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-2-2">2.2 ห้องตรวจของคลินิก</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-2-3">2.3 ตารางออกตรวจของแพทย์</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-2-4">2.4 จุดคัดกรองของเครื่อง</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-2-5">2.5 จำนวน Walk-in ต่อรอบ</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-2-6">2.6 รายการตรวจก่อนเปิดใช้</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-2-7">2.7 บริการออนไลน์ของผู้ป่วย</a><span></span></div>
+<div class="toc-row l1"><a href="#ch3">3. จุดคัดกรอง: ออกบัตรคิว Walk-in</a><span></span></div>
+<div class="toc-row l1"><a href="#ch4">4. เวชระเบียน: เปิด Visit ให้ผู้ป่วยที่ถือบัตร</a><span></span></div>
+<div class="toc-row l1"><a href="#ch5">5. กำหนดห้องแพทย์วันนี้</a><span></span></div>
+<div class="toc-row l1"><a href="#ch6">6. หน้าห้องตรวจ: ออกบัตรคิวห้องตรวจ</a><span></span></div>
+<div class="toc-row l1"><a href="#ch7">7. เรียกคิวเข้าห้องตรวจ</a><span></span></div>
+<div class="toc-row l1"><a href="#ch8">8. คำขอทำบัตรและคำขอนัดออนไลน์</a><span></span></div>
+<div class="toc-row l1"><a href="#ch9">9. หน้าจอของผู้ป่วยบนมือถือ</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-9-1">9.1 หน้าแรก: ทำบัตรผู้ป่วย</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-9-2">9.2 ตรวจสอบ HN</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-9-3">9.3 ลงทะเบียนทำบัตรใหม่</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-9-4">9.4 ขอนัดออนไลน์</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-9-5">9.5 ขอเลื่อนนัด</a><span></span></div>
+<div class="toc-row l2"><a href="#sec-9-6">9.6 ติดตามคิววันที่มาโรงพยาบาล</a><span></span></div>
+<div class="toc-row l1"><a href="#ch10">10. ปัญหาที่พบบ่อย</a><span></span></div>
+<div class="toc-row l1"><a href="#ch11">11. ข้อจำกัดของฉบับนี้</a><span></span></div>
+</div>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<!-- ===== 1 บทนำ ===== -->
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch1">1. บทนำ</h1>
+<h2 id="sec-1-1">1.1 วัตถุประสงค์และขอบเขต</h2>
+<p>คู่มือนี้อธิบายการตั้งค่าและการใช้งานระบบคิวผู้ป่วยนอกแบบใหม่ใน HA.OS ตั้งแต่ผู้ป่วย Walk-in มาถึงจุดคัดกรอง ได้บัตรคิว ไปเปิด Visit ที่เวชระเบียน จนพยาบาลหน้าห้องตรวจออกบัตรคิวห้องตรวจและแพทย์เรียกเข้าห้อง รวมถึงหน้าจอที่เจ้าหน้าที่ใช้ตรวจคำขอทำบัตรและคำขอนัดที่ผู้ป่วยส่งมาทางออนไลน์</p>
+<p>สิ่งที่เปลี่ยนจากเดิมมี 4 เรื่อง</p>
+<ol>
+<li>จุดคัดกรองออกบัตรคิว Walk-in ตามจำนวนที่คลินิกตั้งไว้ต่อรอบ เมื่อเต็มจะออกบัตรให้พยาบาลหน้าห้องตรวจพิจารณาแทน</li>
+<li>พยาบาลหน้าห้องตรวจกำหนดห้องให้แพทย์ทุกวัน แพทย์เปิดเรียกคิวได้เฉพาะห้องที่กำหนดไว้</li>
+<li>พยาบาลหน้าห้องตรวจออกเลขคิวห้องตรวจให้ผู้ป่วย Walk-in เอง ส่วนผู้ป่วยนัดที่แพทย์มีห้องแล้วได้เลขตอนเปิด Visit</li>
+<li>คิวห้องตรวจเรียกนัดกับ Walk-in สลับกันตามสัดส่วนที่คลินิกตั้ง และสำรองช่องนัดไว้ให้ Walk-in ได้</li>
+</ol>
+<p>รูปประกอบทั้งหมดถ่ายจากระบบทดสอบ ใช้คลินิก TEST ผู้ป่วยทดสอบ และชื่อแพทย์สมมติ หน้าจอจริงอาจมีข้อมูลต่างจากรูป</p>
+
+<h2 id="sec-1-2">1.2 ผู้ใช้งานและเมนูที่ใช้</h2>
+<div class="tcap">ตารางที่ 1-1 ผู้ใช้งานและเมนู</div>
+<table class="grid"><colgroup><col style="width:22%"><col style="width:38%"><col></colgroup>
+<thead><tr><th>ผู้ใช้</th><th>เมนู</th><th>ใช้ทำอะไร</th></tr></thead><tbody>
+<tr><td>ผู้ดูแลระบบ</td><td>24. งานผู้ดูแลระบบ › กำหนดรหัสสถานที่ใน รพ.</td><td>เปิดคิวใหม่ให้คลินิก ตั้งสัดส่วนการเรียก สำรองช่องนัด ห้องตรวจของคลินิก (บทที่ 2)</td></tr>
+<tr><td>เจ้าหน้าที่งานนัดหมาย</td><td>8. งานนัดหมาย › นำเข้าตารางออกตรวจ</td><td>นำเข้าตารางออกตรวจของแพทย์จากไฟล์ Excel (หัวข้อ 2.3)</td></tr>
+<tr><td>พยาบาลจุดคัดกรอง</td><td>[7,11,18] งานพยาบาล › ห้องตรวจผู้ป่วยนอก › จองคิว Walk-in</td><td>ตั้งจุดคัดกรองของเครื่อง ตั้งจำนวน Walk-in ออกบัตร V / P / N (บทที่ 3)</td></tr>
+<tr><td>เจ้าหน้าที่เวชระเบียน</td><td>2. งานเวชระเบียน › สิทธิการรักษา / Visit</td><td>เปิด Visit ให้ผู้ป่วยที่ถือบัตร (บทที่ 4)</td></tr>
+<tr><td>พยาบาลหน้าห้องตรวจ</td><td>ห้องตรวจผู้ป่วยนอก › กำหนดห้องแพทย์วันนี้<br>ห้องตรวจผู้ป่วยนอก › หน้าห้องตรวจ · ออกบัตรคิว<br>ห้องตรวจผู้ป่วยนอก › เรียกคิวเข้าห้องตรวจ</td><td>กำหนดห้องแพทย์ ออกบัตรคิวห้องตรวจ ย้ายคิว เรียกคิว (บทที่ 5–7)</td></tr>
+<tr><td>แพทย์</td><td>10. ห้องตรวจแพทย์ › บันทึกการตรวจรักษา › เปิดระบบคิว</td><td>เปิดเรียกคิวจากห้องที่พยาบาลกำหนด (หัวข้อ 7.1)</td></tr>
+<tr><td>ผู้ป่วยและญาติ</td><td>หน้าเว็บบนมือถือ ไม่ต้องลงชื่อเข้าใช้</td><td>ขอทำบัตร ขอนัด ขอเลื่อนนัด ติดตามคิว (บทที่ 9)</td></tr>
+<tr><td>เวชระเบียน / งานนัดหมาย</td><td>2. งานเวชระเบียน › คำขอทำบัตรออนไลน์<br>8. งานนัดหมาย › คำขอนัดออนไลน์</td><td>ตรวจและยืนยันคำขอที่ผู้ป่วยส่งมาออนไลน์ (บทที่ 8)</td></tr>
+</tbody></table>
+<p class="small muted">ชื่อเมนูหน้าจองคิว Walk-in และหน้าห้องตรวจต้องมีสิทธิ์ของงานคัดกรองผู้ป่วยนอก ถ้าไม่เห็นเมนู ให้ผู้ดูแลระบบตรวจสิทธิ์ของผู้ใช้</p>
+
+<h2 id="sec-1-3">1.3 เส้นทางของผู้ป่วย</h2>
+<div class="tcap">ตารางที่ 1-2 เส้นทางของผู้ป่วยแต่ละแบบ</div>
+<table class="grid"><colgroup><col style="width:20%"><col></colgroup>
+<thead><tr><th>ผู้ป่วย</th><th>เส้นทาง</th></tr></thead><tbody>
+<tr><td>Walk-in คลินิกยังรับได้ (บัตร <span class="chip v">V</span>)</td><td>จุดคัดกรอง ออกบัตร V › เวชระเบียน เปิด Visit › พยาบาลหน้าห้องตรวจ ซักประวัติและออกบัตรคิวห้องตรวจ › รอเรียกเข้าห้องตรวจ</td></tr>
+<tr><td>Walk-in คลินิกเต็ม มี HN (บัตร <span class="chip p">P</span>)</td><td>จุดคัดกรอง ออกบัตร P › ไปเวชระเบียนก่อน หรือไปพยาบาลหน้าห้องตรวจก่อน แล้วแต่ที่คลินิกตั้ง › พยาบาลพิจารณาว่าตรวจวันนี้หรือนัดวันอื่น</td></tr>
+<tr><td>Walk-in คลินิกเต็ม ไม่มี HN (บัตร <span class="chip n">N</span>)</td><td>จุดคัดกรอง ออกบัตร N › เวชระเบียน ทำ HN ใหม่ › พยาบาลหน้าห้องตรวจพิจารณาว่าตรวจวันนี้หรือนัดวันอื่น</td></tr>
+<tr><td>ผู้ป่วยนัด</td><td>เปิด Visit › ถ้าแพทย์มีห้องในรอบนั้นแล้ว ได้เลขคิวห้องตรวจทันที ถ้ายังไม่มี พยาบาลหน้าห้องตรวจออกให้</td></tr>
+</tbody></table>
+
+<h2 id="sec-1-4">1.4 คำศัพท์</h2>
+<div class="tcap">ตารางที่ 1-3 คำศัพท์</div>
+<table class="grid"><colgroup><col style="width:24%"><col></colgroup>
+<thead><tr><th>คำ</th><th>ความหมาย</th></tr></thead><tbody>
+<tr><td>รอบ</td><td>รอบเช้า รอบบ่าย รอบค่ำ ค่าเริ่มต้นตัดรอบบ่ายที่ 12:00 น. และรอบค่ำที่ 16:00 น. ผู้ดูแลระบบปรับได้</td></tr>
+<tr><td>คลินิกหลัก / คลินิกย่อย</td><td>การตั้งค่าคิวใหม่ทำที่คลินิกหลัก คลินิกย่อยใช้ค่าตามคลินิกหลัก จำนวน Walk-in นับรวมทั้งชุด</td></tr>
+<tr><td>จุดคัดกรอง</td><td>ชื่อจุดที่เครื่องนี้ตั้งอยู่ และรายชื่อคลินิกที่จุดนี้ดูแล เครื่องจะจำไว้ หน้า Dashboard แสดงเฉพาะคลินิกของจุด</td></tr>
+<tr><td>จำนวน Walk-in</td><td>จำนวนบัตร V ที่คลินิกรับได้ในแต่ละรอบ ตั้งเป็นค่าเริ่มต้นทุกวัน หรือแก้เฉพาะวันนี้</td></tr>
+<tr><td>บัตรคิว Walk-in</td><td>บัตรที่จุดคัดกรองพิมพ์ เลขขึ้นต้นด้วยประเภท V / P / N เช่น V001</td></tr>
+<tr><td>บัตรคิวห้องตรวจ</td><td>บัตรที่พยาบาลหน้าห้องตรวจพิมพ์ มีเลขห้องและแพทย์ เช่น 01-Q001 ใช้รอเรียกหน้าห้องตรวจ</td></tr>
+<tr><td>สัดส่วนการเรียก</td><td>เช่น 4 : 1 คือเรียกนัด 4 คน แล้ว Walk-in 1 คน คิวด่วนขึ้นก่อนเสมอ</td></tr>
+<tr><td>สำรองช่องนัดให้ Walk-in</td><td>กันช่องนัดบางช่องของแพทย์ไว้ให้ Walk-in ตามสัดส่วนการเรียก (หัวข้อ 2.1)</td></tr>
+</tbody></table>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<!-- ===== 2 การตั้งค่า ===== -->
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch2">2. การตั้งค่าก่อนใช้งาน</h1>
+<p>ทำครั้งเดียวต่อคลินิก ก่อนวันเริ่มใช้ ควรทำนอกเวลาให้บริการ เพราะการเปิดหรือปิดคิวใหม่มีผลทันทีกับคลินิกหลักและคลินิกย่อยทั้งหมด</p>
+
+<h2 id="sec-2-1">2.1 เปิดคิวใหม่ให้คลินิก</h2>
+<p><span class="who">ผู้ดูแลระบบ</span> เมนู 24. งานผู้ดูแลระบบ › กำหนดรหัสสถานที่ใน รพ. › เลือกคลินิกหลัก</p>
+<figure><img src="img/s01-clinic-page.png" alt="หน้ากำหนดรหัสสถานที่ คลินิก TEST"><figcaption>รูปที่ 2-1 หน้ากำหนดรหัสสถานที่ของคลินิก ส่วนระบบคิวอยู่ด้านล่าง</figcaption></figure>
+<ol class="steps">
+<li>เลื่อนลงไปที่กล่อง <b>ระบบคิว</b></li>
+<li>เปิด <b>เปิดใช้งานระบบคิว</b> แล้วกรอก <b>ชื่อสำหรับใช้งานระบบคิว</b> และ <b>Prefix</b> (บังคับกรอกเมื่อเปิดระบบคิว)</li>
+<li>ติ๊ก <b>สร้างคิวตอน Visit Walk-in</b> และ <b>สร้างคิวตอน Visit นัดหมาย</b> เพื่อให้ผู้ป่วยมีคิวรอซักประวัติทันทีที่เปิด Visit</li>
+<li>เปิด <b>เปิดใช้คิวใหม่ (บัตร Walk-in และพยาบาลกำหนดห้องแพทย์)</b></li>
+<li>ใส่ <b>ลำดับเรียกห้องตรวจ แทรก Walk-in</b> เช่น นัด 4 คน : Walk-in 1 คน ถ้าเว้นว่างทั้งคู่ ระบบเรียงตามเวลาออกเลข</li>
+<li>ถ้าต้องการกันช่องนัดไว้ให้ Walk-in ให้เปิด <b>สำรองช่องนัดให้ Walk-in ตามอัตรานี้</b> (สวิตช์นี้แสดงเมื่อใส่สัดส่วนครบทั้งสองช่อง)</li>
+<li>กด <b>บันทึก</b> มุมขวาบน</li>
+</ol>
+<figure><img src="img/s02-queue-settings.png" alt="กล่องระบบคิว"><figcaption>รูปที่ 2-2 กล่องระบบคิว ตั้งสัดส่วน 4 : 1 และเปิดสำรองช่องนัด</figcaption></figure>
+<div class="tcap">ตารางที่ 2-1 ช่องในกล่องระบบคิว</div>
+<table class="grid"><colgroup><col style="width:32%"><col></colgroup>
+<thead><tr><th>ช่อง</th><th>ความหมาย</th></tr></thead><tbody>
+<tr><td>เปิดใช้งานระบบคิว</td><td>ระบบคิวเดิมของคลินิก ต้องเปิดไว้ ไม่เช่นนั้น Visit จะไม่มีคิวและไม่ขึ้นที่หน้าห้องตรวจ (ดูบทที่ 9)</td></tr>
+<tr><td>ชื่อสำหรับใช้งานระบบคิว / Prefix</td><td>ชื่อคลินิกบนจอคิว และอักษรนำหน้าเลขคิวของคลินิก</td></tr>
+<tr><td>สร้างคิวตอน Visit Walk-in / นัดหมาย</td><td>สร้างคิวรอซักประวัติให้อัตโนมัติเมื่อเปิด Visit</td></tr>
+<tr><td>เปิดใช้คิวใหม่</td><td>เปิดหน้าจอจองคิว Walk-in กำหนดห้องแพทย์ และออกบัตรคิวห้องตรวจ ให้คลินิกนี้และคลินิกย่อย ตั้งได้เฉพาะคลินิกหลัก</td></tr>
+<tr><td>ลำดับเรียกห้องตรวจ แทรก Walk-in</td><td>จำนวนนัด : จำนวน Walk-in ในการเรียกเข้าห้องตรวจ เลือกได้ 1–20 คิวด่วนขึ้นก่อนเสมอ ถ้าฝั่งใดหมด ระบบเรียกอีกฝั่งต่อ</td></tr>
+<tr><td>สำรองช่องนัดให้ Walk-in ตามอัตรานี้</td><td>นัดรายคิว: ทุก 5 ช่องของแพทย์แต่ละรอบ สำรอง 1 ช่องท้าย (เมื่อสัดส่วน 4 : 1) · นัดเป็นช่วง: รับนัดได้ 4 ใน 5 ส่วน · นัดของวันนี้ลงได้ทุกช่อง · แพทย์เจ้าของตารางลงได้ · นัดที่ลงไว้แล้วไม่เปลี่ยน</td></tr>
+</tbody></table>
+<div class="tip">เมื่อเปิดสำรองช่องนัด หน้าลงนัดและหน้าเลื่อนนัดจะแสดงป้าย <b>สำรอง Walk-in</b> ที่ช่องที่ถูกกันไว้ และกดเลือกไม่ได้ ถ้าลงนัดในช่วงที่เหลือแต่ช่องสำรอง ระบบแจ้ง "ช่วงเวลานี้เหลือเฉพาะที่สำรองให้ผู้ป่วย Walk-in"</div>
+
+<h2 id="sec-2-2">2.2 ห้องตรวจของคลินิก</h2>
+<p><span class="who">ผู้ดูแลระบบ</span> ในหน้าเดียวกัน กล่อง <b>ห้องตรวจย่อย</b> ด้านล่างสุด</p>
+<p>คลินิกต้องมีห้องที่มี <b>ประเภทห้องตรวจ</b> เป็นจุดเรียกคิวห้องตรวจ และมีหมายเลขห้อง ห้องเหล่านี้จะขึ้นเป็นตัวเลือกในหน้ากำหนดห้องแพทย์วันนี้ ถ้าคลินิกย่อยใดไม่มีห้องประเภทนี้ หน้ากำหนดห้องแพทย์จะแสดงว่า "คลินิกนี้ยังไม่มีห้องตรวจ"</p>
+<p class="small muted">ในระบบทดสอบ คลินิก TEST มีแต่ห้องคัดกรอง ห้องตรวจจึงอยู่ที่คลินิกย่อย TEST SUB1 (ห้องตรวจ 1) รูปในบทที่ 5–7 จึงเห็นแพทย์อยู่ที่ TEST SUB1</p>
+
+<h2 id="sec-2-3">2.3 ตารางออกตรวจของแพทย์</h2>
+<p><span class="who">งานนัดหมาย</span> เมนู 8. งานนัดหมาย › นำเข้าตารางออกตรวจ</p>
+<p>ห้องในตารางออกตรวจจะขึ้นให้อัตโนมัติในหน้ากำหนดห้องแพทย์วันนี้ ตารางที่ครบช่วยให้พยาบาลไม่ต้องเพิ่มแพทย์เองทุกวัน และใช้คำนวณจำนวนนัดที่รับได้บน Dashboard ของจุดคัดกรอง</p>
+<ol class="steps">
+<li>กด <b>เลือกไฟล์ .xlsx</b> แล้วเลือกไฟล์ตารางออกตรวจตามแบบฟอร์มของโรงพยาบาล</li>
+<li>ระบบตรวจไฟล์ให้ก่อนและแสดงผล ยังไม่แก้ตารางจนกว่าจะกดนำเข้า</li>
+<li>ตรวจรายการที่ระบบแจ้ง แล้วกดนำเข้า</li>
+</ol>
+<figure><img src="img/s03-schedule-import.png" alt="หน้านำเข้าตารางออกตรวจ"><figcaption>รูปที่ 2-3 หน้านำเข้าตารางออกตรวจ</figcaption></figure>
+
+<h2 id="sec-2-4">2.4 จุดคัดกรองของเครื่อง</h2>
+<p><span class="who">พยาบาลจุดคัดกรอง</span> เมนู จองคิว Walk-in › ปุ่ม <b>คลินิกที่จุดนี้ดูแล</b> ทำครั้งเดียวต่อเครื่อง</p>
+<p>ครั้งแรกที่เปิดหน้าจองคิว Walk-in หน้าจอจะแจ้ง "ยังไม่ได้ตั้งจุดคัดกรองของเครื่องนี้ แสดงทุกคลินิก"</p>
+<figure><img src="img/w01-walkin-first.png" alt="หน้าจองคิว Walk-in ครั้งแรก"><figcaption>รูปที่ 2-4 หน้าจองคิว Walk-in ก่อนตั้งจุดคัดกรอง</figcaption></figure>
+<ol class="steps">
+<li>กด <b>คลินิกที่จุดนี้ดูแล</b></li>
+<li>ช่อง <b>จุดคัดกรองของเครื่องนี้</b> เลือกจุดที่มีอยู่แล้ว หรือเลือก <b>+ สร้างจุดใหม่</b> แล้วใส่ <b>ชื่อจุด</b> เช่น คัดกรองชั้น 1</li>
+<li>ติ๊กคลินิกที่จุดนี้ดูแล ค้นหาชื่อคลินิกได้จากช่องค้นหา</li>
+<li>กด <b>บันทึก (n คลินิก)</b></li>
+</ol>
+<figure><img src="img/w02-station.png" alt="หน้าต่างคลินิกที่จุดนี้ดูแล"><figcaption>รูปที่ 2-5 สร้างจุดคัดกรองและเลือกคลินิกที่ดูแล</figcaption></figure>
+<p>เครื่องจะจำจุดที่เลือก หลายเครื่องใช้จุดเดียวกันได้ คลินิกที่จุดนี้ไม่ได้ดูแลยังค้นหาได้จากช่องค้นหาคลินิกบน Dashboard</p>
+
+<h2 id="sec-2-5">2.5 จำนวน Walk-in ต่อรอบ</h2>
+<p><span class="who">พยาบาลจุดคัดกรอง / หัวหน้าพยาบาลคลินิก</span> เมนู จองคิว Walk-in › ปุ่ม <b>ตั้งจำนวน Walk-in</b></p>
+<ol class="steps">
+<li>เลือกแท็บ <b>วันนี้</b> เพื่อแก้เฉพาะวันนี้ หรือ <b>ค่าเริ่มต้นทุกวัน</b> รอบที่ไม่แก้ในวันนี้จะใช้ค่าเริ่มต้นต่อ</li>
+<li>ใส่จำนวน Walk-in ของรอบเช้า บ่าย ค่ำ หรือติ๊ก <b>ไม่จำกัด</b></li>
+<li>ใส่เวลาเริ่มและสิ้นสุดของรอบ ใช้คำนวณเวลาโดยประมาณบนบัตร V ถ้าไม่ใส่ บัตรจะไม่พิมพ์เวลา</li>
+<li>เลือก <b>บัตร P / N ไปที่</b> ช่องเวชระเบียน (เปิด Visit ก่อน) หรือพยาบาลหน้าห้องตรวจ (พิจารณาก่อน) ค่านี้เป็นของคลินิก ใช้ทุกวัน และเปลี่ยนรายคนได้ตอนออกบัตร</li>
+<li>กด <b>บันทึก</b></li>
+</ol>
+<figure><img src="img/w03-limit.png" alt="หน้าต่างตั้งจำนวน Walk-in"><figcaption>รูปที่ 2-6 ตั้งจำนวน Walk-in ของวันนี้ แยกตามรอบ</figcaption></figure>
+
+<h2 id="sec-2-6">2.6 รายการตรวจก่อนเปิดใช้</h2>
+<div class="tcap">ตารางที่ 2-2 รายการตรวจก่อนเปิดใช้ต่อคลินิก</div>
+<table class="grid check"><colgroup><col><col><col style="width:28%"></colgroup>
+<thead><tr><th>✓</th><th>รายการ</th><th>ผู้รับผิดชอบ</th></tr></thead><tbody>
+<tr><td>☐</td><td>เปิดใช้งานระบบคิว มีชื่อและ Prefix ติ๊กสร้างคิวตอน Visit ทั้งสองแบบ</td><td>ผู้ดูแลระบบ</td></tr>
+<tr><td>☐</td><td>เปิดใช้คิวใหม่ ตั้งสัดส่วนการเรียก และตัดสินใจเรื่องสำรองช่องนัด</td><td>ผู้ดูแลระบบ ตามที่คลินิกเห็นชอบ</td></tr>
+<tr><td>☐</td><td>ทุกคลินิกย่อยที่แพทย์ออกตรวจมีห้องประเภทห้องตรวจพร้อมหมายเลขห้อง</td><td>ผู้ดูแลระบบ</td></tr>
+<tr><td>☐</td><td>นำเข้าตารางออกตรวจของแพทย์ครบ</td><td>งานนัดหมาย</td></tr>
+<tr><td>☐</td><td>เครื่องที่จุดคัดกรองทุกเครื่องตั้งจุดคัดกรองแล้ว</td><td>พยาบาลจุดคัดกรอง</td></tr>
+<tr><td>☐</td><td>ตั้งจำนวน Walk-in ค่าเริ่มต้นทุกวัน และปลายทางบัตร P / N</td><td>หัวหน้าพยาบาลคลินิก</td></tr>
+<tr><td>☐</td><td>เครื่องพิมพ์บัตรคิวต่อกับโปรแกรมพิมพ์ (QZ Tray) และพิมพ์ทดสอบได้</td><td>ไอที</td></tr>
+</tbody></table>
+<h2 id="sec-2-7">2.7 บริการออนไลน์ของผู้ป่วย</h2>
+<p>บริการออนไลน์มี 3 อย่าง คือ ทำบัตร ขอนัด และขอเลื่อนนัด เปิดหรือปิดแยกกันได้ ทุกอย่างปิดไว้ตั้งแต่แรก ตอนนี้ยังไม่มีหน้าจอให้ตั้งค่าเอง <b>ทีมผู้ดูแลระบบ HA.OS เป็นผู้ตั้งให้</b> ตามที่โรงพยาบาลแจ้ง</p>
+<div class="tcap">ตารางที่ 2-3 สิ่งที่โรงพยาบาลต้องแจ้งก่อนเปิดบริการออนไลน์</div>
+<table class="grid"><colgroup><col style="width:30%"><col></colgroup>
+<thead><tr><th>รายการ</th><th>รายละเอียด</th></tr></thead><tbody>
+<tr><td>บริการที่จะเปิด</td><td>ทำบัตร / ขอนัด / ขอเลื่อนนัด เลือกเปิดเฉพาะบางอย่างได้ เมนูที่ปิดจะไม่แสดงบนหน้าเว็บ</td></tr>
+<tr><td>คำนำหน้าที่ให้ผู้ป่วยเลือก</td><td>เช่น นาย นาง นางสาว เด็กชาย เด็กหญิง เรียงตามที่ต้องการให้แสดง ถ้าไม่ระบุ จะเปิดบริการทำบัตรไม่ได้</td></tr>
+<tr><td>ข้อความยินยอมให้ใช้ข้อมูล</td><td>ข้อความที่ผู้ป่วยต้องอ่านและติ๊กยอมรับก่อนส่งคำขอทำบัตร ทุกครั้งที่แก้ข้อความต้องตั้งชื่อรุ่นใหม่ ระบบเก็บว่าผู้ป่วยแต่ละคนยินยอมรุ่นไหน ถ้าไม่มีข้อความ จะเปิดบริการทำบัตรไม่ได้</td></tr>
+<tr><td>คลินิกที่รับคำขอนัด</td><td>ผู้ดูแลระบบติ๊ก <b>รับคำขอนัดออนไลน์</b> ในกล่องระบบคิวของคลินิก (หัวข้อ 2.1)</td></tr>
+<tr><td>ระยะเวลาเก็บข้อมูล</td><td>จำนวนวันที่เก็บรูปที่ผู้ป่วยแนบ (ค่าเริ่มต้น 30 วัน) และประวัติการใช้งานหน้าเว็บ (ค่าเริ่มต้น 90 วัน)</td></tr>
+<tr><td>ชื่อและเบอร์โทรของโรงพยาบาล</td><td>แสดงบนหน้าเว็บ และใช้เป็นเบอร์ที่ผู้ป่วยโทรสอบถาม</td></tr>
+<tr><td>ลิงก์ของหน้าเว็บ</td><td>โรงพยาบาลนำลิงก์หน้า <b>ทำบัตรผู้ป่วย</b> ไปประกาศ เช่น ทางเว็บไซต์ ไลน์ หรือ QR Code ที่ติดในโรงพยาบาล</td></tr>
+</tbody></table>
+<div class="tip">นอกจากรายการในตาราง ทีมผู้ดูแลระบบต้องตั้งกุญแจเข้ารหัสที่เครื่องแม่ข่ายด้วย ถ้ายังไม่ได้ตั้ง บริการออนไลน์จะไม่เปิด แม้จะสั่งเปิดแล้วก็ตาม</div>
+
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<!-- ===== 3 จุดคัดกรอง ===== -->
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch3">3. จุดคัดกรอง: ออกบัตรคิว Walk-in</h1>
+<p><span class="who">พยาบาลจุดคัดกรอง</span> เมนู [7,11,18] งานพยาบาล › ห้องตรวจผู้ป่วยนอก › จองคิว Walk-in</p>
+<p>หน้าจอแบ่งเป็น 3 ขั้น ทำตามลำดับ ขั้นที่ 1 อ่านบัตรหรือค้นหาผู้ป่วย ขั้นที่ 2 เลือกคลินิกจาก Dashboard ขั้นที่ 3 ออกบัตร ด้านล่างเป็นรายการบัตรของวันนี้</p>
+
+<h2 id="sec-3-1">3.1 อ่าน Dashboard ของคลินิก</h2>
+<figure><img src="img/w04-dashboard.png" alt="Dashboard นัดและ Walk-in วันนี้"><figcaption>รูปที่ 3-1 Dashboard นัดและ Walk-in ของคลินิกที่จุดนี้ดูแล ในรอบค่ำ</figcaption></figure>
+<div class="tcap">ตารางที่ 3-1 คอลัมน์ของ Dashboard</div>
+<table class="grid"><colgroup><col style="width:24%"><col></colgroup>
+<thead><tr><th>คอลัมน์</th><th>ความหมาย</th></tr></thead><tbody>
+<tr><td>นัด มาแล้ว / รับได้</td><td>ผู้ป่วยนัดที่เปิด Visit แล้ว เทียบกับจำนวนนัดที่ตารางออกตรวจรับได้</td></tr>
+<tr><td>Walk-in ที่ตั้ง</td><td>จำนวน Walk-in ของรอบนี้ ขีด (-) คือยังไม่ได้ตั้ง</td></tr>
+<tr><td>ออกบัตร V</td><td>จำนวนบัตร V ที่ออกแล้วในรอบนี้</td></tr>
+<tr><td>ที่ว่าง</td><td>เหลือ n · เต็ม · ไม่จำกัด · ยังไม่ตั้ง คลินิกย่อยแสดง "ตามคลินิกหลัก"</td></tr>
+<tr><td>รับเกิน</td><td>บัตร V ที่ออกเกินจำนวนที่ตั้ง</td></tr>
+<tr><td>Visit ไม่มีบัตร</td><td>ผู้ป่วยที่เปิด Visit Walk-in โดยไม่ผ่านจุดคัดกรอง</td></tr>
+</tbody></table>
+<p>ปุ่ม <b>ทั้งหมด / ใกล้เต็ม / เต็ม</b> กรองคลินิก ปุ่ม <b>รอบเช้า / รอบบ่าย / รอบค่ำ</b> เลือกรอบ ระบบเลือกรอบปัจจุบันให้ ช่องค้นหาคลินิกค้นได้ทุกคลินิก รวมชื่อคลินิกย่อย</p>
+
+<h2 id="sec-3-2">3.2 ออกบัตร V (ตรวจวันนี้)</h2>
+<ol class="steps">
+<li>ขั้นที่ 1 กด <b>อ่านบัตรประชาชน</b> หรือพิมพ์ HN / เลขบัตรประชาชนในช่อง "ไม่ได้นำบัตรมา" แล้วกด <b>ค้นหา</b> ระบบแสดงชื่อ HN และวันเกิด</li>
+<li>ขั้นที่ 2 คลิกแถวคลินิกที่ผู้ป่วยต้องการ</li>
+<li>ขั้นที่ 3 ระบบเสนอประเภทบัตรให้ ถ้าคลินิกยังรับได้จะเสนอ V</li>
+<li>กด <b>ออกบัตร V</b> เครื่องพิมพ์บัตรให้ทันที</li>
+<li>ส่งบัตรให้ผู้ป่วย แล้วกด <b>คนถัดไป</b></li>
+</ol>
+<figure><img src="img/w05-issue-v.png" alt="ออกบัตร V"><figcaption>รูปที่ 3-2 ค้นหาผู้ป่วย เลือกคลินิก ระบบเสนอบัตร V</figcaption></figure>
+<figure><img src="img/w06-issued-v.png" alt="ออกบัตร V แล้ว"><figcaption>รูปที่ 3-3 ออกบัตร V001 แล้ว มีปุ่มพิมพ์ซ้ำ ยกเลิกบัตร และคนถัดไป</figcaption></figure>
+
+<h2 id="sec-3-3">3.3 ออกบัตร P หรือ N (คลินิกเต็ม)</h2>
+<p>เมื่อคลินิกเต็ม ระบบเสนอบัตร P ให้ผู้ป่วยที่มี HN และบัตร N ให้ผู้ป่วยที่ยังไม่มี HN พยาบาลเปลี่ยนประเภทบัตรเองได้ แต่ต้องใส่ <b>เหตุผลที่เปลี่ยน</b></p>
+<ol class="steps">
+<li>ค้นหาผู้ป่วยและเลือกคลินิกเหมือนบัตร V</li>
+<li>ช่อง <b>ประเภทบัตร</b> เลือก P · คลินิกเต็ม มี HN หรือ N · คลินิกเต็ม ไม่มี HN</li>
+<li>ช่อง <b>บัตร P / N ไปที่</b> ค่าเริ่มต้นมาจากการตั้งค่าของคลินิก เปลี่ยนรายคนได้</li>
+<li>ถ้าประเภทต่างจากที่ระบบเสนอ ใส่ <b>เหตุผลที่เปลี่ยน</b></li>
+<li>กด <b>ออกบัตร P</b> หรือ <b>ออกบัตร N</b></li>
+</ol>
+<figure><img src="img/w07-issue-p.png" alt="ออกบัตร P"><figcaption>รูปที่ 3-4 เปลี่ยนเป็นบัตร P ส่งไปพยาบาลหน้าห้องตรวจ พร้อมเหตุผล</figcaption></figure>
+<p>ผู้ป่วยที่ค้นไม่พบ HN ระบบแจ้ง "ไม่พบ HN (คนไข้ใหม่)" บัตรจะพิมพ์ได้แค่เลขบัตรประชาชน ให้ผู้ป่วยนำบัตรประชาชนไปที่เวชระเบียน</p>
+<figure><img src="img/w08-issue-n.png" alt="ออกบัตร N"><figcaption>รูปที่ 3-5 ผู้ป่วยใหม่ไม่มี HN ออกบัตร N</figcaption></figure>
+
+<h2 id="sec-3-4">3.4 บัตรที่พิมพ์ออกมา</h2>
+<p>บัตรบอกเลขบัตร คลินิก ชื่อและ HN ของผู้ป่วย และขั้นต่อไปที่ผู้ป่วยต้องไป บัตร V มีเวลาโดยประมาณเมื่อคลินิกตั้งเวลาของรอบไว้</p>
+<div class="tickets">
+<figure><img src="img/t01-ticket-v.png" alt="บัตร V"><figcaption>รูปที่ 3-6 บัตร V</figcaption></figure>
+<figure><img src="img/t02-ticket-p.png" alt="บัตร P"><figcaption>รูปที่ 3-7 บัตร P</figcaption></figure>
+<figure><img src="img/t03-ticket-n.png" alt="บัตร N"><figcaption>รูปที่ 3-8 บัตร N</figcaption></figure>
+</div>
+<div class="tcap">ตารางที่ 3-2 ข้อความขั้นต่อไปบนบัตร</div>
+<table class="grid"><colgroup><col style="width:14%"><col style="width:26%"><col></colgroup>
+<thead><tr><th>บัตร</th><th>ปลายทาง</th><th>ข้อความบนบัตร</th></tr></thead><tbody>
+<tr><td><span class="chip v">V</span> มี HN</td><td>-</td><td>ไปช่องเวชระเบียน เปิด Visit รับใบนำทาง แล้วไปพยาบาลหน้าห้องตรวจ</td></tr>
+<tr><td><span class="chip v">V</span> ไม่มี HN</td><td>-</td><td>ไปช่องเวชระเบียน ทำ HN และเปิด Visit รับใบนำทาง แล้วไปพยาบาลหน้าห้องตรวจ</td></tr>
+<tr><td><span class="chip p">P</span></td><td>ช่องเวชระเบียน</td><td>ไปช่องเวชระเบียน เปิด Visit แล้วไปพยาบาลหน้าห้องตรวจ เพื่อพิจารณาตรวจวันนี้หรือนัดวันอื่น</td></tr>
+<tr><td><span class="chip p">P</span></td><td>พยาบาลหน้าห้องตรวจ</td><td>ไปพยาบาลหน้าห้องตรวจ เพื่อพิจารณาตรวจวันนี้หรือนัดวันอื่น</td></tr>
+<tr><td><span class="chip n">N</span></td><td>ช่องเวชระเบียน</td><td>ไปช่องเวชระเบียน ทำ HN ใหม่และเปิด Visit แล้วไปพยาบาลหน้าห้องตรวจเพื่อพิจารณา</td></tr>
+<tr><td><span class="chip n">N</span></td><td>พยาบาลหน้าห้องตรวจ</td><td>ไปช่องเวชระเบียน ทำ HN ใหม่ แล้วไปพยาบาลหน้าห้องตรวจเพื่อพิจารณา</td></tr>
+</tbody></table>
+
+<h2 id="sec-3-5">3.5 พิมพ์ซ้ำและยกเลิกบัตร</h2>
+<p>รายการ <b>บัตรวันนี้</b> ด้านล่างแสดงทุกบัตรของวัน พร้อมสถานะ เช่น ยังไม่เปิด Visit ค้นหาด้วยเลขบัตร ชื่อ HN หรือคลินิกได้ กด <b>พิมพ์ซ้ำ</b> เมื่อบัตรพิมพ์ไม่ออกหรือผู้ป่วยทำหาย กด <b>ยกเลิก</b> เมื่อออกบัตรผิด ระบบให้ใส่เหตุผลการยกเลิก</p>
+<figure><img src="img/w09-ticket-list.png" alt="รายการบัตรวันนี้"><figcaption>รูปที่ 3-9 รายการบัตรวันนี้ พร้อมปุ่มพิมพ์ซ้ำและยกเลิก</figcaption></figure>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<!-- ===== 4 เวชระเบียน ===== -->
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch4">4. เวชระเบียน: เปิด Visit ให้ผู้ป่วยที่ถือบัตร</h1>
+<p><span class="who">เจ้าหน้าที่เวชระเบียน</span> เมนู 2. งานเวชระเบียน › สิทธิการรักษา / Visit</p>
+<p>เปิด Visit ตามขั้นตอนเดิม ไม่ต้องพิมพ์เลขบัตรคิว ระบบผูกบัตรคิว Walk-in ของวันนี้กับ Visit ให้เองจากผู้ป่วยและคลินิก เมื่อผูกแล้ว ผู้ป่วยจะขึ้นที่หน้าห้องตรวจในสถานะรอซักประวัติ</p>
+<ol class="steps">
+<li>ค้นหาผู้ป่วยจากช่องค้นหาด้านบน</li>
+<li>เลือกสิทธิการรักษาของวันนี้</li>
+<li>แท็บ <b>Walkin</b> เลือก <b>OPD คนไข้ที่ต้องการ Visit</b> เป็นคลินิกตามบัตร และสถานะการมา</li>
+<li>กด <b>VISIT</b></li>
+</ol>
+<figure><img src="img/v01-visit.png" alt="หน้าสิทธิการรักษา Visit"><figcaption>รูปที่ 4-1 เปิด Visit ให้ผู้ป่วยที่ถือบัตร V001</figcaption></figure>
+<div class="tip">พยาบาลหน้าห้องตรวจที่รับผู้ป่วยบัตร P กด <b>ตรวจวันนี้ · เปิด Visit</b> ได้จากหน้าห้องตรวจ ระบบจะพาไปหน้านี้พร้อมผู้ป่วยคนนั้น</div>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<!-- ===== 5 กำหนดห้องแพทย์ ===== -->
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch5">5. กำหนดห้องแพทย์วันนี้</h1>
+<p><span class="who">พยาบาลหน้าห้องตรวจ</span> เมนู ห้องตรวจผู้ป่วยนอก › กำหนดห้องแพทย์วันนี้ ทำทุกวันก่อนเริ่มรอบ</p>
+<p>เมื่อเข้าเมนูของห้องตรวจครั้งแรก ระบบให้เลือกห้องตรวจ (คลินิก) ที่จะทำงาน</p>
+<figure><img src="img/d01-pick-clinic.png" alt="เลือกห้องตรวจ"><figcaption>รูปที่ 5-1 เลือกคลินิกก่อนเข้าหน้าจอของห้องตรวจ</figcaption></figure>
+<ol class="steps">
+<li>เลือกรอบ เช้า บ่าย หรือค่ำ ปุ่มรอบจะบอกจำนวนแพทย์ที่ยังไม่มีห้อง เช่น "รอบเช้า (ไม่มีห้อง 1)"</li>
+<li>แพทย์ที่มีห้องในตารางออกตรวจขึ้นให้แล้ว ตรวจแล้วแก้ช่อง <b>ห้องวันนี้</b> เฉพาะที่ต้องเปลี่ยน</li>
+<li>แพทย์ที่ไม่มีในตาราง กด <b>เพิ่มแพทย์</b> ค้นชื่อแพทย์ เลือกคลินิก และห้องของรอบ แล้วกด <b>เพิ่ม</b></li>
+<li>กด <b>บันทึกห้องวันนี้</b> สถานะเปลี่ยนเป็น <b>พร้อม</b> พร้อมชื่อผู้กำหนดและเวลา</li>
+</ol>
+<figure><img src="img/d02-add-doctor.png" alt="เพิ่มแพทย์"><figcaption>รูปที่ 5-2 เพิ่มแพทย์ที่ไม่มีในตาราง เลือกคลินิกย่อยและห้อง</figcaption></figure>
+<figure><img src="img/d03-doctor-room.png" alt="บันทึกห้องวันนี้แล้ว"><figcaption>รูปที่ 5-3 บันทึกห้องวันนี้แล้ว สถานะพร้อม</figcaption></figure>
+<div class="tcap">ตารางที่ 5-1 ข้อควรรู้</div>
+<table class="grid"><colgroup><col></colgroup><tbody>
+<tr><td>ห้องที่กำหนดใช้เฉพาะวันนี้ ไม่แก้ตารางออกตรวจ</td></tr>
+<tr><td>แพทย์ที่ไม่มีห้องจะออกเลขคิวห้องตรวจให้ไม่ได้</td></tr>
+<tr><td>แพทย์เปิดเรียกคิวได้เฉพาะห้องที่กำหนดไว้</td></tr>
+<tr><td>แพทย์สองคนใช้ห้องเดียวกันในรอบเดียวกันได้ หน้าจอเตือนแต่ไม่ห้าม</td></tr>
+</tbody></table>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<!-- ===== 6 หน้าห้องตรวจ ===== -->
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch6">6. หน้าห้องตรวจ: ออกบัตรคิวห้องตรวจ</h1>
+<p><span class="who">พยาบาลหน้าห้องตรวจ</span> เมนู ห้องตรวจผู้ป่วยนอก › หน้าห้องตรวจ · ออกบัตรคิว</p>
+<p>หน้าจอมี 3 ส่วน <b>รับบัตร / รอซักประวัติ</b> คือผู้ป่วยที่มาถึงแต่ยังไม่มีเลขคิวห้องตรวจ <b>ออกบัตรคิวห้องตรวจ</b> คือส่วนทำงานของคนที่เลือก และ <b>แถวรอเข้าห้องตรวจ</b> คือคิวที่ออกแล้ว</p>
+
+<h2 id="sec-6-1">6.1 รับบัตรและออกบัตรคิวห้องตรวจ</h2>
+<figure><img src="img/f01-front-list.png" alt="รายการรับบัตร รอซักประวัติ"><figcaption>รูปที่ 6-1 V001 เปิด Visit แล้ว รอซักประวัติ · N001 ยังไม่เปิด Visit</figcaption></figure>
+<div class="tcap">ตารางที่ 6-1 ปุ่มในรายการรับบัตร</div>
+<table class="grid"><colgroup><col style="width:30%"><col></colgroup>
+<thead><tr><th>ปุ่ม</th><th>ใช้เมื่อ</th></tr></thead><tbody>
+<tr><td>ซักประวัติ</td><td>เปิดหน้าซักประวัติของผู้ป่วย</td></tr>
+<tr><td>ออกบัตรคิว</td><td>ซักประวัติเสร็จ เลือกแพทย์แล้วส่งเข้าแถว</td></tr>
+<tr><td>ตรวจวันนี้ · เปิด Visit</td><td>บัตร P ที่ยังไม่เปิด Visit และพยาบาลตัดสินใจให้ตรวจวันนี้ ระบบพาไปหน้าเปิด Visit</td></tr>
+<tr><td>นัดวันอื่น</td><td>บัตร P / N ที่ให้มาตรวจวันอื่น ระบบปิดบัตรด้วยเหตุผล "นัดวันอื่น" แล้วพาไปหน้าลงนัดเดิม</td></tr>
+</tbody></table>
+<p class="small muted">บัตร N ที่ยังไม่มี HN จะตรวจวันนี้ไม่ได้จนกว่าเวชระเบียนทำ HN ให้ หน้าจอแจ้ง "ตรวจวันนี้ต้องทำ HN ที่เวชระเบียนก่อน"</p>
+<ol class="steps">
+<li>กด <b>ออกบัตรคิว</b> ที่แถวของผู้ป่วย</li>
+<li>ช่อง <b>แพทย์ (เฉพาะที่มีห้องวันนี้)</b> เลือกแพทย์ ตัวเลือกบอกห้อง คลินิก และจำนวนคนที่รออยู่</li>
+<li>ติ๊ก <b>คิวด่วน</b> ถ้าต้องให้อยู่ก่อนคิวปกติ</li>
+<li>กด <b>ออกบัตรคิวห้องตรวจ</b> ระบบออกเลขใหม่ ส่งเข้าแถว และพิมพ์บัตร</li>
+</ol>
+<figure><img src="img/f02-front-issue.png" alt="เลือกแพทย์"><figcaption>รูปที่ 6-2 เลือกแพทย์ที่มีห้องวันนี้</figcaption></figure>
+<figure><img src="img/f03-front-queued.png" alt="ออกบัตรคิวห้องตรวจแล้ว"><figcaption>รูปที่ 6-3 ได้เลข 01-Q001 ห้อง 1 ผู้ป่วยอยู่ในแถวรอเข้าห้องตรวจ</figcaption></figure>
+<figure class="ticket"><img src="img/t04-ticket-exam.png" alt="บัตรคิวห้องตรวจ"><figcaption>รูปที่ 6-4 บัตรคิวห้องตรวจ</figcaption></figure>
+<p>บัตรคิวห้องตรวจบอกเลขคิว ห้อง แพทย์ คลินิก และเลขที่แล็บ X-ray ห้องยา การเงิน ใช้เรียกผู้ป่วยคนนี้</p>
+
+<h2 id="sec-6-2">6.2 เปลี่ยนแพทย์หรือทำเป็นคิวด่วน</h2>
+<p>ในแถวรอเข้าห้องตรวจ กด <b>เปลี่ยนแพทย์ / ด่วน</b> ที่แถวของผู้ป่วย เลือกแพทย์ใหม่หรือติ๊กคิวด่วน แล้วกด <b>ส่งเข้าแถวรอเข้าห้องตรวจ</b> ถ้าเปลี่ยนแพทย์ ผู้ป่วยได้เลขใหม่และบัตรใหม่</p>
+<figure><img src="img/f04-change.png" alt="เปลี่ยนแพทย์ ด่วน"><figcaption>รูปที่ 6-5 เปลี่ยนแพทย์หรือทำเป็นคิวด่วน</figcaption></figure>
+
+<h2 id="sec-6-3">6.3 แพทย์เลิกตรวจหรือเปลี่ยนห้อง: ย้ายคิวทั้งชุด</h2>
+<ol class="steps">
+<li>กด <b>แพทย์เลิกตรวจ / เปลี่ยนห้อง: ย้ายคิวทั้งชุด</b></li>
+<li><b>ย้ายจาก</b> เลือกแพทย์และห้องเดิม ระบบแสดงผู้ป่วยที่รออยู่ ติ๊กออกได้ถ้าไม่ต้องการย้ายบางคน</li>
+<li><b>ไปที่</b> เลือกแพทย์ที่มีห้องวันนี้</li>
+<li>กด <b>ย้าย n คน และพิมพ์บัตรใหม่</b></li>
+</ol>
+<p>ทุกคนที่ย้ายได้เลขใหม่ ต่อท้ายแถวของแพทย์ใหม่ตามลำดับเดิม คิวด่วนยังเป็นคิวด่วน บัตรใหม่พิมพ์ทีละใบ ให้เก็บบัตรเดิมคืน</p>
+<figure><img src="img/f05-move.png" alt="ย้ายคิวทั้งชุด"><figcaption>รูปที่ 6-6 ย้ายคิวทั้งชุด</figcaption></figure>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<!-- ===== 7 เรียกคิว ===== -->
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch7">7. เรียกคิวเข้าห้องตรวจ</h1>
+<h2 id="sec-7-1">7.1 แพทย์เปิดระบบคิว</h2>
+<p><span class="who">แพทย์</span> เมนู 10. ห้องตรวจแพทย์ › บันทึกการตรวจรักษา › ปุ่ม <b>เปิดระบบคิว</b> มุมขวาบน</p>
+<ol class="steps">
+<li>กด <b>เปิดระบบคิว</b> หน้าต่าง "เรียกคิวจากงานแพทย์" เปิดขึ้น</li>
+<li>เปิดสวิตช์ <b>เปิดใช้งาน</b> ระบบแสดง <b>ห้องของท่านวันนี้</b> ที่พยาบาลหน้าห้องตรวจกำหนด แพทย์ไม่ต้องเลือกห้องเอง</li>
+<li>เลือกกลุ่มการรับบริการ แล้วกด <b>ยืนยัน</b></li>
+<li>มุมขวาบนแสดง <b>คิวที่รอตรวจ (n)</b> และปุ่ม <b>เรียกคิว</b></li>
+</ol>
+<figure><img src="img/e01-doctor-open.png" alt="เรียกคิวจากงานแพทย์"><figcaption>รูปที่ 7-1 ห้องของแพทย์วันนี้มาจากที่พยาบาลกำหนด</figcaption></figure>
+<figure><img src="img/e02-doctor-bar.png" alt="แถบเรียกคิวของแพทย์"><figcaption>รูปที่ 7-2 เปิดระบบคิวแล้ว มีคิวรอตรวจ 1 คน</figcaption></figure>
+<div class="warn">ถ้าแพทย์ยังไม่มีห้องวันนี้ หน้าต่างนี้จะไม่มีห้องให้ใช้ ให้แจ้งพยาบาลหน้าห้องตรวจกำหนดห้องก่อน (บทที่ 5)</div>
+
+<h2 id="sec-7-2">7.2 พยาบาลเรียกคิวเข้าห้องตรวจ</h2>
+<p><span class="who">พยาบาลหน้าห้องตรวจ</span> เมนู ห้องตรวจผู้ป่วยนอก › เรียกคิวเข้าห้องตรวจ</p>
+<ol class="steps">
+<li>ช่อง <b>ห้อง</b> เลือกคลินิกหรือคลินิกย่อยของห้อง</li>
+<li><b>เลือกจุดรับบริการ</b> กดหมายเลขห้อง</li>
+<li>กด <b>เรียกคิวถัดไป</b> ระบบเรียงคิวด่วนก่อน แล้วสลับนัดกับ Walk-in ตามสัดส่วนที่คลินิกตั้ง</li>
+<li>ใช้ <b>เรียกคิวซ้ำ</b> <b>พักคิว</b> <b>ส่งคิวทำนัดหมาย</b> <b>จบการรับบริการ</b> เหมือนเดิม</li>
+</ol>
+<figure><img src="img/e03-nurse-call.png" alt="เรียกคิวเข้าห้องตรวจ"><figcaption>รูปที่ 7-3 เรียก 01-Q001 เข้าห้องตรวจ 1</figcaption></figure>
+<div class="tip">ปุ่มเรียกคิวถัดไปจะแจ้ง "ไม่พบคิว" ถ้าแพทย์ของห้องยังไม่ได้เปิดระบบคิว (หัวข้อ 7.1)</div>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<!-- ===== 8 ออนไลน์ ===== -->
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch8">8. คำขอทำบัตรและคำขอนัดออนไลน์</h1>
+<h2 id="sec-8-1">8.1 คำขอทำบัตรออนไลน์</h2>
+<p><span class="who">เจ้าหน้าที่เวชระเบียน</span> เมนู 2. งานเวชระเบียน › คำขอทำบัตรออนไลน์</p>
+<p>แท็บ <b>รอยืนยัน</b> แสดงคำขอที่ผู้ป่วยส่งมา พร้อมผลตรวจประวัติซ้ำ เช่น "ชื่อและวันเกิดตรงกัน" หรือ "ไม่พบ" แท็บ <b>ดำเนินการแล้ว</b> แสดงคำขอที่ทำไปแล้ว</p>
+<figure><img src="img/o01-reg-list.png" alt="รายการคำขอทำบัตรออนไลน์"><figcaption>รูปที่ 8-1 รายการคำขอทำบัตรออนไลน์</figcaption></figure>
+<ol class="steps">
+<li>กด <b>เปิด</b> ที่คำขอ</li>
+<li>ส่วน <b>ตรวจประวัติซ้ำ</b> ดูว่ามีผู้ป่วยเดิมที่ตรงกันหรือไม่ ถ้าชื่ออาจสะกดต่าง ค้นผู้ป่วยเดิมเองจากช่องค้นหา</li>
+<li>ตรวจและแก้ <b>ข้อมูลผู้ป่วย</b> และที่อยู่ตามทะเบียนบ้าน</li>
+<li>กด <b>ยืนยันและสร้าง HN</b> เมื่อเป็นผู้ป่วยใหม่ <b>บันทึกการแก้ไข</b> เมื่อยังไม่ยืนยัน หรือ <b>ปฏิเสธ</b> เมื่อคำขอไม่ถูกต้อง</li>
+</ol>
+<figure><img src="img/o02-reg-detail.png" alt="รายละเอียดคำขอทำบัตร"><figcaption>รูปที่ 8-2 รายละเอียดคำขอ พบผู้ป่วยเดิมที่ชื่อและวันเกิดตรงกัน</figcaption></figure>
+
+<h2 id="sec-8-2">8.2 คำขอนัดออนไลน์</h2>
+<p><span class="who">เจ้าหน้าที่งานนัดหมาย</span> เมนู 8. งานนัดหมาย › คำขอนัดออนไลน์</p>
+<p>เลือกคลินิกแล้วกด <b>ค้นหา</b> แท็บ <b>รอลงนัด</b> แสดงคำขอที่ยังไม่ได้ลงนัด พร้อมผู้ป่วย คลินิกและแพทย์ อาการ วันที่สะดวก และรูปที่ผู้ป่วยแนบ เปิดคำขอเพื่อลงนัดหรือปฏิเสธ แล้วแจ้งผลให้ผู้ป่วย</p>
+<p>ผู้ป่วยขอนัดออนไลน์ได้เฉพาะคลินิกที่ติ๊ก <b>รับคำขอนัดออนไลน์</b> ในกล่องระบบคิวของคลินิก (รูปที่ 2-2)</p>
+<figure><img src="img/o03-appt-list.png" alt="รายการคำขอนัดออนไลน์"><figcaption>รูปที่ 8-3 รายการคำขอนัดออนไลน์ของคลินิก</figcaption></figure>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<!-- ===== 9 ผู้ป่วย ===== -->
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch9">9. หน้าจอของผู้ป่วยบนมือถือ</h1>
+<p><span class="who">ผู้ป่วยและญาติ</span> เปิดจากลิงก์หรือ QR Code ที่โรงพยาบาลประกาศ ใช้บนมือถือได้ทันที ไม่ต้องติดตั้งแอปและไม่ต้องลงชื่อเข้าใช้ ทุกหน้ายืนยันตัวผู้ป่วยด้วย <b>เลขบัตรประชาชนและวันเกิด</b></p>
+<p>บทนี้ใช้สอนเจ้าหน้าที่ที่ต้องตอบคำถามผู้ป่วย และใช้ทำสื่อแนะนำผู้ป่วย คำขอที่ผู้ป่วยส่งจากหน้าเหล่านี้จะไปอยู่ที่หน้าจอของเจ้าหน้าที่ในบทที่ 8</p>
+<div class="tcap">ตารางที่ 9-1 สิ่งที่ผู้ป่วยทำได้ และปลายทางของคำขอ</div>
+<table class="grid"><colgroup><col style="width:24%"><col><col style="width:30%"></colgroup>
+<thead><tr><th>หน้า</th><th>ใช้เมื่อ</th><th>คำขอไปที่</th></tr></thead><tbody>
+<tr><td>ตรวจสอบ HN</td><td>ไม่แน่ใจว่าเคยมีบัตรหรือยัง</td><td>ไม่มีคำขอ แสดงผลทันที</td></tr>
+<tr><td>ลงทะเบียนทำบัตรใหม่</td><td>ยังไม่เคยมาโรงพยาบาล</td><td>คำขอทำบัตรออนไลน์ (หัวข้อ 8.1)</td></tr>
+<tr><td>ขอนัดออนไลน์</td><td>มี HN แล้ว ต้องการนัดพบแพทย์</td><td>คำขอนัดออนไลน์ (หัวข้อ 8.2)</td></tr>
+<tr><td>ขอเลื่อนนัด</td><td>มีนัดแล้ว แต่มาตามนัดไม่ได้</td><td>คำขอนัดออนไลน์ (หัวข้อ 8.2)</td></tr>
+<tr><td>ติดตามคิว</td><td>วันที่มาโรงพยาบาล หลังได้บัตรคิว</td><td>ไม่มีคำขอ แสดงสถานะคิว</td></tr>
+</tbody></table>
+<div class="tip">รูปในหัวข้อ 9.1–9.5 ใช้ข้อมูลสมมติ เลขบัตรประชาชน ชื่อ และเลขอ้างอิงในรูปไม่ใช่ข้อมูลจริง</div>
+
+<h2 id="sec-9-1">9.1 หน้าแรก: ทำบัตรผู้ป่วย</h2>
+<p>หน้าแรกมีเมนูตามบริการที่โรงพยาบาลเปิด (หัวข้อ 2.7) เมนู <b>ตรวจสอบ HN</b> แสดงเสมอ ด้านล่างแจ้งว่าผู้ที่ไม่มีเลขบัตรประชาชนไทย หรือไม่ทราบวันเกิดที่แน่นอน ต้องทำบัตรที่ห้องบัตร ถ้าโรงพยาบาลปิดทุกบริการ หน้าจะแจ้ง "ยังไม่เปิดให้บริการ กรุณาติดต่อห้องบัตรของโรงพยาบาล"</p>
+<figure class="phone"><img src="img/m01-register-entry.png" alt="รูปที่ 9-1 หน้าแรก เมื่อเปิดครบทั้ง 3 บริการ"><figcaption>รูปที่ 9-1 หน้าแรก เมื่อเปิดครบทั้ง 3 บริการ</figcaption></figure>
+
+<h2 id="sec-9-2">9.2 ตรวจสอบ HN</h2>
+<ol class="steps">
+<li>กรอก <b>เลขบัตรประชาชน</b> 13 หลัก</li>
+<li>เลือก <b>วันเกิด</b> วัน เดือน และพิมพ์ปี พ.ศ.</li>
+<li>กด <b>ตรวจสอบ</b></li>
+</ol>
+<figure class="phone"><img src="img/m03-checkhn-found.png" alt="รูปที่ 9-2 พบ HN ระบบแสดงชื่อแบบปิดบางตัวอักษร"><figcaption>รูปที่ 9-2 พบ HN ระบบแสดงชื่อแบบปิดบางตัวอักษร</figcaption></figure>
+<div class="tcap">ตารางที่ 9-2 ผลการตรวจสอบ HN</div>
+<table class="grid"><colgroup><col style="width:26%"><col></colgroup>
+<thead><tr><th>ผล</th><th>สิ่งที่ผู้ป่วยเห็น</th></tr></thead><tbody>
+<tr><td>พบ HN</td><td>HN และชื่อแบบปิดบางตัวอักษร พร้อมปุ่ม <b>ขอนัดออนไลน์</b></td></tr>
+<tr><td>พบ แต่แสดงทางนี้ไม่ได้</td><td>"มีประวัติที่โรงพยาบาลแล้ว แต่แสดง HN ทางนี้ไม่ได้ กรุณาติดต่อห้องบัตร" พร้อมเบอร์โทร</td></tr>
+<tr><td>ไม่พบ</td><td>ให้ตรวจว่ากรอกถูกต้อง และปุ่ม <b>ลงทะเบียนทำบัตรใหม่</b> ผู้ที่เคยมาแต่ไม่เคยแจ้งเลขบัตร ลงทะเบียนได้ ห้องบัตรจะตรวจกับประวัติเก่าให้</td></tr>
+</tbody></table>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h2 id="sec-9-3">9.3 ลงทะเบียนทำบัตรใหม่</h2>
+<p>ผู้ป่วยกรอกข้อมูล 5 ส่วน ช่องที่มีดอกจันสีแดงต้องกรอก ถ้ากรอกไม่ครบ ระบบแจ้ง "ยังกรอกไม่ครบหรือไม่ถูกต้อง" และขึ้นข้อความสีแดงใต้ช่องที่ต้องแก้</p>
+<ol class="steps">
+<li><b>ข้อมูลผู้ป่วย</b> คำนำหน้า เพศ ชื่อ นามสกุล เลขบัตรประชาชน วันเกิด สัญชาติ เบอร์มือถือ</li>
+<li><b>ที่อยู่ตามบัตร</b> เลือกจังหวัดก่อน แล้วจึงเลือกอำเภอและตำบลได้ รหัสไปรษณีย์ขึ้นให้เองเมื่อเลือกตำบล</li>
+<li><b>ผู้ติดต่อฉุกเฉิน</b> ชื่อ ความสัมพันธ์ เบอร์โทร</li>
+<li><b>ข้อมูลเพิ่มเติม</b> ศาสนา อาชีพ แพ้ยา ไม่บังคับกรอก</li>
+<li>อ่าน <b>การยินยอมให้ใช้ข้อมูล</b> ติ๊ก <b>อ่านแล้วและยินยอม</b> แล้วกด <b>ส่งข้อมูลให้ห้องบัตร</b></li>
+</ol>
+<div class="phones"><figure><img src="img/m04-register-person.png" alt="รูปที่ 9-3 ข้อมูลผู้ป่วย"><figcaption>รูปที่ 9-3 ข้อมูลผู้ป่วย</figcaption></figure><figure><img src="img/m05-register-address.png" alt="รูปที่ 9-4 ที่อยู่ตามบัตร"><figcaption>รูปที่ 9-4 ที่อยู่ตามบัตร</figcaption></figure></div>
+<div class="phones"><figure><img src="img/m06-register-contact.png" alt="รูปที่ 9-5 ผู้ติดต่อฉุกเฉิน"><figcaption>รูปที่ 9-5 ผู้ติดต่อฉุกเฉิน</figcaption></figure><figure><img src="img/m07-register-consent.png" alt="รูปที่ 9-6 การยินยอมให้ใช้ข้อมูล"><figcaption>รูปที่ 9-6 การยินยอมให้ใช้ข้อมูล</figcaption></figure></div>
+<figure class="phone"><img src="img/m08-register-done.png" alt="รูปที่ 9-7 ส่งแล้ว ได้เลขอ้างอิงขึ้นต้นด้วย R"><figcaption>รูปที่ 9-7 ส่งแล้ว ได้เลขอ้างอิงขึ้นต้นด้วย R</figcaption></figure>
+<div class="tcap">ตารางที่ 9-3 ผลหลังกดส่ง</div>
+<table class="grid"><colgroup><col style="width:26%"><col></colgroup>
+<thead><tr><th>ผล</th><th>สิ่งที่ผู้ป่วยเห็น</th></tr></thead><tbody>
+<tr><td>ส่งแล้ว</td><td>เลขอ้างอิง ห้องบัตรจะตรวจข้อมูลแล้วโทรแจ้งผลที่เบอร์มือถือที่กรอก</td></tr>
+<tr><td>มีประวัติอยู่แล้ว</td><td>"ผู้ป่วยมีประวัติที่โรงพยาบาลแล้ว ไม่ต้องลงทะเบียนใหม่" พร้อมปุ่ม <b>ดู HN</b></td></tr>
+<tr><td>ส่งซ้ำ</td><td>"มีคำขอของเลขบัตรนี้รอห้องบัตรตรวจอยู่แล้ว ไม่ต้องส่งซ้ำ"</td></tr>
+<tr><td>ทำทางนี้ไม่ได้</td><td>ให้ติดต่อห้องบัตร พร้อมเบอร์โทร</td></tr>
+</tbody></table>
+<p>ผู้ป่วยยังไม่ได้ HN ทันที เจ้าหน้าที่เวชระเบียนต้องตรวจและยืนยันคำขอก่อน (หัวข้อ 8.1)</p>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h2 id="sec-9-4">9.4 ขอนัดออนไลน์</h2>
+<p>สำหรับผู้ที่มี HN แล้ว คำขอนี้ยังไม่ใช่นัด เจ้าหน้าที่งานนัดหมายจะลงนัดตามตารางที่ว่าง แล้วโทรแจ้งผู้ป่วย</p>
+<ol class="steps">
+<li><b>ยืนยันตัวตนผู้ป่วย</b> กรอกเลขบัตรประชาชนและวันเกิด เหมือนหน้าตรวจสอบ HN</li>
+<li><b>ขอนัดที่</b> เลือกคลินิก (แสดงเฉพาะคลินิกที่รับคำขอนัดออนไลน์) เลือกแพทย์ที่ต้องการ หรือ <b>แพทย์คนใดก็ได้</b> กรอกอาการหรือเหตุผลที่ขอนัด และโรคประจำตัวถ้ามี</li>
+<li><b>วันที่สะดวกมา</b> เลือกอย่างน้อย 1 อย่าง จากวันในสัปดาห์ ช่วงวันที่ (ไม่เกิน 1 ปีจากวันนี้) หรือพิมพ์ในช่อง <b>อื่น ๆ</b></li>
+<li><b>แนบรูป</b> เช่น ใบนัดเดิม ใบส่งตัว ไม่เกิน 3 รูป ไม่บังคับ</li>
+<li>กรอก <b>เบอร์มือถือที่ติดต่อกลับได้</b> แล้วกด <b>ส่งคำขอนัด</b></li>
+</ol>
+<div class="phones"><figure><img src="img/m10-appoint-clinic.png" alt="รูปที่ 9-8 เลือกคลินิก แพทย์ และอาการ"><figcaption>รูปที่ 9-8 เลือกคลินิก แพทย์ และอาการ</figcaption></figure><figure><img src="img/m11-appoint-days.png" alt="รูปที่ 9-9 วันที่สะดวกมา"><figcaption>รูปที่ 9-9 วันที่สะดวกมา</figcaption></figure></div>
+<div class="phones"><figure><img src="img/m12-appoint-photo.png" alt="รูปที่ 9-10 แนบรูป"><figcaption>รูปที่ 9-10 แนบรูป</figcaption></figure><figure><img src="img/m12b-appoint-mobile.png" alt="รูปที่ 9-11 เบอร์ที่ติดต่อกลับได้"><figcaption>รูปที่ 9-11 เบอร์ที่ติดต่อกลับได้</figcaption></figure></div>
+<figure class="phone"><img src="img/m13-appoint-done.png" alt="รูปที่ 9-12 ส่งแล้ว ได้เลขอ้างอิงขึ้นต้นด้วย A"><figcaption>รูปที่ 9-12 ส่งแล้ว ได้เลขอ้างอิงขึ้นต้นด้วย A</figcaption></figure>
+<p>ถ้าไม่พบ HN ระบบให้กลับไปแก้ข้อมูล หรือไปลงทะเบียนทำบัตรใหม่ ถ้ามีคำขอนัดคลินิกเดียวกันรออยู่แล้ว ระบบแจ้งว่าไม่ต้องส่งซ้ำ</p>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h2 id="sec-9-5">9.5 ขอเลื่อนนัด</h2>
+<p>นัดเดิมยังใช้ได้ จนกว่าเจ้าหน้าที่จะเลื่อนนัดแล้วโทรแจ้งวันนัดใหม่</p>
+<ol class="steps">
+<li>กรอกเลขบัตรประชาชนและวันเกิด</li>
+<li><b>นัดที่ต้องการเลื่อน</b> เลือกวันที่ของนัดเดิมตามใบนัด และกรอกเหตุผลที่ขอเลื่อน ถ้ามีหลายนัดในวันเดียวกัน ให้โทรแจ้งแทน</li>
+<li><b>วันที่สะดวกมาแทน</b> เลือกอย่างน้อย 1 อย่าง เหมือนหน้าขอนัด</li>
+<li>กรอกเบอร์มือถือ แล้วกด <b>ส่งคำขอเลื่อนนัด</b></li>
+</ol>
+<div class="phones"><figure><img src="img/m14-postpone-old.png" alt="รูปที่ 9-13 นัดที่ต้องการเลื่อน"><figcaption>รูปที่ 9-13 นัดที่ต้องการเลื่อน</figcaption></figure><figure><img src="img/m15-postpone-days.png" alt="รูปที่ 9-14 วันที่สะดวกมาแทน"><figcaption>รูปที่ 9-14 วันที่สะดวกมาแทน</figcaption></figure></div>
+<figure class="phone"><img src="img/m16-postpone-done.png" alt="รูปที่ 9-15 ส่งแล้ว ได้เลขอ้างอิงขึ้นต้นด้วย P"><figcaption>รูปที่ 9-15 ส่งแล้ว ได้เลขอ้างอิงขึ้นต้นด้วย P</figcaption></figure>
+<p>ถ้าไม่พบนัดจากข้อมูลที่กรอก ระบบให้ตรวจเลขบัตร วันเกิด และวันที่ของนัดเดิมใหม่ ถ้ายังไม่ได้รับโทรศัพท์ก่อนวันนัดเดิม ให้ผู้ป่วยโทรแจ้งเลขอ้างอิง</p>
+
+<h2 id="sec-9-6">9.6 ติดตามคิววันที่มาโรงพยาบาล</h2>
+<p>บัตรคิวที่ผู้ป่วยได้หลังเปิด Visit มี QR Code ผู้ป่วยสแกนด้วยมือถือเพื่อดูคิวของตัวเอง ไม่ต้องยืนรอหน้าห้อง หน้านี้อัปเดตเองเมื่อมีการเรียกคิว</p>
+<div class="tcap">ตารางที่ 9-4 ข้อมูลบนหน้าติดตามคิว</div>
+<table class="grid"><colgroup><col style="width:26%"><col></colgroup>
+<thead><tr><th>ส่วน</th><th>ความหมาย</th></tr></thead><tbody>
+<tr><td>หมายเลขคิว</td><td>เมื่อได้บัตรคิวห้องตรวจแล้ว แสดงเลขคิวห้องตรวจและหมายเลขห้อง เช่น 01-Q001 ห้องตรวจ 1 พร้อมบอกว่าแล็บ X-ray ห้องยา การเงิน ใช้เลขบัตรคิวเดิม</td></tr>
+<tr><td>รออีก (คิว)</td><td>จำนวนคิวที่อยู่ก่อนหน้าในห้องเดียวกัน</td></tr>
+<tr><td>สถานที่</td><td>ห้องที่ต้องไป</td></tr>
+<tr><td>ข้อมูลผู้ป่วย / ข้อมูลนัด</td><td>HN ชื่อ สิทธิการรักษา วันเวลาที่มา คลินิก และนัดของวันนี้ถ้ามี</td></tr>
+<tr><td>รายละเอียดบริการ</td><td>จุดที่ผ่านแล้ว (เครื่องหมายถูก) และจุดที่กำลังรอ (วงกลมสีเหลือง)</td></tr>
+<tr><td>ปุ่มบัตรคิวของคุณ</td><td>แสดงบัตรคิวพร้อม QR Code และบาร์โค้ด ใช้สแกนที่ตู้ Kiosk หรือจุดบริการแทนบัตรกระดาษ</td></tr>
+</tbody></table>
+<div class="phones"><figure><img src="img/m17-que-mobile.png" alt="รูปที่ 9-16 หน้าติดตามคิว (ปุ่มบัตรคิวของคุณลอยอยู่ด้านล่างของจอ)"><figcaption>รูปที่ 9-16 หน้าติดตามคิว (ปุ่มบัตรคิวของคุณลอยอยู่ด้านล่างของจอ)</figcaption></figure><figure><img src="img/m18-que-qrcode.png" alt="รูปที่ 9-17 บัตรคิวของคุณ"><figcaption>รูปที่ 9-17 บัตรคิวของคุณ</figcaption></figure></div>
+<div class="tip">ผู้ป่วยที่ได้บัตรคิว Walk-in หรือบัตรคิวห้องตรวจจากพยาบาล ใช้หน้านี้ได้ด้วย QR Code บนบัตรคิวที่ได้ตอนเปิด Visit บัตร Walk-in และบัตรคิวห้องตรวจไม่มี QR Code</div>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<!-- ===== 10 FAQ ===== -->
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch10">10. ปัญหาที่พบบ่อย</h1>
+<div class="tcap">ตารางที่ 10-1 อาการ สาเหตุ และวิธีแก้</div>
+<table class="grid"><colgroup><col style="width:30%"><col style="width:32%"><col></colgroup>
+<thead><tr><th>อาการ</th><th>สาเหตุ</th><th>วิธีแก้</th></tr></thead><tbody>
+<tr><td>หน้าห้องตรวจแจ้ง "มี Visit วันนี้ n รายที่ไม่มีคิว จึงไม่อยู่ในรายการนี้"</td><td>เปิด Visit ตอนที่คลินิกยังไม่เปิดใช้งานระบบคิว หรือไม่ได้ติ๊กสร้างคิวตอน Visit</td><td>ผู้ดูแลระบบตรวจกล่องระบบคิว (หัวข้อ 2.1) ผู้ป่วยที่ค้างอยู่ สร้างคิวจากลิงก์ "ไปหน้าสร้างคิว"</td></tr>
+<tr><td>บันทึกการตั้งค่าคลินิกไม่ได้ ช่อง Prefix เป็นสีแดง</td><td>เปิดใช้งานระบบคิวแล้วแต่ไม่ได้กรอก Prefix</td><td>กรอก Prefix แล้วบันทึกใหม่</td></tr>
+<tr><td>หน้าจองคิว Walk-in ไม่เห็นคลินิก</td><td>คลินิกยังไม่เปิดใช้คิวใหม่ หรือไม่อยู่ในจุดคัดกรองของเครื่อง</td><td>ค้นชื่อคลินิกในช่องค้นหา ถ้ายังไม่พบ ให้ผู้ดูแลระบบเปิดคิวใหม่ ถ้าพบ ให้เพิ่มคลินิกเข้าจุดคัดกรอง (หัวข้อ 2.4)</td></tr>
+<tr><td>ช่องที่ว่างขึ้น "ยังไม่ตั้ง"</td><td>ยังไม่ได้ตั้งจำนวน Walk-in ของรอบนี้</td><td>ตั้งจำนวน Walk-in (หัวข้อ 2.5)</td></tr>
+<tr><td>เพิ่มแพทย์แล้วขึ้น "คลินิกนี้ยังไม่มีห้องตรวจ"</td><td>คลินิกที่เลือกไม่มีห้องประเภทห้องตรวจ</td><td>เลือกคลินิกย่อยที่มีห้อง หรือให้ผู้ดูแลระบบเพิ่มห้อง (หัวข้อ 2.2)</td></tr>
+<tr><td>ออกบัตรคิวห้องตรวจไม่ได้ ไม่มีแพทย์ให้เลือก</td><td>ยังไม่ได้กำหนดห้องแพทย์ของรอบนี้</td><td>กำหนดห้องแพทย์วันนี้ (บทที่ 5)</td></tr>
+<tr><td>กดเรียกคิวถัดไปแล้วแจ้ง "ไม่พบคิว"</td><td>แพทย์ของห้องยังไม่ได้เปิดระบบคิว</td><td>ให้แพทย์เปิดระบบคิว (หัวข้อ 7.1)</td></tr>
+<tr><td>ออกบัตรแล้วบัตรไม่พิมพ์ หรือแจ้ง "พิมพ์บัตรคิวไม่สำเร็จ กรุณากดพิมพ์ซ้ำ"</td><td>เครื่องไม่ได้ต่อโปรแกรมพิมพ์ QZ Tray หรือเครื่องพิมพ์ไม่พร้อม</td><td>บัตรออกแล้วในระบบ ตรวจเครื่องพิมพ์ แล้วกดพิมพ์ซ้ำ ไม่ต้องออกบัตรใหม่</td></tr>
+<tr><td>บัตร N ตรวจวันนี้ไม่ได้</td><td>ผู้ป่วยยังไม่มี HN</td><td>ให้เวชระเบียนทำ HN และเปิด Visit ก่อน</td></tr>
+<tr><td>ลงนัดไม่ได้ แจ้ง "ช่วงเวลานี้เหลือเฉพาะที่สำรองให้ผู้ป่วย Walk-in"</td><td>คลินิกเปิดสำรองช่องนัด และช่องที่เหลือเป็นช่องสำรอง</td><td>เลือกช่องหรือวันอื่น นัดของวันนี้และนัดที่แพทย์เจ้าของตารางลงเองไม่ติดข้อนี้</td></tr>
+<tr><td>ผู้ป่วยเปิดหน้าเว็บแล้วขึ้น "ยังไม่เปิดให้บริการ กรุณาติดต่อห้องบัตรของโรงพยาบาล"</td><td>บริการออนไลน์ปิดอยู่ หรือตั้งค่ายังไม่ครบ</td><td>ตรวจตามหัวข้อ 2.7 บริการทำบัตรต้องมีคำนำหน้าและข้อความยินยอมด้วย</td></tr>
+<tr><td>ผู้ป่วยขอนัดแล้วไม่มีคลินิกที่ต้องการให้เลือก</td><td>คลินิกนั้นไม่ได้ติ๊กรับคำขอนัดออนไลน์</td><td>ผู้ดูแลระบบติ๊กที่กล่องระบบคิวของคลินิก (หัวข้อ 2.1)</td></tr>
+<tr><td>ผู้ป่วยแจ้งว่าส่งไม่ได้ ขึ้น "มีการใช้งานถี่เกินไป"</td><td>เครื่องเดียวกันส่งหรือค้นหาบ่อยเกินกำหนดภายใน 1 นาที</td><td>ให้รอ 1 นาทีแล้วลองใหม่</td></tr>
+<tr><td>ผู้ป่วยมี HN แต่ตรวจสอบ HN หรือขอนัดแล้วขึ้น "ไม่พบ"</td><td>เลขบัตรประชาชนหรือวันเกิดในประวัติไม่ตรงกับที่กรอก หรือกรอกเลขบัตรนี้ผิดเกิน 5 ครั้งภายใน 1 ชั่วโมง ระบบจะตอบว่าไม่พบจนกว่าจะพ้น 1 ชั่วโมง</td><td>เวชระเบียนตรวจเลขบัตรและวันเกิดในประวัติผู้ป่วย ถ้าถูกต้องแล้ว ให้ผู้ป่วยรอ 1 ชั่วโมงแล้วลองใหม่ หรือทำรายการทางโทรศัพท์</td></tr>
+<tr><td>ผู้ป่วยแจ้งว่าส่งคำขอแล้ว แต่เจ้าหน้าที่หาไม่เจอ</td><td>ค้นผิดแท็บหรือผิดคลินิก</td><td>ถามเลขอ้างอิง ขึ้นต้น R คือคำขอทำบัตร (หัวข้อ 8.1) ขึ้นต้น A คือขอนัด และ P คือขอเลื่อนนัด (หัวข้อ 8.2)</td></tr>
+</tbody></table>
+<figure><img src="img/f06-no-queue.png" alt="แจ้ง Visit ที่ไม่มีคิว"><figcaption>รูปที่ 10-1 แถบแจ้ง Visit ที่ไม่มีคิว ด้านบนของหน้าห้องตรวจ</figcaption></figure>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+<!-- ===== 11 ข้อจำกัด ===== -->
+<section class="page"><div class="page-header brand"><div class="bh"><img class="bh-logo" src="assets/brand/logo.jpg" alt="Ayodia"><img class="bh-co" src="assets/brand/company.png" alt="บริษัท อโยเดีย จำกัด"></div></div><table class="psheet"><thead><tr><td><div class="pspace-h"></div></td></tr></thead><tfoot><tr><td><div class="pspace-f"></div></td></tr></tfoot><tbody><tr><td><div class="page-body">
+<h1 id="ch11">11. ข้อจำกัดของฉบับนี้</h1>
+<ol>
+<li>ฉบับนี้เป็นฉบับร่างสำหรับช่วงทดสอบ ชื่อปุ่มและข้อความอาจเปลี่ยนตามผลทดสอบ จะปรับคู่มือก่อนสอนผู้ใช้</li>
+<li>ยังไม่มีรูปป้าย "สำรอง Walk-in" ในหน้าลงนัด เพราะคลินิกทดสอบยังไม่มีตารางออกตรวจ อธิบายไว้ในหัวข้อ 2.1</li>
+<li>ยังไม่รวมจอทีวีหน้าห้องตรวจ จะจัดทำในฉบับถัดไป</li>
+<li>ระบบทดสอบยังปิดบริการออนไลน์อยู่ รูปในหัวข้อ 9.1–9.5 จึงถ่ายจากหน้าเว็บจริงโดยจำลองว่าเปิดบริการแล้ว ข้อมูลในรูปเป็นข้อมูลสมมติ และยังไม่ได้ส่งคำขอเข้าระบบจริง</li>
+<li>หน้าจอผู้ป่วยแสดงเป็นภาษาไทยอย่างเดียว</li>
+<li>การเช็กอินออนไลน์ก่อนมาโรงพยาบาลยังไม่เปิดใช้ จึงไม่อยู่ในคู่มือนี้</li>
+<li>เวลาตัดรอบในคู่มือเป็นค่าเริ่มต้น โรงพยาบาลอาจตั้งต่างไป</li>
+</ol>
+</div></td></tr></tbody></table><div class="page-footer brand"><div class="bf"><div class="bf-t">คู่มือการใช้งานและการตั้งค่า ระบบคิวผู้ป่วยนอกแบบใหม่<br>ระบบสารสนเทศโรงพยาบาล HA.OS</div><div class="bf-p pno"></div></div></div></section>
+
+</main>
+<script>
+// ไฮไลต์เมนูข้างตามบทที่กำลังอ่าน
+const items=[...document.querySelectorAll('.side-item[href^="#ch"]')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){items.forEach(i=>i.classList.toggle('active',i.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('h1[id^="ch"]').forEach(h=>io.observe(h));
+</script>
+</body></html>

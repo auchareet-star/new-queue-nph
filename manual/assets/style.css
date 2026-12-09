@@ -1,0 +1,336 @@
+/* HAOS API Spec — Word-like document styling */
+:root {
+  --canvas: #e9ebee;
+  --paper: #ffffff;
+  --ink: #1f1f1f;
+  --muted: #6b6f76;
+  --rule: #c9ced6;
+  --h1: #1f3864;
+  --h2: #2f5496;
+  --h3: #1f3763;
+  --accent: #4472c4;
+  --accent-ink: #ffffff;
+  --band: #eef3fb;
+  --group: #d9e2f3;
+  --code-bg: #f6f8fa;
+  --link: #1155cc;
+  --side-bg: #f3f4f6;
+  --side-ink: #252a31;
+  --side-hover: #e2e7ef;
+  --side-active: #dbe6f8;
+  --top-bg: #2b579a;
+  --top-ink: #ffffff;
+  --get: #2e7d32; --post: #1565c0; --put: #b26a00; --del: #c62828; --patch: #6a1b9a;
+  --shadow: 0 1px 3px rgba(0,0,0,.18), 0 4px 14px rgba(0,0,0,.08);
+  --side-w: 310px;
+  --top-h: 44px;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--top-h) + 16px); }
+body {
+  margin: 0; background: var(--canvas); color: var(--ink);
+  font-family: "Sarabun", "TH Sarabun New", "Leelawadee UI", Tahoma, sans-serif;
+  font-size: 15px; line-height: 1.6;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, .mono, pre { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; }
+code { font-size: .86em; background: var(--code-bg); padding: 0 4px; border-radius: 3px; border: 1px solid #e3e6ea; }
+
+/* ---- top bar (Word title bar feel) ---- */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; height: var(--top-h); z-index: 30;
+  display: flex; align-items: center; gap: 14px; padding: 0 16px;
+  background: var(--top-bg); color: var(--top-ink); box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+.topbar .doc-name { font-weight: 700; letter-spacing: .2px; }
+.topbar .doc-ver { opacity: .85; font-size: 13px; }
+.topbar .print-btn { margin-left: auto; }
+.topbar button {
+  font: inherit; font-size: 13px; color: var(--top-ink); background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.35); border-radius: 4px; padding: 3px 12px; cursor: pointer;
+}
+.topbar button:hover { background: rgba(255,255,255,.26); }
+.menu-btn { display: none; }
+
+/* ---- sidebar ---- */
+.sidebar {
+  position: fixed; top: var(--top-h); bottom: 0; left: 0; width: var(--side-w); z-index: 20;
+  background: var(--side-bg); color: var(--side-ink); border-right: 1px solid var(--rule);
+  display: flex; flex-direction: column;
+}
+.side-search { padding: 12px 12px 8px; border-bottom: 1px solid var(--rule); }
+.side-search input {
+  width: 100%; font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--rule);
+  border-radius: 4px; background: var(--paper); color: var(--ink);
+}
+.side-search .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.side-scroll { overflow-y: auto; flex: 1; padding: 6px 0 24px; }
+.side-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; padding: 10px 16px 4px; letter-spacing: .4px; }
+.side-item { display: flex; gap: 8px; align-items: baseline; padding: 5px 16px; color: var(--side-ink); font-size: 14px; line-height: 1.35; }
+.side-item:hover { background: var(--side-hover); text-decoration: none; }
+.side-item.active { background: var(--side-active); font-weight: 700; border-left: 3px solid var(--accent); padding-left: 13px; }
+.side-item .n { color: var(--muted); min-width: 22px; font-variant-numeric: tabular-nums; }
+.side-item .cnt { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 400; }
+.side-sub { padding: 2px 0 6px; }
+.side-sub a { display: block; padding: 3px 16px 3px 46px; font-size: 13px; color: var(--side-ink); line-height: 1.35; }
+.side-sub a:hover { background: var(--side-hover); text-decoration: none; }
+.side-sub a.cur { color: var(--link); font-weight: 600; }
+.sr { display: block; padding: 6px 14px; border-bottom: 1px solid #e5e7eb; color: var(--side-ink); font-size: 13px; line-height: 1.35; }
+.sr:hover { background: var(--side-hover); text-decoration: none; }
+.sr .p { font-family: Consolas, monospace; font-size: 12px; word-break: break-all; }
+.sr .t { color: var(--muted); font-size: 12px; }
+
+/* ---- canvas & page sheets ---- */
+.canvas { margin-left: var(--side-w); padding: calc(var(--top-h) + 24px) 24px 48px; }
+.page {
+  width: 21cm; max-width: 100%; min-height: 12cm; margin: 0 auto 28px; background: var(--paper);
+  box-shadow: var(--shadow); padding: 1.6cm 2.2cm 1.4cm; position: relative; counter-increment: page;
+}
+.page-header, .page-footer { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+.page-header { border-bottom: 1px solid var(--rule); padding-bottom: 4px; margin-bottom: 18px; }
+.page-footer { border-top: 1px solid var(--rule); padding-top: 4px; margin-top: 28px; }
+.page-footer .pno::after { content: "หน้า " counter(page); }
+body { counter-reset: page; }
+
+/* ---- Ayodia document header / footer (as in delivery documents) ---- */
+:root { --brand-line: #fbaf3f; --brand-line2: #f5a623; --brand-ink: #444444; }
+.page-header.brand { display: block; border: 0; border-bottom: 1.5px solid var(--brand-line); padding: 0 0 8px; margin: -0.6cm 0 22px; }
+.bh { display: flex; align-items: center; gap: 14px; }
+.bh-logo { height: 2.05cm; width: auto; flex: none; }
+.bh-co { height: 1.62cm; width: auto; max-width: calc(100% - 2.6cm); object-fit: contain; object-position: left center; }
+.page-footer.brand { display: block; border: 0; border-top: 1.5px solid var(--brand-line2); padding: 6px 0 0; margin: 32px 0 -0.4cm; }
+.bf { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; color: var(--brand-ink); font-size: 13px; line-height: 1.75; }
+.bf-p { white-space: nowrap; }
+.page-footer.brand .pno::after { content: "หน้า " counter(page); }
+.print-head, .print-foot { display: none; }
+
+/* ---- headings (Word styles) ---- */
+h1, h2, h3, h4 { line-height: 1.3; }
+h1 { font-size: 24px; color: var(--h1); margin: 6px 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--h2); }
+h1 .en { font-size: 17px; font-weight: 400; color: var(--muted); }
+h2 { font-size: 19px; color: var(--h2); margin: 26px 0 8px; }
+h3 { font-size: 16.5px; color: var(--h3); margin: 0 0 6px; }
+h4 { font-size: 14.5px; color: var(--h3); margin: 16px 0 6px; }
+.num { margin-right: 6px; }
+p { margin: 6px 0 10px; text-align: justify; }
+.lead { color: var(--muted); font-style: italic; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+.note { background: #fff8e1; border-left: 4px solid #f2b705; padding: 8px 12px; font-size: 14px; }
+.cap { font-weight: 600; margin: 8px 0 4px; font-size: 14px; }
+.kv { margin: 4px 0 6px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ---- tables (Grid Table 4 – Accent 1) ---- */
+table.grid { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 13.5px; table-layout: fixed; }
+table.grid th, table.grid td { border: 1px solid #8eaadb; padding: 4px 7px; vertical-align: top; word-wrap: break-word; overflow-wrap: anywhere; }
+table.grid thead th { background: var(--accent); color: var(--accent-ink); text-align: left; font-weight: 600; }
+table.grid tbody tr:nth-child(even) td { background: var(--band); }
+table.grid tbody th { background: var(--group); text-align: left; font-weight: 600; color: var(--h1); }
+table.grid tr.grp td { background: var(--group) !important; font-weight: 700; }
+table.grid td.c, table.grid th.c { text-align: center; }
+table.fields td.mono { font-size: 12.5px; }
+.path-pre { color: var(--muted); font-weight: 400; }
+.tobj { color: var(--h3); }
+.tref { color: var(--link); }
+
+/* ---- endpoint ---- */
+.endpoint { margin: 18px 0 26px; padding-top: 14px; border-top: 1px dashed var(--rule); }
+h2 + .endpoint, .lead + .endpoint { border-top: 0; padding-top: 4px; }
+.ep-line { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; flex-wrap: wrap; }
+.ep-line code { font-size: 14px; background: var(--code-bg); padding: 2px 8px; word-break: break-all; }
+.mbadge {
+  display: inline-block; min-width: 52px; text-align: center; font: 700 11px/1.7 Consolas, monospace;
+  color: #fff; border-radius: 3px; padding: 0 6px; letter-spacing: .3px;
+}
+.m-get { background: var(--get); } .m-post { background: var(--post); } .m-put { background: var(--put); }
+.m-del { background: var(--del); } .m-patch { background: var(--patch); }
+pre.code {
+  background: var(--code-bg); border: 1px solid #d8dde3; border-radius: 3px; padding: 8px 10px;
+  font-size: 12px; line-height: 1.45; overflow-x: auto; margin: 4px 0 10px; white-space: pre;
+}
+details.ex { margin: 4px 0 8px; }
+details.ex summary { cursor: pointer; color: var(--link); font-size: 13.5px; }
+
+/* ---- cover ---- */
+.cover-page { min-height: 27.6cm; display: flex; flex-direction: column; }
+.cover-page .page-body { flex: 1; display: flex; }
+.cv { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.2cm 0 .6cm; }
+.cv-top { font-size: 22px; font-weight: 700; color: var(--ink); }
+.cv-mid { margin: 1.6cm 0 1.2cm; font-size: 20px; line-height: 1.7; }
+.cv-title { font-size: 28px; font-weight: 700; color: var(--h1); line-height: 1.5; }
+.cv-en { font-size: 20px; font-weight: 600; color: var(--ink); margin-top: 4px; }
+table.cv-meta { margin: 1.1cm auto 0; border-collapse: collapse; font-size: 15px; min-width: 62%; max-width: 100%; }
+table.cv-meta th { white-space: nowrap; text-align: left; padding: 5px 14px; color: var(--h1); border-bottom: 1px solid var(--rule); font-weight: 600; }
+table.cv-meta td { text-align: left; padding: 5px 14px; border-bottom: 1px solid var(--rule); }
+.cv-by { margin-top: auto; padding-top: 1.2cm; font-size: 18px; line-height: 1.8; }
+/* legacy cover (TOR Spec) */
+.cover { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 1cm 0; }
+.cover-top { font-size: 16px; color: var(--muted); letter-spacing: 2px; }
+.cover-title { font-size: 34px; font-weight: 700; color: var(--h1); margin: 18px 0 10px; line-height: 1.35; }
+.cover-title span { font-size: 24px; color: var(--h2); font-weight: 600; }
+.cover-sub { font-size: 19px; margin-bottom: 48px; border-top: 3px solid var(--h2); border-bottom: 3px solid var(--h2); padding: 14px 0; }
+table.cover-meta { margin: 0 auto; border-collapse: collapse; font-size: 15px; min-width: 60%; }
+table.cover-meta th { white-space: nowrap; text-align: left; padding: 5px 16px; color: var(--h1); border-bottom: 1px solid var(--rule); }
+table.cover-meta td { text-align: left; padding: 5px 16px; border-bottom: 1px solid var(--rule); }
+
+/* ---- TOC ---- */
+.toc-row { display: flex; align-items: baseline; gap: 6px; padding: 2px 0; }
+.toc-row::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted #9aa3ad; }
+.toc-row span { order: 2; font-size: 13px; color: var(--muted); }
+.toc-row.l1 { font-weight: 600; margin-top: 6px; }
+.toc-row.l2 { padding-left: 26px; font-size: 14px; }
+.enum { margin-bottom: 14px; }
+.enum h3 { font-family: Consolas, monospace; font-size: 14px; }
+h1.nonum, h3.nonum { }
+
+/* ---- responsive ---- */
+@media (max-width: 1000px) {
+  .menu-btn { display: inline-block; }
+  .topbar .doc-ver { display: none; }
+  .sidebar { transform: translateX(-100%); transition: transform .2s; box-shadow: var(--shadow); }
+  body.nav-open .sidebar { transform: none; }
+  .canvas { margin-left: 0; padding: calc(var(--top-h) + 12px) 0 32px; }
+  .page { width: 100%; padding: 20px 16px; margin-bottom: 12px; min-height: 0; }
+  .page-header.brand { margin-top: 0; } .page-footer.brand { margin-bottom: 0; }
+  .bh-logo { height: 1.4cm; } .bh-co { height: 1.1cm; }
+  .cover-page { min-height: 0; } .cv-mid { margin: 1cm 0 .8cm; } .cv-title { font-size: 23px; }
+  .two { grid-template-columns: 1fr; }
+  table.grid { font-size: 12.5px; }
+}
+
+/* ---- print: A4 ----
+   Header/footer: .print-head / .print-foot are position:fixed -> repeated on every printed page
+   (Chrome, Edge, Firefox). The empty <thead>/<tfoot> rows of .psheet reserve their height on every page.
+   Page numbers use an @page margin box (Chrome/Edge 131+; other browsers simply omit the number). */
+.psheet { width: 100%; border-collapse: collapse; border: 0; table-layout: fixed; }   /* fixed: never grow to wide content (ER diagrams) */
+.page-body { min-width: 0; max-width: 100%; }
+.psheet > thead, .psheet > tfoot { display: none; }
+.psheet > tbody > tr > td { padding: 0; border: 0; }
+@page {
+  size: A4; margin: 1.1cm 1.9cm 1.2cm;
+  @bottom-right { content: "หน้า " counter(page); font-family: "Doc PSK", "Sarabun", "Leelawadee UI", sans-serif; font-size: 10pt; color: #444;
+                  vertical-align: top; padding-top: .1cm; }
+}
+@media print {
+  body { background: #fff; font-size: 12.5pt; }
+  .topbar, .sidebar { display: none !important; }
+  .canvas { margin: 0; padding: 0; }
+  .page { width: auto; max-width: none; box-shadow: none; margin: 0; padding: 0; min-height: 0; break-after: page; }
+  .page:last-child { break-after: auto; }
+  .page-header, .page-footer { display: none !important; }
+  .psheet > thead { display: table-header-group; }
+  /* keep a small gutter on the right: collapsed table borders straddle the table edge, and some
+     browsers clip the half that falls outside the printable width */
+  .psheet > tbody > tr > td { padding: 0 3pt 0 1pt; }
+  .psheet > tfoot { display: table-footer-group; }
+  .pspace-h { height: 2.75cm; }
+  .pspace-f { height: 1.75cm; }
+  .print-head, .print-foot { display: block !important; position: fixed; left: 0; right: 0; background: #fff; z-index: 50; }
+  .page, .canvas, .psheet, .psheet td { background: transparent !important; }
+  .print-head { top: 0; }
+  .print-head .bh { border-bottom: 1.5pt solid #fbaf3f; padding-bottom: 6px; }
+  .print-head .bh-logo { height: 1.95cm; } .print-head .bh-co { height: 1.5cm; }
+  .print-foot { bottom: 0; border-top: 1.5pt solid #f5a623; padding-top: 4px; }
+  .print-foot .bf { font-size: 10pt; line-height: 1.55; color: #444; }
+  .cover-page .cv { min-height: 22cm; }
+  table.grid tr, pre.code, .ep-line, table.info { break-inside: avoid-page; }
+  h1, h2, h3, h4, .lead { break-after: avoid; }
+  table.grid { width: 100% !important; }
+  a { color: inherit; }
+}
+
+/* =====================================================================
+   Formal document theme (matches the client's Word templates:
+   black text, thin dark borders, light-grey header shading, no colour accents)
+   ===================================================================== */
+:root {
+  --canvas: #e4e4e4; --ink: #000; --muted: #555;
+  --h1: #000; --h2: #000; --h3: #000;
+  --accent: #f2f2f2; --accent-ink: #000; --band: #fff; --group: #f2f2f2;
+  --link: #1f3864; --code-bg: #f7f7f7;
+  --side-bg: #f7f7f7; --side-ink: #111; --side-hover: #ececec; --side-active: #e6e6e6;
+  --top-bg: #ffffff; --top-ink: #111;
+  --shadow: 0 1px 3px rgba(0,0,0,.15);
+}
+.topbar { border-bottom: 1px solid #b5b5b5; box-shadow: none; }
+.topbar .doc-name { font-weight: 600; }
+.topbar button { color: #111; background: #fff; border: 1px solid #8a8a8a; border-radius: 2px; }
+.topbar button:hover { background: #f0f0f0; }
+.side-item.active { border-left-color: #000; }
+.side-sub a.cur { color: #000; text-decoration: underline; }
+h1 { border-bottom: 1px solid #000; font-weight: 700; }
+h1 .en { color: #333; }
+h2, h3, h4 { font-weight: 700; }
+.lead { font-style: normal; color: #333; }
+.note { background: none; border: 1px solid #555; border-left-width: 1px; }
+table.grid th, table.grid td { border-color: #555; }
+table.grid thead th { font-weight: 700; }
+table.grid tbody tr:nth-child(even) td { background: none; }
+table.grid tbody th { color: #000; }
+table.grid tr.grp td { background: #f2f2f2 !important; }
+.mbadge, .m-get, .m-post, .m-put, .m-del, .m-patch {
+  background: none !important; color: #000; border: 1px solid #555; border-radius: 0; font-weight: 700;
+}
+.tobj { color: #000; }
+code { border-color: #ddd; border-radius: 0; }
+pre.code { border-radius: 0; border-color: #ccc; }
+.cv-title { color: #000; }
+.cv-en { color: #000; }
+table.cv-meta th { color: #000; }
+
+/* ---- document navigation bar (screen only; the whole topbar is hidden in print) ---- */
+.docnav { display: flex; align-items: center; gap: 2px; margin-left: 18px; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.docnav::-webkit-scrollbar { display: none; }
+.docnav a { color: #222; font-size: 13.5px; padding: 3px 10px; border: 1px solid transparent; border-radius: 2px; }
+.docnav a:hover { background: #f0f0f0; text-decoration: none; }
+.docnav a.on { border-color: #777; background: #efefef; font-weight: 600; }
+.docnav a.home { font-weight: 600; }
+.docnav .sep { width: 1px; height: 20px; background: #c8c8c8; margin: 0 10px; flex: none; }
+.docnav .lbl { font-size: 12px; color: #666; margin-right: 4px; }
+.topbar .doc-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; flex: none; }
+.topbar .print-btn { flex: none; }
+@media (max-width: 1280px) { .topbar .doc-name { display: none; } .docnav { margin-left: 4px; } }
+@media (max-width: 1000px) { .docnav .lbl { display: none; } }
+
+/* Font (review comments #7, #166): TH SarabunPSK, text 16 / tables 14, every document page.
+   TH SarabunPSK draws smaller than Sarabun at the same size, so it is scaled 4/3: 12pt here = TH SarabunPSK 16pt,
+   10.5pt = 14pt. Machines without TH SarabunPSK load it from assets/brand/fonts (SIL OFL 1.1, github.com/SarabunConsortium),
+   so every reader sees the same widths as the PDF. Headings and the cover keep their sizes. */
+@font-face { font-family: "Doc PSK"; src: local("TH SarabunPSK"), local("THSarabunPSK"), local("TH Sarabun PSK Regular"), local("THSarabunPSK-Regular"),
+  url("brand/fonts/THSarabunPSK-Regular.woff2") format("woff2"); font-weight: 400; size-adjust: 133%; }
+@font-face { font-family: "Doc PSK"; src: local("TH SarabunPSK Bold"), local("THSarabunPSK-Bold"), local("TH Sarabun PSK Bold"),
+  url("brand/fonts/THSarabunPSK-Bold.woff2") format("woff2"); font-weight: 700; size-adjust: 133%; }
+.canvas .page { font-family: "Doc PSK", "Sarabun", "TH Sarabun New", "Leelawadee UI", Tahoma, sans-serif; font-size: 16px; }
+.canvas .page .mono, .canvas .page code, .canvas .page-body :is(p, li, dd, dt, .lead, .small, .muted, .note, .toc, .gap, .logic) { font-family: inherit; font-size: inherit; }
+.canvas .page table.grid, .canvas .page table.grid td, .canvas .page table.grid th { font-size: 14px; }
+.canvas .page table.grid td *, .canvas .page table.grid th * { font-size: inherit; }
+@media print {
+  .canvas .page { font-size: 12pt; }
+  .canvas .page table.grid, .canvas .page table.grid td, .canvas .page table.grid th { font-size: 10.5pt; }
+}
+
+/* Captions (review comment #10): "ตารางที่ <chapter>-<n>" above every table, "รูปที่ <chapter>-<n>" under every figure */
+.tcap { text-align: center; font-weight: 700; margin: 14px 0 4px; }
+figure > figcaption { text-align: center; font-weight: 700; margin-top: 4px; }
+@media print { .tcap { break-after: avoid; } }
+
+/* Column widths (review comments #168, #169, #171, #181) for API pages built before the widths changed in the generator:
+   the API summary table of chapter 1 and the request-parameter table ("ตำแหน่ง" on one line) */
+#sec-1-3 + table.grid col:nth-child(2) { width: 37% !important; }
+#sec-1-3 + table.grid col:nth-child(4) { width: 10% !important; }
+#sec-1-3 + table.grid col:nth-child(5) { width: 15% !important; }
+table.grid.fields col:nth-child(2):nth-last-child(4) { width: 12% !important; }
+table.grid.fields col:nth-child(4):nth-last-child(2) { width: 9% !important; }
+
+/* API model dictionary (ภาคผนวก ง) and print: JSON examples stay on screen only (the field tables carry the same structure) */
+.model { margin-bottom: 14px; } .model h3 { font-family: Consolas, "Cascadia Mono", monospace; font-size: 15px; }
+@media print { details.ex { display: none !important; } .model h3 { break-after: avoid; } }
+@media print { table.grid.fields th, table.grid.fields td { padding: 1px 5px; line-height: 1.3; } }   /* API field tables only */
+
+/* Every text of a document page in TH SarabunPSK (review comment #166 "ทั้งหมด"): the repeated print header/footer, the
+   diagrams (workflow, ER, architecture: inline SVG with their own font-family), code, method badges and model names */
+.print-head, .print-foot { font-family: "Doc PSK", "Sarabun", "Leelawadee UI", sans-serif; }
+.canvas .page svg text, .canvas .page svg tspan { font-family: "Doc PSK", "Sarabun", "Leelawadee UI", sans-serif !important; }
+.canvas .page pre, .canvas .page .mbadge, .canvas .page :is(.m-get, .m-post, .m-put, .m-del, .m-patch), .canvas .page .model h3, .canvas .page .enum h3 { font-family: inherit; }
