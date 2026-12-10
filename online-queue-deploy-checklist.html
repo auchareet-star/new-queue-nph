@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Checklist Deploy ระบบคิวใหม่</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f5f6f8; --paper:#fff; --ink:#16233a; --fg:#2c3546; --muted:#667085; --line:#dfe3ea; --soft:#eef1f6;
+  --accent:#c77a0a; --accent-soft:#fdf1dc;
+  --ok:#0f6b45; --ok-soft:#e2f3ea;
+  --bad:#c23b32; --bad-soft:#fbe6e4;
+  --it:#2c5fa8; --it-soft:#e4ecf8;
+  --ns:#7a3fb8; --ns-soft:#f1e8fb;
+  --f-display:"Anuphan","Noto Sans Thai",Tahoma,sans-serif;
+  --f-body:"IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:32px}
+h1,h2,h3{font-family:var(--f-display);color:var(--ink);margin:0;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,38px);font-weight:700}
+h2{font-size:22px;font-weight:700}
+p{margin:0}
+code{font:13.5px var(--f-mono);background:var(--soft);padding:1px 6px;border-radius:4px;white-space:nowrap}
+header{padding-top:40px;display:grid;gap:12px}
+.eyebrow{font:600 13px var(--f-display);letter-spacing:.06em;color:var(--accent)}
+.lead{max-width:76ch;color:var(--fg)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:2px}
+.fact .k{font:600 12.5px var(--f-display);color:var(--muted);letter-spacing:.03em}
+.fact .v{font:700 18px var(--f-display);color:var(--ink)}
+.fact .s{font-size:13.5px;color:var(--muted)}
+.warn{background:var(--bad-soft);border-left:5px solid var(--bad);border-radius:8px;padding:14px 18px;display:grid;gap:6px}
+.warn b{color:var(--bad);font-family:var(--f-display)}
+.warn ul{margin:0;padding-left:20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(245,246,248,.94);backdrop-filter:blur(6px);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.prog{flex:1;min-width:200px;height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.cnt{font:600 14px var(--f-display);color:var(--ink);min-width:110px}
+.btn{font:600 14px var(--f-display);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:7px 14px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{font:500 13.5px var(--f-display);color:var(--ink);text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.nav a:hover{border-color:var(--ink)}
+#secs{display:grid;gap:36px}
+section.sec{display:grid;gap:12px;scroll-margin-top:70px}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sh .when{font:600 13.5px var(--f-display);color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 10px}
+.sh .sc{margin-left:auto;font:600 13.5px var(--f-display);color:var(--muted)}
+.sh .sc.done{color:var(--ok)}
+.note{font-size:14.5px;color:var(--muted);max-width:80ch}
+ol.list{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;counter-reset:n}
+ol.list li{counter-increment:n;border-top:1px solid var(--line)}
+ol.list li:first-child{border-top:0}
+ol.list label{display:grid;grid-template-columns:24px 30px 1fr auto;gap:10px;align-items:start;padding:12px 16px;cursor:pointer}
+ol.list label:hover{background:#fafbfc}
+ol.list input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--ok);cursor:pointer}
+ol.list label::after{content:none}
+.no{font:600 14px var(--f-display);color:var(--muted);padding-top:2px}
+.no::before{content:counter(n) "."}
+.tx{display:grid;gap:3px}
+.tx .t{color:var(--ink);font-weight:500}
+.tx .d{font-size:14px;color:var(--muted)}
+li.done .tx .t{color:var(--muted);text-decoration:line-through;text-decoration-color:#9aa3b2}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:240px}
+.tag{font:600 12px var(--f-display);border-radius:6px;padding:2px 8px;white-space:nowrap;background:var(--soft);color:var(--fg)}
+.tag.dev{background:var(--it-soft);color:var(--it)}
+.tag.it{background:var(--ns-soft);color:var(--ns)}
+.tag.site{background:var(--accent-soft);color:#8a5200}
+.tag.red{background:var(--bad-soft);color:var(--bad)}
+.tag.grn{background:var(--ok-soft);color:var(--ok)}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14.5px}
+th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font:600 13.5px var(--f-display);color:var(--ink);border-top:0}
+.tw{overflow-x:auto}
+footer{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:700px){
+  ol.list label{grid-template-columns:24px 1fr;}
+  .no{display:none}
+  .tags{grid-column:2;justify-content:flex-start;max-width:none}
+}
+@media print{
+  body{background:#fff;padding:0;font-size:12.5px}
+  .bar,.nav{display:none}
+  .wrap{gap:18px}
+  section.sec,ol.list li,table{break-inside:avoid}
+  ol.list label{padding:7px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">HA.OS · ระบบคิวใหม่ OPD · รพ.นครปฐม</div>
+  <h1>Checklist Deploy ระบบคิวใหม่</h1>
+  <p class="lead">ใช้ตอนขึ้นระบบจริง: บัตรคิว Walk-in ที่ช่องเวชระเบียน หน้าห้องตรวจ ตู้และตารางออกตรวจ และบริการออนไลน์ (ทำบัตร ขอนัด เลื่อนนัด) ทำตามลำดับจากบนลงล่าง ติ๊กแล้วเบราว์เซอร์จำไว้ให้ (เครื่องใครเครื่องมัน) ข้อ 2 ห้ามสลับลำดับ</p>
+  <div class="facts">
+    <div class="fact"><span class="k">โค้ดที่ Deploy</span><span class="v"><code>feature/new-queue-online</code></span><span class="s">รวมงาน Walk-in และห้องตรวจไว้แล้ว ใช้ branch นี้ branch เดียว</span></div>
+    <div class="fact"><span class="k">วัน Deploy</span><span class="v">28 ธ.ค. หรือเช้า 4 ม.ค.</span><span class="s">นอกเวลาให้บริการ มีคนเฝ้าระบบ</span></div>
+    <div class="fact"><span class="k">คลินิกแรก</span><span class="v">อายุรกรรมชั้นล่าง</span><span class="s">ลองใช้จริง 4 ม.ค. · ใช้ต่อเนื่อง 5 ม.ค.</span></div>
+    <div class="fact"><span class="k">ออนไลน์</span><span class="v">เปิดต้น ม.ค.</span><span class="s">แยกจากวัน Deploy · รอ DPO และ IT รพ.</span></div>
+  </div>
+  <div class="warn">
+    <b>ต้องรู้ก่อนเริ่ม</b>
+    <ul>
+      <li>หลัง Deploy ทุกอย่างยัง<b style="color:inherit">ปิด</b>: คิวใหม่ปิดทุกคลินิก และบริการออนไลน์ปิดทุกบริการ ระบบเดิมจึงทำงานเหมือนเดิมจนกว่าจะเปิดทีละคลินิก</li>
+      <li>Migrate ให้ครบทั้งฐานข้อมูลหลักและฐานข้อมูลคิว<b style="color:inherit">ก่อน</b>รัน API ใหม่ ถ้าขาดฐานใดฐานหนึ่ง จะลบ Visit ไม่ได้ทุกคลินิก รวมคลินิกที่ยังไม่ใช้คิวใหม่ด้วย</li>
+      <li>ตู้ HA.OS ทุกเครื่องต้องมี PersonalToken ที่ยังไม่หมดอายุ หลัง Deploy การอ่านสิทธิจากบัตรประชาชนต้องใช้ token</li>
+      <li>เปิดหรือปิดคิวใหม่ของคลินิก<b style="color:inherit">นอกเวลาเท่านั้น</b> ถ้าทำกลางวัน คิววันนั้นจะมีเลขสองแบบปนกัน</li>
+      <li>HashKey และรหัสผ่านทุกชนิด ห้ามเขียนลงเอกสารนี้หรือ repo</li>
+    </ul>
+  </div>
+</header>
+
+<div class="bar" role="region" aria-label="ความคืบหน้า">
+  <span class="cnt" id="cnt" aria-live="polite">0 / 0</span>
+  <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+  <button class="btn" type="button" id="print">พิมพ์ / PDF</button>
+  <button class="btn" type="button" id="reset">ล้างที่ติ๊ก</button>
+</div>
+
+<nav class="nav" aria-label="ไปที่หัวข้อ" id="nav"></nav>
+
+<div id="secs"></div>
+
+<section class="sec" id="perm">
+  <div class="sh"><h2>เมนูใหม่ และสิทธิ์ที่ต้องให้</h2></div>
+  <p class="note">ใช้ประกอบข้อ 4.1 ให้สิทธิ์ตามกลุ่มผู้ใช้ เมนูจะขึ้นเมื่อผู้ใช้มีสิทธิ์ในคอลัมน์ "สิทธิ์"</p>
+  <div class="tw"><table>
+    <thead><tr><th>เมนู</th><th>อยู่ใต้</th><th>สิทธิ์</th><th>ใครใช้</th><th>ใช้เมื่อ</th></tr></thead>
+    <tbody>
+      <tr><td>จองคิว Walk-in</td><td>งานเวชระเบียน</td><td><code>REGISTRATION_PATIENT_VISIT</code></td><td>เจ้าหน้าที่ช่องออกบัตร</td><td>วันแรก</td></tr>
+      <tr><td>กำหนดห้องแพทย์วันนี้</td><td>งานพยาบาล › ห้องตรวจผู้ป่วยนอก</td><td><code>OPD_CLINIC_SCREENING</code></td><td>พยาบาลหน้าห้องตรวจ</td><td>วันแรก</td></tr>
+      <tr><td>หน้าห้องตรวจ · ออกบัตรคิว</td><td>งานพยาบาล › ห้องตรวจผู้ป่วยนอก</td><td><code>OPD_CLINIC_SCREENING</code></td><td>พยาบาลหน้าห้องตรวจ</td><td>วันแรก</td></tr>
+      <tr><td>นำเข้าตารางออกตรวจ</td><td>งานนัดหมาย</td><td><code>APPOINTMENT_SETTING_DOCTOR_SCHEDULE</code></td><td>ผู้ดูแลตารางแพทย์</td><td>ก่อนเปิดแต่ละคลินิก</td></tr>
+      <tr><td>คำขอทำบัตรออนไลน์</td><td>งานเวชระเบียน</td><td><code>REGISTRATION_PATIENT_REGISTER</code></td><td>ห้องบัตร</td><td>เมื่อเปิดออนไลน์</td></tr>
+      <tr><td>คำขอนัดออนไลน์</td><td>งานนัดหมาย</td><td><code>APPOINTMENT_APPOINT</code></td><td>เจ้าหน้าที่นัดหมาย</td><td>เมื่อเปิดออนไลน์</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec" id="rollback">
+  <div class="sh"><h2>6. ถอยกลับ ถ้ามีปัญหา</h2></div>
+  <p class="note">ไม่ต้องย้อน migration เพราะเพิ่มตารางและคอลัมน์อย่างเดียว ระบบเดิมไม่อ่านส่วนที่เพิ่ม</p>
+  <div class="tw"><table>
+    <thead><tr><th>ปัญหาที่</th><th>ทำอย่างไร</th><th>มีผลเมื่อไร</th></tr></thead>
+    <tbody>
+      <tr><td>คิวใหม่ของคลินิก</td><td>หน้ากำหนดรหัสสถานที่ใน รพ. › เอาติ๊ก "เปิดใช้คิวใหม่" ออก (มีผลกับคลินิกย่อยด้วย) · เปิดรับ Walk-in ที่ตู้กลับมาเหมือนเดิม</td><td>ทันที แต่ให้ทำนอกเวลา ถ้าจำเป็นต้องทำกลางวัน ให้คิวที่ออกไปแล้วเดินต่อจนจบวัน</td></tr>
+      <tr><td>สำรองช่องนัดให้ Walk-in</td><td>เอาติ๊ก "สำรองช่องนัดให้ Walk-in ตามอัตรานี้" ออก</td><td>ทันที</td></tr>
+      <tr><td>ลำดับเรียกแทรก Walk-in</td><td>ล้างค่า "นัด : Walk-in" ให้ว่าง ระบบเรียกตามเวลาที่ออกเลข</td><td>ทันที</td></tr>
+      <tr><td>บริการออนไลน์</td><td>ตั้ง <code>OnlineRegisterEnabled</code> / <code>OnlineAppointEnabled</code> / <code>OnlinePostponeEnabled</code> ใน <code>TbmConfigurations</code> เป็น <code>false</code> · คำขอที่ค้างยังทำต่อได้จากเมนูเจ้าหน้าที่</td><td>ทันที ไม่ต้อง restart</td></tr>
+      <tr><td>โค้ดทั้งชุด</td><td>Deploy WebAPI / WebClient รุ่นก่อนหน้า · ปิดคิวใหม่ทุกคลินิกก่อน · คืนแอปตู้รุ่นเดิม</td><td>ตามรอบ Deploy</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>HA.OS · Checklist Deploy ระบบคิวใหม่ · ฉบับ 9 ธ.ค. 2569 · อ้างอิงเอกสารออกแบบ Phase 1–3 ข้อ 9 และ Phase 4 ข้อ 10 · รายการทดสอบอยู่ในสไลด์แผนเวลา หน้า "รายการที่จะทดสอบก่อนใช้จริง"</footer>
+</div>
+
+<script>
+// t = งาน, d = รายละเอียด, w = ใคร (dev/it/site/อื่น ๆ), f = ป้ายสถานะ [ข้อความ, สี]
+const S = [
+  {id:"pre", n:"1. ก่อนวัน Deploy", when:"ภายใน 25 ธ.ค.", note:"เตรียมให้ครบก่อนวันขึ้นระบบ ข้อไหนไม่ได้ ให้ตัดสินว่าเลื่อนวันหรือขึ้นแบบปิดส่วนนั้นไว้", items:[
+    {t:"เปิด MR <code>feature/new-queue-online</code> → <code>develop</code> review และ merge", d:"branch นี้รวมงาน Walk-in และห้องตรวจไว้แล้ว ไม่ต้อง merge branch walkin / rooms แยก", w:[["ทีมพัฒนา","dev"]]},
+    {t:"Build ผ่านครบทุกแอป: WebAPI · WebClient · QueueMobile (production) · Kiosk · Kiosk-TV", d:"WebClient build ด้วย Node 14", w:[["ทีมพัฒนา","dev"]]},
+    {t:"Unit test: เทียบ 7 ข้อที่ล้มกับ develop เปล่า", d:"ยืนยันว่าเป็นของเดิม ไม่ใช่ผลจากคิวใหม่ (ปี พ.ศ. ใน NhsoResponseMapper, SendBookingClaim, PatientSearchElkFallback)", w:[["ทีมพัฒนา","dev"]], f:["ยังไม่ทำ","red"]},
+    {t:"ทดสอบครบตามรายการทดสอบ 9 ส่วน บนระบบทดลอง", d:"ช่องออกบัตร · หน้าห้องตรวจ · ตู้และตารางออกตรวจ · คนไข้ดูคิว · ออนไลน์ · ระบบเดิมไม่กระทบ", w:[["ทีมพัฒนา","dev"],["หน้างาน","site"]]},
+    {t:"ทดสอบอุปกรณ์จริง: ตู้ HA.OS อ่านบัตรประชาชน · เครื่องพิมพ์บัตร Walk-in และบัตรคิวห้องตรวจ · จอทีวีเรียกคิว", d:"ตู้ต้องมี PersonalToken ที่ยังไม่หมดอายุ หลัง Deploy การอ่านสิทธิจากบัตรต้องใช้ token ตู้ไหนหมดอายุจะอ่านสิทธิไม่ได้", w:[["ทีมพัฒนา","dev"],["IT รพ.","it"]], f:["ยังไม่ได้","red"]},
+    {t:"แจ้ง Dinsow และให้ทดสอบตู้ Dinsow", d:"คลินิกที่ใช้คิวใหม่ เปิด Visit ที่ไม่มี <code>appointment_id</code> จะได้ <code>res_code</code> 403 พร้อมข้อความให้ไปช่องเวชระเบียน ตู้ต้องแสดงข้อความนี้ได้", w:[["PM","site"],["Dinsow",""]], f:["รอยืนยัน","site"]},
+    {t:"IT รพ. ตรวจว่า <code>/hangfire</code> <code>/swagger</code> <code>/ReportLogs</code> เรียกจากนอกโรงพยาบาลไม่ได้", d:"ต้องปิดที่ Proxy ไม่ได้อยู่ใน repo", w:[["IT รพ.","it"]], f:["รอยืนยัน","site"]},
+    {t:"เตรียม HashKey ของบริการออนไลน์", d:"ยาวอย่างน้อย 32 ตัวอักษร สุ่มใหม่ เก็บในที่ปลอดภัย ห้ามเปลี่ยนภายหลัง (log และการนับค้นผิดเดิมจะจับคู่ไม่ได้) ตั้งไว้ตั้งแต่วัน Deploy แม้ยังไม่เปิดออนไลน์", w:[["ทีมพัฒนา","dev"],["IT รพ.","it"]]},
+    {t:"ตารางออกตรวจของคลินิกนำร่องครบ และคลินิกย่อยผูกคลินิกหลักครบ", d:"ถ้าคลินิกย่อยไม่ได้ผูกคลินิกหลัก ยอดนัดและ Walk-in จะไม่รวมใต้คลินิกหลัก · คลินิกที่มีแถวผิด นำเข้าไม่ได้ทั้งคลินิก", w:[["พยาบาล OPD","site"],["ทีมพัฒนา","dev"]]},
+    {t:"ได้ข้อสรุป: สัดส่วนนัด : Walk-in และคลินิกที่เปิดสำรองช่องนัด", d:"ถ้ายังไม่ได้ ไม่ต้องตั้ง ระบบเรียกตามเวลาที่ออกเลข และไม่สำรองช่อง", w:[["ผู้บริหาร","site"],["หัวหน้าพยาบาล","site"]], f:["รอพิจารณา","site"]},
+    {t:"รายชื่อผู้ใช้ที่ต้องได้เมนูใหม่ (เวชระเบียน พยาบาลหน้าห้องตรวจ)", d:"ดูตาราง \"เมนูใหม่ และสิทธิ์ที่ต้องให้\" ท้ายหน้า", w:[["PM","site"]]},
+    {t:"ยืนยันวัน เวลา Deploy คนเฝ้าระบบ และช่องทางแจ้งปัญหา", d:"28 ธ.ค. ต้องมีคนเฝ้าช่วงหยุดยาว", w:[["PM","site"],["IT รพ.","it"]]}
+  ]},
+  {id:"day", n:"2. วัน Deploy", when:"ทำตามลำดับ ห้ามสลับ", note:"ทำนอกเวลาให้บริการ", items:[
+    {t:"แจ้งหน้างานช่วงเวลาที่ระบบหยุด", w:[["PM","site"]]},
+    {t:"Backup ฐานข้อมูลหลัก และฐานข้อมูลคิว", w:[["IT รพ.","it"]]},
+    {t:"Migrate ฐานข้อมูลหลัก ด้วยโปรแกรม Migrate (6 ชุด)", d:"<code>AddWalkinTickets</code> · <code>AddDocDailyRooms</code> · <code>AddOnlineRequests</code> · <code>AddOnlineConsents</code> · <code>AddCallRatio</code> · <code>AddWalkinSlotLock</code> — <code>AddOnlineRequests</code> สร้าง index บนตารางผู้ป่วย (เลขบัตร, ชื่อ-สกุล) ราว 1 ล้านแถว ใช้เวลานาน", w:[["ทีมพัฒนา","dev"]]},
+    {t:"Migrate ฐานข้อมูลคิว แยกต่างหาก (<code>AddExamQueues</code>)", d:"โปรแกรม Migrate ไม่ทำฐานข้อมูลคิว ต้องรันเอง และต้องเสร็จก่อนรัน API ใหม่ ไม่อย่างนั้นลบ Visit ไม่ได้ทุกคลินิก", w:[["ทีมพัฒนา","dev"]], f:["ห้ามข้าม","red"]},
+    {t:"รัน <code>scripts/db/new-queue-online-settings.sql</code>", d:"ใส่ค่าเริ่มต้นปิดทุกบริการออนไลน์ รันซ้ำได้ ไม่ทับค่าเดิม", w:[["ทีมพัฒนา","dev"]]},
+    {t:"ตั้งค่าเครื่อง API: ตัวแปรแวดล้อม <code>OnlineService__HashKey</code> · เพิ่ม origin ของ QueueMobile ใน <code>AllowOrgin</code> · ใส่ Proxy ใน <code>OnlineService:KnownProxies</code>", w:[["ทีมพัฒนา","dev"],["IT รพ.","it"]]},
+    {t:"Deploy WebAPI แล้ว restart", w:[["ทีมพัฒนา","dev"]]},
+    {t:"Copy ไฟล์รายงาน 4 ไฟล์ไปที่ ReportRootPath", d:"<code>WalkinTicket.mrt</code> <code>WalkinTicket.sql</code> <code>ExamQueueTicket.mrt</code> <code>ExamQueueTicket.sql</code> · ถ้าไม่ copy จะพิมพ์บัตร Walk-in และบัตรคิวห้องตรวจไม่ได้", w:[["ทีมพัฒนา","dev"]]},
+    {t:"Deploy WebClient", w:[["ทีมพัฒนา","dev"]]},
+    {t:"Deploy QueueMobile", d:"หน้าติดตามคิวมีเลขคิวห้องตรวจ และมีหน้าออนไลน์ใหม่ (ยังปิดอยู่)", w:[["ทีมพัฒนา","dev"]]},
+    {t:"อัปเดตแอปตู้ HA.OS ทุกเครื่อง: Kiosk (ตู้ตั้ง) และ Kiosk-TV (ตู้แนวนอน)", d:"ตู้ที่ยังไม่อัปเดต ถ้า Walk-in มาเปิด Visit ที่คลินิกคิวใหม่ ระบบจะปฏิเสธ แต่ข้อความบนจอจะไม่ชัด", w:[["ทีมพัฒนา","dev"],["IT รพ.","it"]]}
+  ]},
+  {id:"post", n:"3. ตรวจหลัง Deploy", when:"ก่อนเปิดคิวใหม่", note:"ทุกคลินิกยังใช้คิวเดิม ตรวจว่าระบบเดิมไม่กระทบ", items:[
+    {t:"คิวใหม่ปิดทุกคลินิก", d:"หน้ากำหนดรหัสสถานที่ใน รพ. ไม่มีคลินิกไหนติ๊ก \"เปิดใช้คิวใหม่\"", w:[["ทีมพัฒนา","dev"]]},
+    {t:"เปิด Visit ได้ปกติ คิวแล็บ X-ray ห้องยา การเงินเกิดตามเดิม จอทีวีเรียกคิวเดิมปกติ", w:[["ทีมพัฒนา","dev"],["หน้างาน","site"]]},
+    {t:"ลบ Visit ทดสอบได้", d:"ยืนยันว่า migrate ครบทั้งสองฐาน ตอนลบ Visit ระบบใหม่ยกเลิกเลขคิวห้องตรวจในฐานคิว และปลดบัตร Walk-in ในฐานหลัก ทุกคลินิก", w:[["ทีมพัฒนา","dev"]]},
+    {t:"ตู้ HA.OS เปิด Visit นัดและอ่านบัตรประชาชนได้ · ตู้ Dinsow ปกติ", w:[["ทีมพัฒนา","dev"],["IT รพ.","it"]]},
+    {t:"พิมพ์บัตร Walk-in และบัตรคิวห้องตรวจทดสอบได้ 1 ใบ", d:"ใช้คลินิกทดสอบ", w:[["ทีมพัฒนา","dev"]]},
+    {t:"หน้าติดตามคิวบนมือถือเปิดได้ · หน้าออนไลน์ขึ้นว่าปิดบริการ", w:[["ทีมพัฒนา","dev"]]},
+    {t:"เช็กว่าหน้า <code>/kiosk/visit</code> ของ WebClient ยังมีใครใช้โดยไม่ล็อกอินหรือไม่", d:"หน้านี้เรียกประวัตินัด ซึ่งตอนนี้ต้องล็อกอินแล้ว ถ้ายังใช้อยู่จะดูประวัตินัดไม่ได้", w:[["ทีมพัฒนา","dev"],["IT รพ.","it"]]},
+    {t:"ลองเลื่อนนัด 1 รายการ", d:"หลัง Deploy เลื่อนนัดที่ถูกยกเลิกหรือเลื่อนไปแล้วซ้ำไม่ได้ ระบบแจ้ง \"นัดเดิมถูกยกเลิกหรือเลื่อนไปแล้ว\"", w:[["ทีมพัฒนา","dev"],["เจ้าหน้าที่นัดหมาย","site"]]},
+    {t:"ลองเปิด Visit นัดที่ตู้ Dinsow ในคลินิกที่ตั้งช่วงยกเว้นเวลาเปิด Visit ไว้", d:"เวลาที่เปิดได้เปลี่ยนเป็นเวลาที่ถึงก่อนระหว่างต้นช่วงยกเว้นกับ 1 ชม. ก่อนนัด ตรงกับตู้ HA.OS", w:[["ทีมพัฒนา","dev"],["Dinsow",""]]},
+    {t:"Log ของ API ไม่มี error ใหม่", w:[["ทีมพัฒนา","dev"]]}
+  ]},
+  {id:"pilot", n:"4. ตั้งค่าคลินิกนำร่อง: อายุรกรรมชั้นล่าง", when:"ก่อน 4 ม.ค.", note:"ทำกับคลินิกหลักและคลินิกย่อยทุกแห่งของอายุรกรรมชั้นล่าง ส่วน Phase 1 และ 2 ทำซ้ำข้อนี้ทีละกลุ่มคลินิก", items:[
+    {t:"ให้สิทธิ์เมนูใหม่ตามตารางท้ายหน้า", w:[["IT รพ.","it"],["PM","site"]]},
+    {t:"หน้ากำหนดรหัสสถานที่ใน รพ.: ติ๊ก <code>IsAutoGenQueue</code> และ <code>IsAutoGenQueueAppoint</code> · เอาติ๊ก <code>IsCallQueueExaminationRoom</code> ออก", d:"ถ้าไม่ติ๊ก AutoGenQueue คิวแล็บ X-ray ยา การเงินของคลินิกนั้นจะไม่ถูกสร้าง", w:[["ทีมพัฒนา","dev"]]},
+    {t:"ตั้ง \"ลำดับเรียกห้องตรวจ แทรก Walk-in: นัด : Walk-in\" และ \"สำรองช่องนัดให้ Walk-in ตามอัตรานี้\"", d:"ทำเมื่อได้ข้อสรุปจากข้อ 1 แล้วเท่านั้น", w:[["ทีมพัฒนา","dev"]], f:["รอข้อสรุป","site"]},
+    {t:"นำเข้าตารางออกตรวจ (เมนูนำเข้าตารางออกตรวจ)", w:[["ทีมพัฒนา","dev"],["พยาบาล OPD","site"]]},
+    {t:"เวชระเบียนสร้างจุดออกบัตร และเลือกคลินิกที่จุดนี้ดูแล", d:"หน้าจองคิว Walk-in › ⚙ คลินิกที่จุดนี้ดูแล", w:[["เวชระเบียน","site"]]},
+    {t:"ตั้งจำนวน Walk-in รอบเช้า / บ่าย และปลายทางบัตร P / N ของแต่ละคลินิกหลัก", d:"หน้าจองคิว Walk-in › ✎ ตั้งจำนวน Walk-in วันนี้ ตามที่คลินิกแจ้ง", w:[["เวชระเบียน","site"]]},
+    {t:"ติ๊ก \"เปิดใช้คิวใหม่\" ที่คลินิกหลัก", d:"นอกเวลาเท่านั้น เช่น เย็นก่อนวันใช้ มีผลกับคลินิกย่อยทั้งหมด", w:[["ทีมพัฒนา","dev"]], f:["นอกเวลา","red"]},
+    {t:"เช้าวันใช้: พยาบาลกำหนดห้องแพทย์วันนี้ ก่อนออกบัตรคิวห้องตรวจ", d:"แพทย์ที่ยังไม่มีห้อง จะออกเลขคิวห้องตรวจให้ไม่ได้", w:[["พยาบาล OPD","site"]]},
+    {t:"เดินครบเส้นทาง 1 รอบก่อนรับคนไข้", d:"ออกบัตร V → เปิด Visit → ซักประวัติ → ออกเลขคิวห้องตรวจ → เรียกเข้าห้อง · และคนไข้นัดเปิด Visit ที่ตู้", w:[["ทีมพัฒนา","dev"],["หน้างาน","site"]]}
+  ]},
+  {id:"online", n:"5. เปิดบริการออนไลน์", when:"ต้น ม.ค. · แยกจากวัน Deploy", note:"เปิดทีละบริการ ทำบัตรก่อน แล้วขอนัดทีละคลินิก แล้วขอเลื่อนนัด", items:[
+    {t:"IT รพ. ตั้ง Proxy ให้ส่งต่อจากอินเทอร์เน็ตเฉพาะ <code>/api/Online/*</code> และทางที่หน้าติดตามคิวใช้ ทางอื่นตอบ 404", w:[["IT รพ.","it"]], f:["รอยืนยัน","site"]},
+    {t:"ผลทดสอบความปลอดภัยแก้ครบ", w:[["ทีมพัฒนา","dev"],["IT รพ.","it"]], f:["รอผล","site"]},
+    {t:"เพิ่มข้อความยินยอมที่ DPO อนุมัติลง <code>TB_ONLINE_CONSENTS</code>", d:"แก้ข้อความ = เพิ่มรุ่นใหม่ ห้ามแก้แถวเดิม เพราะคำขอเก่าอ้างรุ่นที่คนไข้ติ๊กไว้", w:[["DPO",""],["ทีมพัฒนา","dev"]], f:["รอ DPO","site"]},
+    {t:"ห้องบัตรเลือกคำนำหน้าชื่อที่เปิดให้ใช้ แล้วตั้ง <code>OnlineTitleIds</code>", w:[["ห้องบัตร","site"],["ทีมพัฒนา","dev"]], f:["ยังไม่ได้","red"]},
+    {t:"ตั้งจำนวนวันเก็บรูปแนบและประวัติการเข้าถึงตามที่ DPO ยืนยัน", d:"ค่าเริ่มต้น รูป 30 วัน · log 90 วัน", w:[["DPO",""],["ทีมพัฒนา","dev"]]},
+    {t:"เปิดทำบัตร (<code>OnlineRegisterEnabled</code> = true) แล้วลองส่งคำขอจริง 1 รายการจนออก HN", w:[["ทีมพัฒนา","dev"],["ห้องบัตร","site"]]},
+    {t:"เปิดขอนัดทีละคลินิก: ติ๊กรับคำขอนัดออนไลน์ที่คลินิก + <code>OnlineAppointEnabled</code> = true", w:[["ทีมพัฒนา","dev"],["เจ้าหน้าที่นัดหมาย","site"]]},
+    {t:"เปิดขอเลื่อนนัด (<code>OnlinePostponeEnabled</code> = true)", w:[["ทีมพัฒนา","dev"]]},
+    {t:"เผยแพร่ลิงก์และ QR ให้คนไข้", w:[["PM","site"],["โรงพยาบาล",""]]}
+  ]}
+];
+const KEY = "nq-deploy-checklist-v1";
+const state = JSON.parse(localStorage.getItem(KEY) || "{}");
+const esc = s => s; // เนื้อหาเขียนเองในไฟล์นี้ มี <code> ตั้งใจ
+const secs = document.getElementById("secs"), nav = document.getElementById("nav");
+let html = "";
+for (const s of S) {
+  html += `<section class="sec" id="${s.id}"><div class="sh"><h2>${s.n}</h2><span class="when">${s.when}</span><span class="sc" id="sc-${s.id}"></span></div>`
+    + (s.note ? `<p class="note">${s.note}</p>` : "") + `<ol class="list">`;
+  s.items.forEach((it, k) => {
+    const id = `${s.id}-${k}`;
+    const tags = (it.w || []).map(([n, c]) => `<span class="tag ${c}">${n}</span>`).join("")
+      + (it.f ? `<span class="tag ${it.f[1]}">${it.f[0]}</span>` : "");
+    html += `<li id="li-${id}"><label><input type="checkbox" data-id="${id}" ${state[id] ? "checked" : ""}><span class="no"></span>`
+      + `<span class="tx"><span class="t">${esc(it.t)}</span>${it.d ? `<span class="d">${esc(it.d)}</span>` : ""}</span><span class="tags">${tags}</span></label></li>`;
+  });
+  html += `</ol></section>`;
+}
+secs.innerHTML = html;
+// ตารางสิทธิ์และวิธีถอยกลับ ต่อท้ายรายการ
+secs.appendChild(document.getElementById("perm"));
+secs.appendChild(document.getElementById("rollback"));
+nav.innerHTML = S.map(s => `<a href="#${s.id}">${s.n}</a>`).join("") + `<a href="#perm">เมนูและสิทธิ์</a><a href="#rollback">6. ถอยกลับ</a>`;
+
+function refresh(){
+  let all = 0, done = 0;
+  for (const s of S) {
+    let d = 0;
+    s.items.forEach((_, k) => { const id = `${s.id}-${k}`; if (state[id]) d++; document.getElementById("li-" + id).classList.toggle("done", !!state[id]); });
+    all += s.items.length; done += d;
+    const el = document.getElementById("sc-" + s.id);
+    el.textContent = `${d} / ${s.items.length}`; el.classList.toggle("done", d === s.items.length);
+  }
+  document.getElementById("cnt").textContent = `ทำแล้ว ${done} / ${all}`;
+  document.getElementById("pbar").style.width = (all ? done / all * 100 : 0) + "%";
+}
+secs.addEventListener("change", e => {
+  const id = e.target.dataset.id; if (!id) return;
+  if (e.target.checked) state[id] = new Date().toISOString(); else delete state[id];
+  localStorage.setItem(KEY, JSON.stringify(state)); refresh();
+});
+document.getElementById("reset").addEventListener("click", () => {
+  if (!confirm("ล้างที่ติ๊กไว้ทั้งหมดในเครื่องนี้?")) return;
+  for (const k in state) delete state[k];
+  localStorage.removeItem(KEY);
+  document.querySelectorAll("input[data-id]").forEach(i => i.checked = false); refresh();
+});
+document.getElementById("print").addEventListener("click", () => window.print());
+refresh();
+</script>
+</body>
+</html>
